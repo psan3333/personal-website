@@ -1,0 +1,26 @@
+{
+    "slug": "math-for-deep-learning-in-depth",
+    "track": "math",
+    "trackTitle": "Mathematics",
+    "title": "Math for Deep Learning in Depth",
+    "description": "A deep, theory-first mathematics course for reading modern ML and deep learning papers — starting from high-school algebra and building every tool from the ground up.",
+    "level": "Beginner → Advanced",
+    "prerequisites": [
+        "High-school algebra"
+    ],
+    "estimatedHours": 149,
+    "status": "complete",
+    "outcomes": [
+        "Translate paper statements into precise notation and expose hidden assumptions",
+        "Work fluently with real functions, limits, series, complex numbers and geometry",
+        "Build rigorous proofs with logic, induction, counting and asymptotics",
+        "Develop the linear algebra, calculus, probability and optimization needed for modern DL theory"
+    ],
+    "tags": [
+        "math",
+        "deep-learning",
+        "linear-algebra",
+        "calculus",
+        "probability"
+    ]
+}

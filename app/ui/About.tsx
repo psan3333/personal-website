@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { User, Code, Lightbulb, Rocket } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { SectionHeading } from "./SectionHeading";
 
 const aboutIcons = [User, Code, Lightbulb, Rocket];
 
@@ -12,86 +13,91 @@ export function About() {
     const cardsRef = useRef<HTMLDivElement>(null);
     const { t } = useTranslation();
 
-    const { contextSafe } = useGSAP(
+    useGSAP(
         () => {
             const cards = cardsRef.current?.children;
-            if (!cards) return;
+            if (!cards || !cards.length) return;
+
+            const reduce = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+            ).matches;
+            if (reduce) return;
 
             gsap.from(cards, {
                 scrollTrigger: {
                     trigger: cardsRef.current,
-                    start: "top 70%",
-                    // markers: true,
+                    start: "top 80%",
                 },
-                y: 50,
+                y: 32,
                 opacity: 0,
-                duration: 0.8,
-                stagger: 0.15,
+                duration: 0.65,
+                stagger: 0.09,
                 ease: "power3.out",
             });
         },
         { scope: cardsRef },
     );
 
-    // TODO: separate animations into different file
-    const onMouseEnter = contextSafe!(
-        (event: React.PointerEvent<HTMLDivElement>) => {
-            gsap.to(event.currentTarget, {
-                scale: 1.02,
-                duration: 0.3,
-                ease: "power3.out",
-            });
-        },
-    );
-    const onMouseLeave = contextSafe!(
-        (event: React.PointerEvent<HTMLDivElement>) => {
-            gsap.to(event.currentTarget, {
-                scale: 1,
-                duration: 0.3,
-                ease: "power3.out",
-            });
-        },
-    );
-
     return (
-        <section id="about" className="py-24 bg-background">
-            <div className="mx-auto px-8 sm:px-16 lg:px-24">
-                <div className="text-center mb-16">
-                    <h2 className="font-bold">
-                        {t("aboutMe.about")}{" "}
-                        <span className="text-surface-3">
-                            {t("aboutMe.me")}
-                        </span>
-                    </h2>
-                    <p className="text-secondary-foreground mt-4 max-w-2xl mx-auto">
-                        {t("aboutMe.title")}
-                    </p>
-                </div>
+        <section
+            id="about"
+            className="pl-section border-t border-pl-border/70"
+        >
+            <div className="pl-container">
+                <SectionHeading
+                    index="01"
+                    eyebrow={t("lab.sections.about")}
+                    title={t("aboutMe.about")}
+                    accent={t("aboutMe.me")}
+                    description={t("aboutMe.title")}
+                />
 
                 <div
                     ref={cardsRef}
-                    className="grid md:grid-cols-2 2xl:grid-cols-4 gap-12"
+                    className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4"
                 >
                     {aboutIcons.map((Icon, index) => (
-                        <div
+                        <article
                             key={index}
-                            onMouseEnter={onMouseEnter}
-                            onMouseLeave={onMouseLeave}
-                            className="p-6 rounded-2xl bg-accent hover:bg-background hover:shadow-xl transition-colors duration-300 border border-accent-foreground/10 group"
+                            className="pl-card pl-about-card flex flex-col"
                         >
-                            <div className="w-14 h-14 rounded-xl bg-surface-4/10 flex items-center justify-center mb-4 group-hover:bg-surface-3/10 transition-colors duration-300">
-                                <Icon
-                                    size={28}
-                                    className="themed-text group-hover:text-foreground transition-colors duration-300"
-                                />
+                            <div className="flex items-center justify-between font-pl-mono text-[9px] tracking-[0.16em] text-pl-fg-subtle uppercase">
+                                <span>
+                                    MOD-{String(index + 1).padStart(2, "0")}
+                                </span>
+                                <span className="flex items-center gap-2 text-pl-fg-muted">
+                                    <span
+                                        className="pl-status-dot"
+                                        aria-hidden="true"
+                                    />
+                                    {t("lab.active")}
+                                </span>
                             </div>
-                            <h4 className="text-accent-foreground mb-3 font-medium">
+
+                            <div className="mt-6">
+                                <span className="pl-about-icon">
+                                    <Icon
+                                        size={22}
+                                        aria-hidden="true"
+                                    />
+                                </span>
+                            </div>
+
+                            <h3 className="mt-5 text-xl font-semibold tracking-tight text-pl-fg">
                                 {t(`aboutMe.${index}.title`)}
-                            </h4>
-                            <p className="text-[16px] lg:text-[20px] text-accent-foreground/70 leading-relaxed">
+                            </h3>
+                            <p className="mt-3 flex-1 text-sm leading-relaxed text-pl-fg-muted md:text-[15px]">
                                 {t(`aboutMe.${index}.text`)}
                             </p>
-                        </div>
+
+                            <div
+                                className="mt-6 h-px w-full bg-pl-border/70"
+                                aria-hidden="true"
+                            />
+                            <p className="mt-3 font-pl-mono text-[9px] tracking-[0.14em] text-pl-fg-subtle uppercase">
+                                FIELD.NOTE // 0{index + 1}
+                            </p>
+                        </article>
                     ))}
                 </div>
             </div>

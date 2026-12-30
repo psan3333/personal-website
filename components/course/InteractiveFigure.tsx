@@ -1,0 +1,222 @@
+import dynamic from "next/dynamic";
+import type { InteractiveName } from "@/lib/course/types";
+
+const labs: Record<
+    InteractiveName,
+    { title: string; component: React.ComponentType }
+> = {
+    "absolute-value": {
+        title: "Absolute value as distance",
+        component: dynamic(() =>
+            import("@/components/course/interactive/AbsoluteValueLab").then(
+                (m) => m.AbsoluteValueLab,
+            ),
+        ),
+    },
+    "function-transform": {
+        title: "Function transformations",
+        component: dynamic(() =>
+            import("@/components/course/interactive/FunctionTransformLab").then(
+                (m) => m.FunctionTransformLab,
+            ),
+        ),
+    },
+    "unit-circle": {
+        title: "The unit circle and Euler's formula",
+        component: dynamic(() =>
+            import("@/components/course/interactive/UnitCircleLab").then(
+                (m) => m.UnitCircleLab,
+            ),
+        ),
+    },
+    series: {
+        title: "Partial sums of a geometric series",
+        component: dynamic(() =>
+            import("@/components/course/interactive/SeriesLab").then(
+                (m) => m.SeriesLab,
+            ),
+        ),
+    },
+    conic: {
+        title: "Conic sections in the plane",
+        component: dynamic(() =>
+            import("@/components/course/interactive/ConicLab").then(
+                (m) => m.ConicLab,
+            ),
+        ),
+    },
+    "set-venn": {
+        title: "Set operations on a Venn diagram",
+        component: dynamic(() =>
+            import("@/components/course/interactive/SetVennLab").then(
+                (m) => m.SetVennLab,
+            ),
+        ),
+    },
+    logic: {
+        title: "Truth table playground",
+        component: dynamic(() =>
+            import("@/components/course/interactive/LogicLab").then(
+                (m) => m.LogicLab,
+            ),
+        ),
+    },
+    binomial: {
+        title: "Pascal's triangle and binomial coefficients",
+        component: dynamic(() =>
+            import("@/components/course/interactive/BinomialLab").then(
+                (m) => m.BinomialLab,
+            ),
+        ),
+    },
+    "vector-playground": {
+        title: "Vectors, sums, projections and span",
+        component: dynamic(() =>
+            import("@/components/course/interactive/VectorPlaygroundLab").then(
+                (m) => m.VectorPlaygroundLab,
+            ),
+        ),
+    },
+    "matrix-transform": {
+        title: "How a 2×2 matrix moves the plane",
+        component: dynamic(() =>
+            import("@/components/course/interactive/MatrixTransformLab").then(
+                (m) => m.MatrixTransformLab,
+            ),
+        ),
+    },
+    "eigen-explorer": {
+        title: "Eigenvalues, eigenvectors and the unit circle",
+        component: dynamic(() =>
+            import("@/components/course/interactive/EigenExplorerLab").then(
+                (m) => m.EigenExplorerLab,
+            ),
+        ),
+    },
+    "derivative-explorer": {
+        title: "Secant lines approaching the tangent",
+        component: dynamic(() =>
+            import("@/components/course/interactive/DerivativeExplorerLab").then(
+                (m) => m.DerivativeExplorerLab,
+            ),
+        ),
+    },
+    "riemann-integral": {
+        title: "Riemann sums converging to an integral",
+        component: dynamic(() =>
+            import("@/components/course/interactive/RiemannIntegralLab").then(
+                (m) => m.RiemannIntegralLab,
+            ),
+        ),
+    },
+    "ode-explorer": {
+        title: "Solutions and slope fields of ODEs",
+        component: dynamic(() =>
+            import("@/components/course/interactive/OdeExplorerLab").then(
+                (m) => m.OdeExplorerLab,
+            ),
+        ),
+    },
+    "gradient-descent": {
+        title: "Gradient descent on a one-dimensional objective",
+        component: dynamic(() =>
+            import("@/components/course/interactive/GradientDescentLab").then(
+                (m) => m.GradientDescentLab,
+            ),
+        ),
+    },
+    "distribution-explorer": {
+        title: "Probability distributions and their parameters",
+        component: dynamic(() =>
+            import("@/components/course/interactive/DistributionExplorerLab").then(
+                (m) => m.DistributionExplorerLab,
+            ),
+        ),
+    },
+    "bayes-update": {
+        title: "Bayes' rule with natural frequencies",
+        component: dynamic(() =>
+            import("@/components/course/interactive/BayesUpdateLab").then(
+                (m) => m.BayesUpdateLab,
+            ),
+        ),
+    },
+    "softmax-explorer": {
+        title: "Softmax with temperature",
+        component: dynamic(() =>
+            import("@/components/course/interactive/SoftmaxExplorerLab").then(
+                (m) => m.SoftmaxExplorerLab,
+            ),
+        ),
+    },
+    "fourier-series": {
+        title: "Fourier partial sums and the Gibbs phenomenon",
+        component: dynamic(() =>
+            import("@/components/course/interactive/FourierSeriesLab").then(
+                (m) => m.FourierSeriesLab,
+            ),
+        ),
+    },
+    "kernel-ridge": {
+        title: "Kernel ridge regression with an RBF kernel",
+        component: dynamic(() =>
+            import("@/components/course/interactive/KernelRidgeLab").then(
+                (m) => m.KernelRidgeLab,
+            ),
+        ),
+    },
+    "optimal-transport": {
+        title: "Optimal transport between two distributions",
+        component: dynamic(() =>
+            import("@/components/course/interactive/OptimalTransportLab").then(
+                (m) => m.OptimalTransportLab,
+            ),
+        ),
+    },
+    "fisher-geometry": {
+        title: "Fisher geometry and natural gradient on the simplex",
+        component: dynamic(() =>
+            import("@/components/course/interactive/FisherGeometryLab").then(
+                (m) => m.FisherGeometryLab,
+            ),
+        ),
+    },
+};
+
+export function InteractiveFigure({
+    name,
+    caption,
+}: {
+    name: InteractiveName;
+    caption?: string;
+}) {
+    const lab = labs[name];
+    if (!lab) return null;
+    const Component = lab.component;
+
+    return (
+        <figure className="my-8 overflow-hidden rounded-2xl border border-kb-border bg-kb-surface-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-kb-border bg-kb-surface-2/45 px-5 py-3">
+                <div className="flex items-center gap-2.5">
+                    <span className="flex h-5 w-5 items-center justify-center rounded border border-kb-accent/40 font-kb-mono text-[10px] text-kb-accent">
+                        ƒ
+                    </span>
+                    <figcaption className="text-sm font-medium text-kb-fg">
+                        {lab.title}
+                    </figcaption>
+                </div>
+                <span className="font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-muted">
+                    Interactive lab
+                </span>
+            </div>
+            <div className="p-5">
+                <Component />
+            </div>
+            {caption && (
+                <div className="border-t border-kb-border bg-kb-bg/35 px-5 py-3 text-xs leading-relaxed text-kb-muted">
+                    {caption}
+                </div>
+            )}
+        </figure>
+    );
+}

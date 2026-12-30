@@ -2,13 +2,12 @@
 
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
 
 i18n
-    .use(LanguageDetector)
     .use(initReactI18next)
     .init({
-        fallbackLng: "ru",
+        lng: "en",
+        fallbackLng: "en",
         interpolation: {
             escapeValue: false
         },
@@ -17,148 +16,166 @@ i18n
                 translation: {
                     nav: {
                         home: "Home",
-                        about: "About me",
-                        techStack: "Tech Stack",
-                        projects: "Projects",
-                        experience: "Experience",
-                        contact: "Contacts",
-                        theme: "Theme",
+                        about: "Profile",
+                        techStack: "Toolchain",
+                        projects: "Artifacts",
+                        qa: "Queries",
+                        contact: "Uplink",
+                        openMenu: "Open navigation",
+                        closeMenu: "Close navigation",
+                        language: "Switch language",
+                    },
+                    lab: {
+                        sections: {
+                            about: "OPERATOR.LOG",
+                            tech: "TOOLCHAIN.SCAN",
+                            projects: "ARTIFACT.ARCHIVE",
+                            qa: "QUERY.INTERFACE",
+                            contact: "UPLINK.CHANNEL",
+                        },
+                        active: "ACTIVE",
+                        online: "ONLINE",
                     },
                     hero: {
-                        hello: "Hello, I'm",
+                        kicker: "PERSONAL LAB // NODE.01 // SYSTEM ONLINE",
+                        hello: "operator //",
                         me: "Tsarev Alexey",
-                        fullstack: "Fullstack",
-                        dev: "Developer",
-                        desc: "Building scalable web applications with modern technologies ensuring code and production quality.",
-                        viewWork: "View My Work",
-                        getInTouch: "Get In Touch"
+                        fullstack: "Fullstack / Deep Learning",
+                        dev: "Engineer",
+                        desc: "I build web systems and train deep-learning models — from React interfaces and Go services to PyTorch pipelines and LLM tooling.",
+                        viewWork: "Inspect artifacts",
+                        getInTouch: "Open uplink",
+                        statusLabel: "STATUS",
+                        statusValue: "ONLINE",
+                        baseLabel: "BASE",
+                        baseValue: "Barnaul, RU // UTC+7",
+                        focusLabel: "FOCUS",
+                        focusValue: "DEEP LEARNING / FULLSTACK",
+                        scroll: "Next module",
                     },
                     aboutMe: {
-                        about: "About",
-                        me: "me",
-                        title: "Get to know more about me and what I do",
+                        about: "Operator",
+                        me: "log",
+                        title: "Field notes from the lab: background, current focus and operating principles",
                         "0": {
-                            title: "My hobby",
-                            text: "In free time I learn how to use Go libraries and how to use cybersecurity tools. To stay healthy do sports and go for a walk a lot. Chess enjoyer!"
+                            title: "Off-grid research",
+                            text: "Outside the main loop I probe Go libraries and pentest tooling, keep the body maintained with sport and long walks, and run chess as a tactical side-process."
                         },
                         "1": {
-                            title: "Dev",
-                            text: "Specialized in React and Typescript, mostly use Vite as go to for development, also enjoy using PostgreSQL or MongoDB as data storage for fullstack app. Also, I know how to create GraphQL, REST and gRPC APIs with Go (full tech stack below)."
+                            title: "Core work",
+                            text: "Fullstack by background, deep learning by current focus: TypeScript and React on the interface, Go and Python on the backend, PostgreSQL and MongoDB for storage, PyTorch and the LLM stack for model work."
                         },
                         "2": {
-                            title: "Problem Solving",
-                            text: "Any problem can be solved given enough time. When I see that I don't know something I just go and learn new stuff as quick as possible, then use it."
+                            title: "Debug mindset",
+                            text: "No problem survives enough time and logs. When I hit an unknown, I isolate it, learn the missing piece fast and ship the fix."
                         },
                         "3": {
-                            title: "Innovation",
-                            text: "Actively use OpenCode to create boilerplate code, use DeepSeek to learn new things, enjoy tracking tech on Habr and vc.ru news - there're a lot of interesting repos on GitHub."
+                            title: "Tool-assisted R&D",
+                            text: "OpenCode and DeepSeek are part of the loop for boilerplate and fast research. I track fresh repos and engineering notes across GitHub, Habr and vc.ru."
                         }
                     },
                     techStack: {
                         tech: "Tech",
-                        stack: "Stack",
-                        caption: "Technologies I work with to build scalable applications"
+                        stack: "arsenal",
+                        caption: "Current loadout: web systems, data tooling and deep-learning pipelines.",
+                        manifest: "TOOLCHAIN.MANIFEST",
+                        nominal: "ALL SYSTEMS NOMINAL",
+                        modules: "{{count}} MODULES",
+                        neuralLabel: "NEURAL.NET // FORWARD PASS",
+                        neuralActive: "INFERENCE: ACTIVE",
+                        neuralHint: "POINTER: ROTATE FIELD",
+                        neuralAlt:
+                            "Decorative visualization of a five-layer neural network with signal pulses passing between nodes.",
                     },
                     projects: {
-                        featured: "Featured",
-                        projects: "Projects",
-                        label: "Here are some of the projects I've worked on",
-                        github: "View Projects on GitHub",
+                        featured: "Experiment",
+                        projects: "log",
+                        label: "Four builds from the lab archive — web systems, automation tools and experiments.",
+                        github: "Open full archive on GitHub",
+                        source: "Inspect source",
+                        build: "BUILD.ACTIVE",
                         projList: {
-                            FLAT: "Automated platform for real estate rental with support in remote deal processing.",
-                            Schedule: "A mobile app which has analytics board with tasks management, charts and tools to work with AI - user can use AI API to analyze his behavioural data.",
-                            AntiBS: "Chromium extension designed to track user activity and block requested websites.",
-                            "Collab Bot": "A Telegram bot which is designed to create space for people to exchange ideas and advertize personal services.",
-                        }
-                    },
-                    experience: {
-                        work: "Work",
-                        experience: "Experience",
-                        label: "My professional journey in tech",
-                        jobsList: {
-                            "0": {
-                                title: "Diplom Practice",
-                                company: "Novosibirsk State University",
-                                desc: "I've created Deep Reinforcment Learning algorithm which controls robotic manipulator to sort out different kind of litter.",
-                                location: "Novosibirsk, Russia"
-                            },
-                            "1": {
-                                title: "Lab Assistant",
-                                company: "Institute of Thermophysics at SB RAS",
-                                desc: "I was building programs for analysing hydro-sersor data + built particle segmentation and tracking algorithm.",
-                                location: "Novosibirsk, Russia"
-                            },
+                            FLAT: "Property-deal platform with a remote transaction pipeline: listings, document exchange and electronic signing for rental deals.",
+                            Schedule: "Mobile task-analytics app: behavioural data, charts and optional AI analysis through an external LLM API.",
+                            AntiBS: "Chromium extension that logs browsing activity and blocks chosen domains on demand — a personal telemetry filter.",
+                            "Collab Bot": "Telegram bot that spins up a space for exchanging ideas, finding partners and advertising personal services.",
                         }
                     },
                     contactMe: {
-                        getIn: "Get In",
-                        touch: "Touch",
-                        label: "Have a project in mind, job offer or want to collaborate? Feel free to reach out!"
+                        getIn: "Open",
+                        touch: "uplink",
+                        label: "Have a project, a research collaboration or a job offer? Open a channel — the terminal is listening.",
+                        copyEmail: "Copy address",
+                        copied: "Address copied",
+                        availability: "Accepting collaboration, freelance builds and engineering conversations — especially fullstack and deep-learning work.",
+                        panelLabel: "UPLINK.TERMINAL",
+                        channelOpen: "CHANNEL OPEN",
                     },
                     footer: {
                         made: "Made",
                         with: "with",
-                        and: "and"
+                        and: "and",
+                        status: "LAB ONLINE // BARNAUL, RU // UTC+7",
+                        backToTop: "Back to top",
                     },
                     qa: {
-                        label: "Some answers potential questions I can provide right now",
+                        label: "Queries read from local memory — likely questions and honest answers.",
                         "0": {
-                            title: "Desirable pay",
-                            answer: "While I'm in the internship - pay from 60 000 roubles seems fair, after that - from 120 000 roubles with the ability of growth depending on my work performance. My target is 300 000 roubles per month - feels possible."
+                            title: "Target compensation",
+                            answer: "During the internship, 60 000 roubles per month feels fair; after that, from 120 000 roubles with room to grow based on performance. My target is 300 000 roubles per month — that feels achievable."
                         },
                         "1": {
-                            title: "What's your level of education?",
-                            answer: "I've got bachelor's degree at Novosibirsk State University in the Institute of Intellectual Robotics - Mechatronics and Robotics."
+                            title: "Education / background",
+                            answer: "Bachelor's degree from Novosibirsk State University, Institute of Intellectual Robotics — Mechatronics and Robotics, graduated in June 2025."
                         },
                         "2": {
-                            title: "What's your level of English?",
-                            answer: "I didn't complete any tests to confirm my English level, but my personal rating - B2/C1: can understand any English speech, can read English text fluently with little help from translation engines, also can speak English but for now never had practical application of speaking skills (only in the thought process...). Through usage can easily improve this skills, this I can say about absolutely every skill actually."
+                            title: "English proficiency",
+                            answer: "I haven't taken a formal English test, so this is a self-assessment: B2. I understand spoken English well, read technical English fluently with occasional translation help, and can hold a conversation — I just haven't had much real-world speaking practice yet. Like any skill, it improves quickly with use."
                         },
                         "3": {
-                            title: "Are there any particular tasks you're interested in at the job?",
-                            answer: "I understand full range of tasks I might need to do as frontend/fullstack developer, so I don't mind doing any tasks which are part of my exact job. If there is any new project, I'd be grateful to participate in development of such."
+                            title: "Preferred work",
+                            answer: "I'm open to fullstack and deep-learning work: building and maintaining web services and interfaces, training and evaluating models, wiring LLM pipelines, and handling the data around them. I'm especially glad to join new products where I can take a feature from idea to production."
                         },
                         "4": {
-                            title: "Where do you live right now?",
-                            answer: "Right now I live in Barnaul, Russia. This year I'm going to move to Novosibirsk after I find the job as a frontend/fullstack developer."
+                            title: "Current location",
+                            answer: "Based in Barnaul, Russia. Remote work is not a problem. I plan to relocate to Novosibirsk once I find the right fullstack or deep-learning role."
                         },
                         "5": {
-                            title: "Which dev grade do you have right now?",
-                            answer: "I have little experience doing commercial development, so right now I consider myself intern/junior on job market. If I had to tell you which grade I would place on myself in terms of skills I would say middle for sure, but let's be real - I have little commercial experience, so I don't mind being intern or junior."
+                            title: "Current dev grade",
+                            answer: "I have little commercial development experience so far, so on the job market I place myself at intern/junior level. By raw skill I'd say middle, but let's be honest: with limited commercial experience, I'm fine starting as an intern or junior and growing from there."
                         },
                         "6": {
-                            title: "Which soft-skills you have?",
+                            title: "Soft skills / human interface",
                             answer: `
-* I can give presentation in front of any amount of people, even unprepared if I know the topic (if needed - I happened with me several times already).
-* I'm decent at sales and negotiating with people - know how to get what person/company needs right now and with that give the person ideas on which product they should use.
-* I can clearly and without anger resolve arguments between people - just basic communication and listening, I don't like to get angry over topics of little importance to me (arguing about something is one of them).
-* I have critical thinking - it seems to me like a natural ability, but I have to tell you - I really developed this ability through big amount of work on my character and my assumptions (developing growth mindset after living in poor environment was very hard).
-* I can easily communicate with anybody if I need to - so, if I need to talk with somebody I can do it with relative ease (only if I need to - talking to colleagues or users will be no problem).
+* I can give a presentation in front of any size of audience — even unprepared, as long as I know the topic; this has already happened more than once.
+* Sales and negotiation: I can quickly read what a person or company needs and frame a product around that need.
+* Conflict resolution: I stay calm, listen first and de-escalate; arguing over low-stakes details isn't useful to me.
+* Critical thinking: built deliberately through work on my character and assumptions — growing a growth mindset after living in a poor environment was hard.
+* Communication: if a conversation has a purpose, I can start it with anyone — colleagues, users or strangers. On the job this isn't a problem.
 
-The list can be very big considering only sales skills required to make money but I think this is enough - other skills you can view in my hh.ru resume.
+The list could go on, especially on the sales side, but this covers the essentials — the rest is in my hh.ru resume.
                             `
                         },
                         "7": {
-                            title: "What were you doing while studying at NSU except main studies?",
+                            title: "Beyond the main curriculum",
                             answer: `
-* Starting from 3rd year in HSU actively engaged in body training - 3 times a week in average.
-* In my 3rd year also started attending course on business administration from SBMA business club.
-* At the 13th season of SMBA create a fullstack real estate aggregator for real estate promotion and digital registration and signing for rental transactions.
-* In 2023 I was forking as a lab assistant (programmer) in Institute of Thermophysics SB RAS.
-* I was helping with initiation of first-year students starting from 3rd year in NSU.
-* In August 2024 I've built a Telegram bot to help people search sports partner (Sportics Bot - I'm recreating it into Collab Bot right now).
-* From September 2024 me and my colleague started a running club for colleagues in SBMA business club - I've left the club in June 2025.
-* Starting from half of my 3rd year in NSU I started visiting and working with psychologist on my fears and overall mental problems which were restricting abilities to interact with people, learn and act in certain situations (and a lot of different deep personal issues).
-* In my 4th year I started visiting psychotherapeutic group and worked on my social skills while helping other people solve their problems.
-* In the fall of 2024 I've joined closed business club Anomaly (owner - Mikhail Grebenyuk), learned some courses from there and helped with some events (October 2024 - joined the club and started working on my sales skills, April 2025 - volunteered to help with public event on the topic of business analysis).
-* In the spring of 2025 I've built a social networking Telegram bot for SMBA business club (based on Sportics Bot - as I said, it's being reconstructed into other bot called Collab Bot).
-* I've successfully defended my diploma thesis titled "Recognition, capturing and sorting hard trash object with computer vision algorithms and algorithms of deep reinforcement learning". Right now I'm working on remake of this project - side research thing.
-* In July and August of 2025 worked as real estate agent and proficciently developed sales skills and skills of working in teams at "Etagi" real estate agency.
+* Starting from my 3rd year at NSU, regular body training — about 3 sessions a week on average.
+* In my 3rd year I took a business administration course at the SBMA business club and joined SMBA season XIII; from season XIV I helped the club as a volunteer.
+* In season XIII of SMBA I built a fullstack real estate aggregator for property promotion with a path toward digital registration and signing of rental transactions (FLAT).
+* In 2023 I worked as a laboratory assistant (programmer) at the Institute of Thermophysics SB RAS.
+* From my 3rd year at NSU I helped organize freshman initiation events at the Institute of Intellectual Robotics.
+* In August 2024 I built a Telegram bot for finding sports partners (Sportics Bot — now being reworked into Collab Bot).
+* In September 2024 my colleague and I started a running club for the SBMA business club; I left the club in June 2025.
+* From the middle of my 3rd year I worked with a psychologist on fears and mental barriers that got in the way of interacting, learning and acting; in my 4th year I joined a psychotherapy group to work on social skills and help others with their problems.
+* In autumn 2024 I joined the closed business club Anomaly (Mikhail Grebenyuk), took courses on sales and business, and in April 2025 volunteered at a public business-analysis event.
+* In spring 2025 I built a social-networking Telegram bot for the SMBA business club (SMBA Bot, adapted from Sportics Bot — now evolving into Collab Bot for wider use).
+* I defended my diploma thesis with honors: "Recognition, capturing and sorting of solid waste using computer vision and deep reinforcement learning algorithms." I'm now revisiting the project as a side research track, using OpenCode in the loop.
+* July–August 2025: worked as a real estate agent at Etagi, sharpening sales and teamwork skills.
                             `
                         },
                         "8": {
-                            title: "Did you ever work somewhere outside of tech?",
-                            answer: `Yes! I've tried to work as a salesman in the fall of 2024 (falied miserably - made only 5000 roubles), then I've worked as a real estate agent in "Etagi" real estate agency - this time made 40 000 roubles and made more than 1000 calls in my first month (first and last - worked only for 1 month).`
+                            title: "Work outside tech",
+                            answer: "Yes — I field-tested sales in autumn 2024 and failed badly (5 000 roubles earned). Then I worked as a real estate agent at Etagi: 40 000 roubles and more than 1 000 calls in my first month. I lasted one month and learned a lot about what I don't want to do."
                         }
                     }
                 }
@@ -167,148 +184,166 @@ The list can be very big considering only sales skills required to make money bu
                 translation: {
                     nav: {
                         home: "Главная",
-                        about: "Обо мне",
+                        about: "Профиль",
                         techStack: "Стек",
-                        projects: "Проекты",
-                        experience: "Опыт",
-                        contact: "Контакты",
-                        theme: "Тема",
+                        projects: "Артефакты",
+                        qa: "Запросы",
+                        contact: "Канал",
+                        openMenu: "Открыть навигацию",
+                        closeMenu: "Закрыть навигацию",
+                        language: "Переключить язык",
+                    },
+                    lab: {
+                        sections: {
+                            about: "ЛОГ ОПЕРАТОРА",
+                            tech: "СКАНИРОВАНИЕ СТЕКА",
+                            projects: "АРХИВ АРТЕФАКТОВ",
+                            qa: "ИНТЕРФЕЙС ЗАПРОСОВ",
+                            contact: "КАНАЛ СВЯЗИ",
+                        },
+                        active: "АКТИВЕН",
+                        online: "ОНЛАЙН",
                     },
                     hero: {
-                        hello: "Привет, я",
+                        kicker: "ЛИЧНАЯ ЛАБОРАТОРИЯ // УЗЕЛ 01 // СИСТЕМА ОНЛАЙН",
+                        hello: "оператор //",
                         me: "Царев Алексей",
-                        fullstack: "Фуллстек",
-                        dev: "Разработчик",
-                        desc: "Создаю простые и масштабируемые приложения. Использую современные технологии, которые упрощают разработку и отладку приложений.",
-                        viewWork: "Мои работы",
-                        getInTouch: "Связь со мной"
+                        fullstack: "Инженер",
+                        dev: "Fullstack / Deep Learning",
+                        desc: "Собираю веб-системы и обучаю модели глубокого обучения — от React-интерфейсов и Go-сервисов до PyTorch-пайплайнов и LLM-инструментов.",
+                        viewWork: "Смотреть артефакты",
+                        getInTouch: "Открыть канал",
+                        statusLabel: "СТАТУС",
+                        statusValue: "ОНЛАЙН",
+                        baseLabel: "БАЗА",
+                        baseValue: "Барнаул, РФ // UTC+7",
+                        focusLabel: "ФОКУС",
+                        focusValue: "DEEP LEARNING / FULLSTACK",
+                        scroll: "Следующий модуль",
                     },
                     aboutMe: {
-                        about: "Про",
-                        me: "меня",
-                        title: "Кратко обо мне и чем я занимаюсь в свободное время",
+                        about: "Лог",
+                        me: "оператора",
+                        title: "Полевые заметки из лаборатории: база, текущий фокус и рабочие принципы",
                         "0": {
-                            title: "Хобби",
-                            text: "Изучаю библиотеки Go и инструменты пентеста (заинтересовала тема). Чтобы оставаться здоровым, занимаюсь споротом и часто выхожу из дома на прогулку по улице. Еще нравятся шахматы)"
+                            title: "Исследования вне контура",
+                            text: "Вне основного цикла изучаю библиотеки Go и инструменты пентеста, поддерживаю тело спортом и долгими прогулками, а шахматы держу как тактический побочный процесс."
                         },
                         "1": {
-                            title: "Разработка",
-                            text: "Силен в Typescript, React и часто использую Vite для разработки. Кроме этого, использую Go для разработки бэкенд приложений, Python для создания ботов в Telegram и разбираююсь в работе баз данных (MongoDB, PostgreSQL)"
+                            title: "Основной контур",
+                            text: "По базе — fullstack, по текущему фокусу — глубокое обучение: TypeScript и React на интерфейсе, Go и Python на бэкенде, PostgreSQL и MongoDB для хранения данных, PyTorch и LLM-стек для работы с моделями."
                         },
                         "2": {
-                            title: "Решение Проблем",
-                            text: "Любая проблема решается. Есть задача - всегда смогу найти решения и технологии, которые подойдут под любую бизнес-задачу, или смогу создать свою."
+                            title: "Режим отладки",
+                            text: "Ни одна задача не выживает при достатке времени и логов. Встречая неизвестное, я изолирую его, быстро добираю недостающее и довожу фикс до продакшена."
                         },
                         "3": {
-                            title: "Инновации",
-                            text: "Использую OpenCode для генерации шаблонного кода и часто использую DeepSeek для обучения. Каждый день интересуют новыми технологиями, читаю vc.ru и Habr - часто попадаются интересные проекты на GitHub."
+                            title: "R&D с инструментами",
+                            text: "OpenCode и DeepSeek — часть цикла для шаблонного кода и быстрой разведки. Слежу за свежими репозиториями и инженерными заметками на GitHub, Habr и vc.ru."
                         }
                     },
                     techStack: {
-                        tech: "Технологии",
-                        stack: "", // на английском Tech Stack, а на русском можно сократить до одного слова
-                        caption: "Все, что я использую для создания приложений"
+                        tech: "Технологический",
+                        stack: "арсенал",
+                        caption: "Текущая конфигурация: веб-системы, инструменты для данных и пайплайны глубокого обучения.",
+                        manifest: "TOOLCHAIN.MANIFEST",
+                        nominal: "ВСЕ СИСТЕМЫ В НОРМЕ",
+                        modules: "{{count}} МОДУЛЕЙ",
+                        neuralLabel: "НЕЙРОСЕТЬ // ПРЯМОЙ ПРОХОД",
+                        neuralActive: "ВЫВОД: АКТИВЕН",
+                        neuralHint: "КУРСОР: ВРАЩЕНИЕ ПОЛЯ",
+                        neuralAlt:
+                            "Декоративная визуализация пятислойной нейронной сети с импульсами сигналов между узлами.",
                     },
                     projects: {
-                        featured: "Основные",
-                        projects: "Проекты",
-                        label: "Примеры проектов, над которыми я работаю сейчас",
-                        github: "Проекты на GitHub",
+                        featured: "Журнал",
+                        projects: "экспериментов",
+                        label: "Четыре сборки из архива лаборатории — веб-системы, автоматизация и эксперименты.",
+                        github: "Открыть архив на GitHub",
+                        source: "Изучить исходники",
+                        build: "СБОРКА АКТИВНА",
                         projList: {
-                            FLAT: "Агрегатор недвижимости для сделок на расстоянии - оплата, заполнение и подписание документов электронно.",
-                            Schedule: "Мобильное приложение для анализа выполнения своих задач при помощи графиков и диаграм. Также есть поддержка аналитики от ИИ.",
-                            AntiBS: "Chromium расширение для отслеживания своей активности в Интернете, которое также можно использовать для блокировки вебсайтов.",
-                            "Collab Bot": "Telegram бот для нетворкинга и обмена навыками. Сделан для того, чтобы предпринимателю или специалисту легче было найти необходимую экспертизу.",
-                        }
-                    },
-                    experience: {
-                        work: "Опыт",
-                        experience: "Работы",
-                        label: "Мой опыт работы в сфере профессиональной разработки",
-                        jobsList: {
-                            "0": {
-                                title: "Дипломная Практика",
-                                company: "Новосибирский Государственный Университет",
-                                desc: "Создал алгоритм глубокого обучения с подкреплением для того, чтобы робот-манипулятор мог сортировать мусор по разным категориям.",
-                                location: "Новосибирск, Россия"
-                            },
-                            "1": {
-                                title: "Лаборант",
-                                company: "Институт Теплофизики СО РАН",
-                                desc: "Создавал инструменты для работы с лабораторными данными, включаю обработку данных с гидродатчиков и обработку видеопотока с сегментацией и отслеживанием частиц с датчика ЛДИС.",
-                                location: "Новосибирск, Россия"
-                            }
+                            FLAT: "Платформа для сделок с недвижимостью и удалённого оформления: объявления, обмен документами и электронное подписание договоров аренды.",
+                            Schedule: "Мобильное приложение для аналитики задач: поведенческие данные, графики и опциональный ИИ-разбор через внешний LLM API.",
+                            AntiBS: "Chromium-расширение, которое логирует активность в сети и по запросу блокирует выбранные домены — персональный телеметрический фильтр.",
+                            "Collab Bot": "Telegram-бот, который создаёт пространство для обмена идеями, поиска партнёров и продвижения личных услуг.",
                         }
                     },
                     contactMe: {
-                        getIn: "Связаться со",
-                        touch: "Мной",
-                        label: "Если хотите предложить сотрудничество - пишите по ссылкам ниже!"
+                        getIn: "Открыть",
+                        touch: "канал",
+                        label: "Есть проект, идея для исследования или предложение о работе? Открывайте канал — терминал на связи.",
+                        copyEmail: "Скопировать адрес",
+                        copied: "Адрес скопирован",
+                        availability: "Открыт к сотрудничеству, фриланс-сборкам и инженерным разговорам — особенно по fullstack и глубокому обучению.",
+                        panelLabel: "UPLINK.TERMINAL",
+                        channelOpen: "КАНАЛ ОТКРЫТ",
                     },
                     footer: {
                         made: "Сделано",
                         with: "с",
-                        and: "и"
+                        and: "и",
+                        status: "ЛАБОРАТОРИЯ ОНЛАЙН // БАРНАУЛ, РФ // UTC+7",
+                        backToTop: "Наверх",
                     },
                     qa: {
-                        label: "Ответы на потенциальные вопросы, которые могут возникнут заранее",
+                        label: "Запросы из локальной памяти — вероятные вопросы и честные ответы.",
                         "0": {
-                            title: "Желаемый уровень дохода",
-                            answer: "Во время стажировки - от 60 000 рублей вполне адекватный уровень оплаты, дальше - от 120 000 рублей с возможностью роста. Сам хочу дорасти до уровня в 300 000 рублей в месяц, что считаю вполне реальным."
+                            title: "Целевая компенсация",
+                            answer: "На стажировке 60 000 рублей в месяц считаю адекватной ставкой; дальше — от 120 000 рублей с ростом по результатам работы. Целюсь в 300 000 рублей в месяц — выглядит достижимо."
                         },
                         "1": {
-                            title: "Какой у тебя уровень образования?",
-                            answer: 'Я закончил бакалавриат Новосибирского Государственного Университета - факультет ИИР (Институт Интеллектуальной Робототехники), направление "Мехатроника и робототехника". Закончил учебу в 2025 году, в июне.'
+                            title: "Образование и база",
+                            answer: "Бакалавриат Новосибирского государственного университета, Институт интеллектуальной робототехники, направление «Мехатроника и робототехника». Окончил в июне 2025 года."
                         },
                         "2": {
-                            title: "Каким уровнем английского владеешь?",
-                            answer: 'На данный момент тестирование на навык не проходил, но могу оценить себя на B2 в использовании английского языка: слушание, понимание языка, использование языка на практике (написание текста и кода, речь). Могу идеально понимать речь и могу вести диалог (иногда может быть так, что слово не вспоминается нужное, но сейчас редко).'
+                            title: "Уровень английского",
+                            answer: "Формального теста не проходил, поэтому это самооценка — B2. Хорошо понимаю английскую речь на слух, свободно читаю технические тексты (иногда с помощью переводчика) и могу поддержать разговор; реальной разговорной практики пока было мало. Как и любой навык, язык быстро прокачивается через использование."
                         },
                         "3": {
-                            title: "Какие рабочие задачи тебя интересуют?",
-                            answer: 'Я готов выполнять любую задачу, которая касается работы fullstack/frontend разработчика касаемо написания нового кода или поддержки кода. Также к таким задачам можно отнести soft-skills (общение с клиентом, работа в команде с разными специалистами, включая не разработчиков - это вообще не проблема) - в общем, все, что в обязанностях программиста на работе. Особенно буду рад участвовать в разработке, тестировании, публикации и правке новых или существующих проектов и продуктов!'
+                            title: "Какие задачи интересны",
+                            answer: "Открыт к fullstack- и deep-learning-задачам: разработка и поддержка веб-сервисов и интерфейсов, обучение и оценка моделей, сборка LLM-пайплайнов и работа с данными вокруг них. Особенно рад новым продуктам, где можно провести фичу от идеи до продакшена."
                         },
                         "4": {
-                            title: "Где на данный момент проживаешь?",
-                            answer: "На данный момент проживаю в Барнауле, так как после учебы пришлось переехать из Новосибирска. Могу работать дистанционно без проблем (со временем перееду в другой город - планировал назад в Новосибирск на время)."
+                            title: "Текущая дислокация",
+                            answer: "Живу в Барнауле, удалённая работа не проблема. Планирую переехать в Новосибирск, когда найду подходящую роль в fullstack или глубоком обучении."
                         },
                         "5": {
-                            title: "Какой грейд разработчика у тебя сейчас?",
-                            answer: "У меня довольно мало опыта коммерческой разработки, тем более по желаемой специальности, поэтому оцениваю себя как Intern или Junior."
+                            title: "Текущий грейд",
+                            answer: "Коммерческого опыта разработки пока мало, поэтому на рынке оцениваю себя как intern/junior. По уровню навыков сказал бы middle, но без лишних иллюзий: с небольшим коммерческим опытом готов стартовать как intern или junior и быстро расти."
                         },
                         "6": {
-                            title: "Какие soft-skills у тебя есть?",
+                            title: "Soft skills / человеческий интерфейс",
                             answer: `
-* Я могу легко сделать презентацию перед любым количеством людей - в том числе незапланированные презентации, если в теме средне разбираюсь (что-то знаю на тему).
-* Я неплохо разобрался и умею использовать навыки продаж, что позволяет мне понять потребности других людей, разобраться в том, как я/мы можем решить проблему человека/людей/компании подходящим образом.
-* Могу спокойно помочь разрешить спор, включая споры со мной. Это не сложно, так как я понимаю, что от этого нет никакой пользы - можно просто вместе во всем разобраться на месте.
-* Обладаю высоким уровнем критического мышления - как минимум могу это подтвердить тем, что я пошел к психологу, чтобы разобраться со своими личными проблемами, решил уделить полгода после учебы в НГУ, чтобы подкачать свои навыки как программист, участвовал в двух бизнес-клубах (SMBA и Аномалия), чтобы разобраться как с личными проблемами в характере, так и понять, как люди зарабатывают большие деньги.
-* Если есть необходимость, могу без проблем начать диалог к кем угодно: когда есть смысл в общении с другим человеком, у меня не возникает никаких трудностей в общении (то есть, на работе проблем не будет в общении с коллегами).
+* Могу сделать презентацию перед любой аудиторией — даже без подготовки, если владею темой; такое уже случалось не раз.
+* Продажи и переговоры: быстро считываю, что нужно человеку или компании, и умею упаковать продукт под эту потребность.
+* Разрешение споров: сохраняю спокойствие, сначала слушаю и снимаю напряжение; спорить по мелочам мне просто неинтересно.
+* Критическое мышление: развивал осознанно через работу над характером и установками — выход из бедной среды и рост мышления дались непросто.
+* Коммуникация: если у разговора есть цель, могу начать его с кем угодно — с коллегой, пользователем или незнакомцем. На работе это не проблема.
 
-Это краткий набор soft-skills - остальные можете посмотреть в резюме hh.ru
+Список можно продолжать, особенно в части продаж, но главное здесь — остальное есть в резюме на hh.ru.
                             `
                         },
                         "7": {
-                            title: "Чем занимался в ВУЗе и чем занимаешься сейчас, кроме разработки нейронных сетей?",
+                            title: "Вне основной программы",
                             answer: `
-* Начиная с 3 курса в НГУ, активно занимаюсь спортом - в среднем 3 раза в неделю.
-* На 3 курсе начал участие в 13 сезоне бизнес клубе SMBA - сначала на их курсе как ученик (SMBA-XIII - курсы по soft- и hard-skills), а с 14 сезона стал помогать клубу как волонтер.
-* На 13 сезоне SMBA создал платформу-агрегатор недвижимости для продвижения недвижимости с перспективой оформления электронных сделок (FLAT).
-* В 2023 году работал лаборантом (программистом) в Институте Теплофизики СО РАН.
-* Начиная с 3 курса, каждый год помогал в организации посвещения первокурсников на нашем факультете ИИР (Институт Интеллектуальной Робототехники).
-* Летом между 3 и 4 курсом создал Telegram бота для поиска партнера для тренировок (Sportics Bot - сейчас переделываю в Collab Bot).
-* Организовывал спортивные мероприятия в бизнес клубе SMBA + приглашали других студентов тоже (организовали SMBA Running Club - клуб, куда люди приходят бегать).
-* С середины 3 курсы до конца 4 курса ходил к психологу - решал реальные проблемы характера (были проблемы с прямотой, уверенностью, и в общении в противоположным полом + масса личных проблем).
-* На 4 курсе ходил на психотерапевтическую группу, чтобы улучшить воспроизведение мыслей + решить личные проблемы и пообщаться с другими членами группы.
-* Осенью 2024 года вступил в закрытый бизнес клуб Аномалия (организатор пространства - Михаил Гребенюк), начал изучать курсы по продажам и созданию бизнеса + и неплохо проявил себя как член клуба в некоторых инстанциях (осенью 2024 года - вступил и начал работать над навыками продаж, апрель 2025 - помог организовать бизнес-разборы в Новосибирске, был волонтером).
-* Весной 2025 года создал Telegram бота для нетворкинга внутри бизнес клуба SMBA - SMBA Bot (адаптировал от Sportics Bot - сейчас переделываю в Collab Bot для общего пользования и поиска возможностей сотрудничества).
-* Защитил дипломную работу на отлично - тема "Распознавание, захват и сортировка твердых отходов при помощи алгоритмов компьютерного зрения и алгоритмов глубокого обучения с подкреплением". На текущий момент решил возобновить работу над проектом - стало интересно, что сейчас смогу сделать + использую OpenCode.
-* Закрепил навыки продаж и работы в команде, работая риелтором в АН "Этажи" (июль-август 2025 года).
+* С 3 курса НГУ — регулярные тренировки, в среднем около 3 раз в неделю.
+* На 3 курсе прошёл курс по бизнес-администрированию в бизнес-клубе SMBA и попал в сезон SMBA-XIII; с XIV сезона помогал клубу как волонтёр.
+* На XIII сезоне SMBA создал fullstack-агрегатор недвижимости для продвижения объектов с прицелом на электронное оформление и подписание сделок аренды (FLAT).
+* В 2023 году работал лаборантом (программистом) в Институте теплофизики СО РАН.
+* С 3 курса НГУ помогал организовывать посвящение первокурсников в Институте интеллектуальной робототехники.
+* В августе 2024 года собрал Telegram-бота для поиска партнёров по тренировкам (Sportics Bot — сейчас переделываю в Collab Bot).
+* В сентябре 2024 года вместе с коллегой запустил беговой клуб для бизнес-клуба SMBA; вышел из клуба в июне 2025 года.
+* С середины 3 курса работал с психологом над страхами и внутренними барьерами, мешавшими общаться, учиться и действовать; на 4 курсе ходил в психотерапевтическую группу, чтобы прокачать социальные навыки и помогать другим с их запросами.
+* Осенью 2024 года вступил в закрытый бизнес-клуб «Аномалия» (Михаил Гребенюк), прошёл курсы по продажам и бизнесу, а в апреле 2025 года волонтёрил на публичном мероприятии по бизнес-анализу.
+* Весной 2025 года собрал Telegram-бота для нетворкинга внутри бизнес-клуба SMBA (SMBA Bot на базе Sportics Bot — сейчас развивается в Collab Bot для общего пользования).
+* Защитил диплом на отлично: «Распознавание, захват и сортировка твёрдых отходов с помощью алгоритмов компьютерного зрения и глубокого обучения с подкреплением». Сейчас возвращаюсь к проекту как к побочной исследовательской ветке и использую в работе OpenCode.
+* Июль–август 2025 года: работал риелтором в АН «Этажи», прокачал навыки продаж и командной работы.
                             `
                         },
                         "8": {
-                            title: "Работал ли кем-нибудь, кроме как программистом?",
-                            answer: `Да - попытался стать профессиональным продажником. Осенью 2024 года решил попробовать работу продажником, зная спрос на профессию и ценность навыков, которые получу после работы. Несмотря на хайп навыка, я недооценил, насколько сложно будет стать продажником: я устроился в одну компанию работать, но совсем ненадолго - не смог выдержать; холодные звонки, сложно заработать деньги, оплата только по совершению сделки и много труда - неперспективно было.`
+                            title: "Опыт вне кода",
+                            answer: "Да. Осенью 2024 года попробовал себя в продажах и провалился (заработал 5 000 рублей). Затем работал риелтором в АН «Этажи»: 40 000 рублей и больше 1 000 звонков за первый месяц. Продержался месяц и хорошо понял, чего точно не хочу делать."
                         }
                     }
                 }
