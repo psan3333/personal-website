@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { gsap } from "gsap";
 import { Menu, X } from "lucide-react";
 import { cn } from "../lib/utils";
@@ -103,7 +102,7 @@ export function Navbar() {
             <div className="pl-scroll-progress" aria-hidden="true" />
             <div className="pl-container">
                 <div className="flex h-11 items-center justify-between gap-4">
-                    <Link
+                    <a
                         href="/"
                         className="font-pl-mono text-base font-semibold tracking-tight text-pl-fg transition-colors hover:text-pl-accent"
                         aria-label="psan3333 — home"
@@ -112,7 +111,7 @@ export function Navbar() {
                         <span className="pl-cursor" aria-hidden="true">
                             _
                         </span>
-                    </Link>
+                    </a>
 
                     <div className="hidden items-center gap-7 lg:flex">
                         {navItems.map((item) => (

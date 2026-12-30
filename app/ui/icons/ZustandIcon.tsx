@@ -7,7 +7,7 @@ const ZustandIcon: IconType = ({ size, className }) => {
     return (
         <Image
             className={className}
-            src="/Zustand.svg"
+            src="/Zustand.webp"
             width={size as number}
             height={size as number}
             alt="Zustand brand Icon"

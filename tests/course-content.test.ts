@@ -200,7 +200,7 @@ describe("course content integrity", () => {
         expect(lastLocation?.next).toBeUndefined();
         expect(lastLocation?.previous).toBeDefined();
         expect(lastLocation?.module.id).toBe("M27");
-        expect(lessonHref(first!.slug)).toBe(`${COURSE_HREF}/why-deep-math`);
+        expect(lessonHref(first!.slug)).toBe(`${COURSE_HREF}why-deep-math/`);
     });
 
     it("contains valid TeX, no control characters and no unsupported display delimiters", () => {

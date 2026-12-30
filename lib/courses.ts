@@ -71,7 +71,7 @@ export const TRACKS = [
     {
         slug: TRACK,
         name: COURSE.trackTitle,
-        href: `/en/tutorials/${TRACK}`,
+        href: `/en/tutorials/${TRACK}/`,
         description:
             "A complete theory-first path from high-school algebra to the analysis, probability and optimization behind deep learning.",
         courseCount: COURSES.filter((course) => course.trackSlug === TRACK).length,

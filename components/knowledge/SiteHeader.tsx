@@ -1,12 +1,11 @@
-import Link from "next/link";
 
-const courseHref = "/en/tutorials/math/math-for-deep-learning-in-depth";
+const courseHref = "/en/tutorials/math/math-for-deep-learning-in-depth/";
 
 export function SiteHeader() {
     return (
         <header className="sticky top-0 z-50 border-b border-kb-border/80 bg-kb-bg/85 backdrop-blur-xl">
             <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
-                <Link
+                <a
                     href="/"
                     className="group flex items-center gap-3"
                     aria-label="psan3333 knowledge home"
@@ -20,30 +19,30 @@ export function SiteHeader() {
                             / knowledge
                         </span>
                     </span>
-                </Link>
+                </a>
 
                 <nav
                     aria-label="Main navigation"
                     className="flex items-center gap-4 text-[13px] text-kb-muted sm:gap-7"
                 >
-                    <Link
-                        href="/en/tutorials"
+                    <a
+                        href="/en/tutorials/"
                         className="transition-colors hover:text-kb-fg"
                     >
                         Tutorials
-                    </Link>
-                    <Link
+                    </a>
+                    <a
                         href={courseHref}
                         className="hidden transition-colors hover:text-kb-fg sm:inline"
                     >
                         Math course
-                    </Link>
-                    <Link
-                        href="/about_me"
+                    </a>
+                    <a
+                        href="/about_me/"
                         className="transition-colors hover:text-kb-fg"
                     >
                         About me
-                    </Link>
+                    </a>
                 </nav>
             </div>
         </header>

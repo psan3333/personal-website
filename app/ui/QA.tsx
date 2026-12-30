@@ -3,12 +3,23 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "../lib/utils";
+import dynamic from "next/dynamic";
 import { Plus } from "lucide-react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { SectionHeading } from "./SectionHeading";
+
+const QAMarkdown = dynamic(
+    () => import("./QAMarkdown").then((module) => module.QAMarkdown),
+    {
+        ssr: false,
+        loading: () => (
+            <p className="font-pl-mono text-[10px] tracking-[0.14em] text-pl-fg-subtle uppercase">
+                Loading answer…
+            </p>
+        ),
+    },
+);
 
 const NUM_OF_QA = 8;
 
@@ -56,9 +67,9 @@ function QAElement({ index }: { index: number }) {
                 <div className="overflow-hidden">
                     <div className="border-t border-pl-border px-5 py-5 md:px-6 md:pl-[6.1rem]">
                         <div className="pl-prose">
-                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                                {t(`qa.${index}.answer`)}
-                            </ReactMarkdown>
+                            {isOpen && (
+                                <QAMarkdown text={t(`qa.${index}.answer`)} />
+                            )}
                         </div>
                     </div>
                 </div>

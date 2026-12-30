@@ -1,5 +1,56 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { InteractiveName } from "@/lib/course/types";
+
+function LabLoading() {
+    return (
+        <div className="flex min-h-44 items-center justify-center font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/60">
+            Loading interactive lab…
+        </div>
+    );
+}
+
+function lazyLab(
+    loader: () => Promise<React.ComponentType>,
+): React.ComponentType {
+    return dynamic(loader, { ssr: false, loading: () => <LabLoading /> });
+}
+
+function LazyLab({ component: Component }: { component: React.ComponentType }) {
+    const mountRef = useRef<HTMLDivElement>(null);
+    const [shouldMount, setShouldMount] = useState(false);
+
+    useEffect(() => {
+        if (shouldMount) return;
+        const target = mountRef.current;
+        if (!target) return;
+
+        if (typeof IntersectionObserver === "undefined") {
+            const timer = window.setTimeout(() => setShouldMount(true), 0);
+            return () => window.clearTimeout(timer);
+        }
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    setShouldMount(true);
+                    observer.disconnect();
+                }
+            },
+            { rootMargin: "240px 0px" },
+        );
+        observer.observe(target);
+        return () => observer.disconnect();
+    }, [shouldMount]);
+
+    return (
+        <div ref={mountRef}>
+            {shouldMount ? <Component /> : <LabLoading />}
+        </div>
+    );
+}
 
 const labs: Record<
     InteractiveName,
@@ -7,7 +58,7 @@ const labs: Record<
 > = {
     "absolute-value": {
         title: "Absolute value as distance",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/AbsoluteValueLab").then(
                 (m) => m.AbsoluteValueLab,
             ),
@@ -15,7 +66,7 @@ const labs: Record<
     },
     "function-transform": {
         title: "Function transformations",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/FunctionTransformLab").then(
                 (m) => m.FunctionTransformLab,
             ),
@@ -23,7 +74,7 @@ const labs: Record<
     },
     "unit-circle": {
         title: "The unit circle and Euler's formula",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/UnitCircleLab").then(
                 (m) => m.UnitCircleLab,
             ),
@@ -31,7 +82,7 @@ const labs: Record<
     },
     series: {
         title: "Partial sums of a geometric series",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/SeriesLab").then(
                 (m) => m.SeriesLab,
             ),
@@ -39,7 +90,7 @@ const labs: Record<
     },
     conic: {
         title: "Conic sections in the plane",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/ConicLab").then(
                 (m) => m.ConicLab,
             ),
@@ -47,7 +98,7 @@ const labs: Record<
     },
     "set-venn": {
         title: "Set operations on a Venn diagram",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/SetVennLab").then(
                 (m) => m.SetVennLab,
             ),
@@ -55,7 +106,7 @@ const labs: Record<
     },
     logic: {
         title: "Truth table playground",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/LogicLab").then(
                 (m) => m.LogicLab,
             ),
@@ -63,7 +114,7 @@ const labs: Record<
     },
     binomial: {
         title: "Pascal's triangle and binomial coefficients",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/BinomialLab").then(
                 (m) => m.BinomialLab,
             ),
@@ -71,7 +122,7 @@ const labs: Record<
     },
     "vector-playground": {
         title: "Vectors, sums, projections and span",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/VectorPlaygroundLab").then(
                 (m) => m.VectorPlaygroundLab,
             ),
@@ -79,7 +130,7 @@ const labs: Record<
     },
     "matrix-transform": {
         title: "How a 2×2 matrix moves the plane",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/MatrixTransformLab").then(
                 (m) => m.MatrixTransformLab,
             ),
@@ -87,7 +138,7 @@ const labs: Record<
     },
     "eigen-explorer": {
         title: "Eigenvalues, eigenvectors and the unit circle",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/EigenExplorerLab").then(
                 (m) => m.EigenExplorerLab,
             ),
@@ -95,7 +146,7 @@ const labs: Record<
     },
     "derivative-explorer": {
         title: "Secant lines approaching the tangent",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/DerivativeExplorerLab").then(
                 (m) => m.DerivativeExplorerLab,
             ),
@@ -103,7 +154,7 @@ const labs: Record<
     },
     "riemann-integral": {
         title: "Riemann sums converging to an integral",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/RiemannIntegralLab").then(
                 (m) => m.RiemannIntegralLab,
             ),
@@ -111,7 +162,7 @@ const labs: Record<
     },
     "ode-explorer": {
         title: "Solutions and slope fields of ODEs",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/OdeExplorerLab").then(
                 (m) => m.OdeExplorerLab,
             ),
@@ -119,7 +170,7 @@ const labs: Record<
     },
     "gradient-descent": {
         title: "Gradient descent on a one-dimensional objective",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/GradientDescentLab").then(
                 (m) => m.GradientDescentLab,
             ),
@@ -127,7 +178,7 @@ const labs: Record<
     },
     "distribution-explorer": {
         title: "Probability distributions and their parameters",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/DistributionExplorerLab").then(
                 (m) => m.DistributionExplorerLab,
             ),
@@ -135,7 +186,7 @@ const labs: Record<
     },
     "bayes-update": {
         title: "Bayes' rule with natural frequencies",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/BayesUpdateLab").then(
                 (m) => m.BayesUpdateLab,
             ),
@@ -143,7 +194,7 @@ const labs: Record<
     },
     "softmax-explorer": {
         title: "Softmax with temperature",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/SoftmaxExplorerLab").then(
                 (m) => m.SoftmaxExplorerLab,
             ),
@@ -151,7 +202,7 @@ const labs: Record<
     },
     "fourier-series": {
         title: "Fourier partial sums and the Gibbs phenomenon",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/FourierSeriesLab").then(
                 (m) => m.FourierSeriesLab,
             ),
@@ -159,7 +210,7 @@ const labs: Record<
     },
     "kernel-ridge": {
         title: "Kernel ridge regression with an RBF kernel",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/KernelRidgeLab").then(
                 (m) => m.KernelRidgeLab,
             ),
@@ -167,7 +218,7 @@ const labs: Record<
     },
     "optimal-transport": {
         title: "Optimal transport between two distributions",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/OptimalTransportLab").then(
                 (m) => m.OptimalTransportLab,
             ),
@@ -175,7 +226,7 @@ const labs: Record<
     },
     "fisher-geometry": {
         title: "Fisher geometry and natural gradient on the simplex",
-        component: dynamic(() =>
+        component: lazyLab(() =>
             import("@/components/course/interactive/FisherGeometryLab").then(
                 (m) => m.FisherGeometryLab,
             ),
@@ -210,7 +261,7 @@ export function InteractiveFigure({
                 </span>
             </div>
             <div className="p-5">
-                <Component />
+                <LazyLab component={Component} />
             </div>
             {caption && (
                 <div className="border-t border-kb-border bg-kb-bg/35 px-5 py-3 text-xs leading-relaxed text-kb-muted">

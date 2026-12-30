@@ -352,10 +352,12 @@ export function BlockRenderer({ block }: { block: Block }) {
             return (
                 <div className="my-7">
                     <Quiz
-                        question={block.question}
-                        options={block.options}
+                        question={<InlineText text={block.question} />}
+                        options={block.options.map((option, index) => (
+                            <InlineText key={index} text={option} />
+                        ))}
                         answer={block.answer}
-                        explanation={block.explanation}
+                        explanation={<InlineText text={block.explanation} />}
                     />
                 </div>
             );
@@ -363,7 +365,13 @@ export function BlockRenderer({ block }: { block: Block }) {
         case "steps":
             return (
                 <div className="my-7">
-                    <DerivationSteps title={block.title} steps={block.steps} />
+                    <DerivationSteps
+                        title={block.title}
+                        steps={block.steps.map((step, index) => ({
+                            title: <InlineText key={`title-${index}`} text={step.title} />,
+                            text: <InlineText key={`text-${index}`} text={step.text} />,
+                        }))}
+                    />
                 </div>
             );
 

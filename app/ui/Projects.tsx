@@ -6,7 +6,6 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { RiGithubLine } from "react-icons/ri";
 import { useTranslation } from "react-i18next";
-import Link from "next/link";
 import { SectionHeading } from "./SectionHeading";
 import { ProjectArtwork } from "./ProjectArtwork";
 
@@ -187,7 +186,7 @@ export function Projects() {
                                     ))}
                                 </div>
 
-                                <Link
+                                <a
                                     href={project.link}
                                     target="_blank"
                                     rel="noopener noreferrer"
@@ -202,14 +201,14 @@ export function Projects() {
                                         size={14}
                                         aria-hidden="true"
                                     />
-                                </Link>
+                                </a>
                             </div>
                         </article>
                     ))}
                 </div>
 
                 <div className="mt-10 flex justify-center">
-                    <Link
+                    <a
                         href="https://github.com/psan3333"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -218,7 +217,7 @@ export function Projects() {
                         <RiGithubLine size={16} aria-hidden="true" />
                         {t("projects.github")}
                         <ArrowUpRight size={14} aria-hidden="true" />
-                    </Link>
+                    </a>
                 </div>
             </div>
         </section>

@@ -7,7 +7,6 @@ import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { FiLinkedin } from "react-icons/fi";
 import { RiGithubLine } from "react-icons/ri";
 import { useTranslation } from "react-i18next";
-import Link from "next/link";
 import { SectionHeading } from "./SectionHeading";
 
 const EMAIL = "tsarev.alexey.work@gmail.com";
@@ -141,7 +140,7 @@ export function ContactMe() {
                         </div>
 
                         <div className="mt-9 grid gap-2.5 sm:grid-cols-2">
-                            <Link
+                            <a
                                 href="https://github.com/psan3333"
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -158,8 +157,8 @@ export function ContactMe() {
                                     size={14}
                                     aria-hidden="true"
                                 />
-                            </Link>
-                            <Link
+                            </a>
+                            <a
                                 href={LINKEDIN}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -176,8 +175,8 @@ export function ContactMe() {
                                     size={14}
                                     aria-hidden="true"
                                 />
-                            </Link>
-                            <Link
+                            </a>
+                            <a
                                 href={`mailto:${EMAIL}`}
                                 className="pl-contact-link sm:col-span-2"
                             >
@@ -189,7 +188,7 @@ export function ContactMe() {
                                     size={14}
                                     aria-hidden="true"
                                 />
-                            </Link>
+                            </a>
                         </div>
 
                         <div className="mt-auto pt-9">

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/knowledge/SiteFooter";
@@ -80,16 +79,16 @@ export default async function CourseOverviewPage({
                             aria-label="Breadcrumb"
                             className="flex flex-wrap items-center gap-2 font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-muted/70"
                         >
-                            <Link href="/" className="transition-colors hover:text-kb-fg">
+                            <a href="/" className="transition-colors hover:text-kb-fg">
                                 Home
-                            </Link>
+                            </a>
                             <span aria-hidden>/</span>
-                            <Link
-                                href="/en/tutorials"
+                            <a
+                                href="/en/tutorials/"
                                 className="transition-colors hover:text-kb-fg"
                             >
                                 Tutorials
-                            </Link>
+                            </a>
                             <span aria-hidden>/</span>
                             <span className="text-kb-muted">Mathematics</span>
                         </nav>
@@ -124,7 +123,7 @@ export default async function CourseOverviewPage({
                                 </div>
 
                                 <div className="mt-9 flex flex-wrap items-center gap-3.5">
-                                    <Link
+                                    <a
                                         href={lessonHref(firstLesson.slug)}
                                         className="group inline-flex items-center gap-2.5 rounded-lg bg-kb-accent px-5 py-3 text-sm font-semibold text-kb-accent-fg transition-colors hover:bg-[#e2b568]"
                                     >
@@ -135,7 +134,7 @@ export default async function CourseOverviewPage({
                                         >
                                             →
                                         </span>
-                                    </Link>
+                                    </a>
                                     <a
                                         href="#syllabus"
                                         className="inline-flex items-center gap-2 rounded-lg border border-kb-border bg-kb-surface-1/60 px-5 py-3 text-sm font-medium text-kb-fg transition-colors hover:border-kb-muted/60 hover:bg-kb-surface-2/60"
@@ -286,7 +285,7 @@ export default async function CourseOverviewPage({
                                                     lesson.kind === "checkpoint";
                                                 return (
                                                     <li key={lesson.slug}>
-                                                        <Link
+                                                        <a
                                                             href={lessonHref(lesson.slug)}
                                                             className="group flex gap-4 px-5 py-4 transition-colors hover:bg-kb-surface-2/45 sm:px-7 sm:py-5"
                                                         >
@@ -326,7 +325,7 @@ export default async function CourseOverviewPage({
                                                                     </span>
                                                                 </span>
                                                             </span>
-                                                        </Link>
+                                                        </a>
                                                     </li>
                                                 );
                                             })}
@@ -404,12 +403,12 @@ export default async function CourseOverviewPage({
                                 minutes and maps out the whole journey.
                             </p>
                         </div>
-                        <Link
+                        <a
                             href={lessonHref(firstLesson.slug)}
                             className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg bg-kb-accent px-5 py-3 text-sm font-semibold text-kb-accent-fg transition-colors hover:bg-[#e2b568] md:self-auto"
                         >
                             Begin {firstLesson.id} →
-                        </Link>
+                        </a>
                     </div>
                     <p className="mt-4 text-center font-kb-mono text-[10px] text-kb-muted/50">
                         {COURSE_HREF}

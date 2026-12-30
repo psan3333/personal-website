@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/knowledge/SiteFooter";
@@ -66,9 +65,9 @@ export default async function TutorialsPage({
                             aria-label="Breadcrumb"
                             className="flex items-center gap-2 font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-muted/70"
                         >
-                            <Link href="/" className="transition-colors hover:text-kb-fg">
+                            <a href="/" className="transition-colors hover:text-kb-fg">
                                 Home
-                            </Link>
+                            </a>
                             <span aria-hidden>/</span>
                             <span className="text-kb-muted">Tutorials</span>
                         </nav>
@@ -156,7 +155,7 @@ export default async function TutorialsPage({
 
                             <div className="mt-8 grid gap-6">
                                 {trackCourses.map((course) => (
-                                    <Link
+                                    <a
                                         key={course.id}
                                         href={course.href}
                                         className="group grid overflow-hidden rounded-2xl border border-kb-border bg-kb-surface-1 transition-colors hover:border-kb-accent/40 lg:grid-cols-[1.25fr_0.75fr]"
@@ -243,7 +242,7 @@ export default async function TutorialsPage({
                                                 ))}
                                             </ol>
                                         </div>
-                                    </Link>
+                                    </a>
                                 ))}
                             </div>
                         </section>
@@ -268,12 +267,12 @@ export default async function TutorialsPage({
                                         optimization and optimal control.
                                     </p>
                                 </div>
-                                <Link
-                                    href="/en/tutorials/math"
+                                <a
+                                    href="/en/tutorials/math/"
                                     className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-kb-border px-4 py-2.5 text-sm text-kb-fg transition-colors hover:border-kb-muted/60 hover:bg-kb-surface-2/50"
                                 >
                                     Mathematics track →
-                                </Link>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -294,12 +293,12 @@ export default async function TutorialsPage({
                                 the rest of the course.
                             </p>
                         </div>
-                        <Link
+                        <a
                             href={lessonHref("why-deep-math")}
                             className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg bg-kb-accent px-5 py-3 text-sm font-semibold text-kb-accent-fg transition-colors hover:bg-[#e2b568] md:self-auto"
                         >
                             Start L0.1 →
-                        </Link>
+                        </a>
                     </div>
                 </section>
             </main>

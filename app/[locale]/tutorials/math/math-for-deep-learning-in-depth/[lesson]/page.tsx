@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import "katex/dist/katex.min.css";
 import { notFound } from "next/navigation";
 import { BlockRenderer } from "@/components/course/BlockRenderer";
 import { CourseSidebar, CourseMobileNav } from "@/components/course/CourseSidebar";
@@ -147,12 +147,12 @@ export default async function LessonPage({
                                     aria-label="Breadcrumb"
                                     className="flex flex-wrap items-center gap-2 font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/65"
                                 >
-                                    <Link
+                                    <a
                                         href={COURSE_HREF}
                                         className="transition-colors hover:text-kb-fg"
                                     >
                                         Math for DL
-                                    </Link>
+                                    </a>
                                     <span aria-hidden>/</span>
                                     <span className="text-kb-muted">
                                         {module.id} · {module.title.split(" & ")[0]}
@@ -280,7 +280,7 @@ export default async function LessonPage({
                                 className="mt-12 grid gap-3 border-t border-kb-border pt-8 sm:grid-cols-2"
                             >
                                 {previous ? (
-                                    <Link
+                                    <a
                                         href={lessonHref(previous.slug)}
                                         className="group rounded-xl border border-kb-border bg-kb-surface-1/55 p-4 transition-colors hover:border-kb-accent/40 hover:bg-kb-surface-2/45"
                                     >
@@ -293,9 +293,9 @@ export default async function LessonPage({
                                         <span className="mt-1 block font-kb-mono text-[10px] text-kb-muted/60">
                                             {previous.moduleId} · {previous.id}
                                         </span>
-                                    </Link>
+                                    </a>
                                 ) : (
-                                    <Link
+                                    <a
                                         href={COURSE_HREF}
                                         className="group rounded-xl border border-kb-border bg-kb-surface-1/55 p-4 transition-colors hover:border-kb-accent/40 hover:bg-kb-surface-2/45"
                                     >
@@ -308,11 +308,11 @@ export default async function LessonPage({
                                         <span className="mt-1 block font-kb-mono text-[10px] text-kb-muted/60">
                                             {COURSE.modules.length} modules · M0–M27
                                         </span>
-                                    </Link>
+                                    </a>
                                 )}
 
                                 {next ? (
-                                    <Link
+                                    <a
                                         href={lessonHref(next.slug)}
                                         className="group rounded-xl border border-kb-border bg-kb-surface-1/55 p-4 text-left transition-colors hover:border-kb-accent/40 hover:bg-kb-surface-2/45 sm:text-right"
                                     >
@@ -325,9 +325,9 @@ export default async function LessonPage({
                                         <span className="mt-1 block font-kb-mono text-[10px] text-kb-muted/60">
                                             {next.moduleId} · {next.id}
                                         </span>
-                                    </Link>
+                                    </a>
                                 ) : (
-                                    <Link
+                                    <a
                                         href={COURSE_HREF}
                                         className="group rounded-xl border border-kb-accent/35 bg-kb-accent/[0.055] p-4 text-left transition-colors hover:border-kb-accent/60 sm:text-right"
                                     >
@@ -340,7 +340,7 @@ export default async function LessonPage({
                                         <span className="mt-1 block font-kb-mono text-[10px] text-kb-muted/60">
                                             All {COURSE.modules.length} modules complete
                                         </span>
-                                    </Link>
+                                    </a>
                                 )}
                             </nav>
 

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { COURSE_HREF, lessonHref, type NavModule } from "@/lib/course/data";
 
 function NavList({
@@ -34,7 +33,7 @@ function NavList({
                                 const isCheckpoint = lesson.kind === "checkpoint";
                                 return (
                                     <li key={lesson.slug}>
-                                        <Link
+                                        <a
                                             href={lessonHref(lesson.slug)}
                                             aria-current={active ? "page" : undefined}
                                             className={`group relative flex items-start gap-2.5 py-2 pr-2 pl-3.5 text-[13px] leading-snug transition-colors ${
@@ -70,7 +69,7 @@ function NavList({
                                                     </span>
                                                 )}
                                             </span>
-                                        </Link>
+                                        </a>
                                     </li>
                                 );
                             })}
@@ -96,7 +95,7 @@ export function CourseSidebar({
     const progress = Math.round(((currentIndex + 1) / total) * 100);
     return (
         <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] overflow-y-auto border-r border-kb-border/70 py-9 pr-6 lg:block">
-            <Link
+            <a
                 href={COURSE_HREF}
                 className="group block rounded-xl border border-kb-border bg-kb-surface-1/60 p-4 transition-colors hover:border-kb-accent/40"
             >
@@ -118,19 +117,19 @@ export function CourseSidebar({
                         style={{ width: `${progress}%` }}
                     />
                 </div>
-            </Link>
+            </a>
 
             <nav aria-label="Course contents" className="mt-8">
                 <NavList modules={modules} activeSlug={activeSlug} />
             </nav>
 
             <div className="mt-9 border-t border-kb-border/70 pt-5 text-xs text-kb-muted">
-                <Link
-                    href="/en/tutorials"
+                <a
+                    href="/en/tutorials/"
                     className="transition-colors hover:text-kb-fg"
                 >
                     ← All tutorials
-                </Link>
+                </a>
             </div>
         </aside>
     );

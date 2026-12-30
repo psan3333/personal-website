@@ -5,7 +5,6 @@ import { FiLinkedin } from "react-icons/fi";
 import { RiGithubLine } from "react-icons/ri";
 import { gsap } from "gsap";
 import { useTranslation } from "react-i18next";
-import Link from "next/link";
 
 const year = new Date().getFullYear();
 
@@ -35,7 +34,7 @@ export function Footer() {
             <div className="pl-container py-9 md:py-11">
                 <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
                     <div>
-                        <Link
+                        <a
                             href="/"
                             className="font-pl-mono text-lg font-semibold tracking-tight text-pl-fg transition-colors hover:text-pl-accent"
                         >
@@ -44,14 +43,14 @@ export function Footer() {
                             <span className="pl-cursor" aria-hidden="true">
                                 _
                             </span>
-                        </Link>
+                        </a>
                         <p className="mt-3 font-pl-mono text-[9px] tracking-[0.18em] text-pl-fg-subtle uppercase sm:text-[10px]">
                             {t("footer.status")}
                         </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 md:justify-end">
-                        <Link
+                        <a
                             href="https://github.com/psan3333"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -59,8 +58,8 @@ export function Footer() {
                             aria-label="GitHub"
                         >
                             <RiGithubLine size={18} />
-                        </Link>
-                        <Link
+                        </a>
+                        <a
                             href="https://www.linkedin.com/in/%D0%B0%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9-%D1%86%D0%B0%D1%80%D0%B5%D0%B2-138787390/"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -68,14 +67,14 @@ export function Footer() {
                             aria-label="LinkedIn"
                         >
                             <FiLinkedin size={18} />
-                        </Link>
-                        <Link
+                        </a>
+                        <a
                             href="mailto:tsarev.alexey.work@gmail.com"
                             className="pl-icon-btn"
                             aria-label="Email"
                         >
                             <Mail size={18} />
-                        </Link>
+                        </a>
                         <a
                             href="#home"
                             onClick={backToTop}

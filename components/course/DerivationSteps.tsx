@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { InlineText } from "@/components/math/InlineText";
+import { useState, type ReactNode } from "react";
 
 export function DerivationSteps({
     title,
     steps,
 }: {
     title: string;
-    steps: { title: string; text: string }[];
+    steps: { title: ReactNode; text: ReactNode }[];
 }) {
     const [revealed, setRevealed] = useState(1);
     const allRevealed = revealed >= steps.length;
@@ -33,10 +32,10 @@ export function DerivationSteps({
                         </span>
                         <div>
                             <p className="text-sm font-medium text-kb-fg">
-                                <InlineText text={step.title} />
+                                {step.title}
                             </p>
                             <p className="mt-1 text-sm leading-relaxed text-kb-muted">
-                                <InlineText text={step.text} />
+                                {step.text}
                             </p>
                         </div>
                     </li>

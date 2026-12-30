@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroFigure } from "@/components/knowledge/HeroFigure";
 import { SiteFooter } from "@/components/knowledge/SiteFooter";
@@ -134,7 +133,7 @@ export default function Home() {
                             </p>
 
                             <div className="mt-9 flex flex-wrap items-center gap-3.5">
-                                <Link
+                                <a
                                     href={lessonHref("why-deep-math")}
                                     className="group inline-flex items-center gap-2.5 rounded-lg bg-kb-accent px-5 py-3 text-sm font-semibold text-kb-accent-fg transition-colors hover:bg-[#e2b568]"
                                 >
@@ -145,13 +144,13 @@ export default function Home() {
                                     >
                                         →
                                     </span>
-                                </Link>
-                                <Link
+                                </a>
+                                <a
                                     href={COURSE_HREF}
                                     className="inline-flex items-center gap-2 rounded-lg border border-kb-border bg-kb-surface-1/60 px-5 py-3 text-sm font-medium text-kb-fg transition-colors hover:border-kb-muted/60 hover:bg-kb-surface-2/60"
                                 >
                                     Explore the curriculum
-                                </Link>
+                                </a>
                             </div>
 
                             <dl className="mt-12 grid max-w-lg grid-cols-2 gap-x-5 gap-y-6 border-t border-kb-border pt-6 sm:grid-cols-4">
@@ -265,12 +264,12 @@ export default function Home() {
                                         </div>
 
                                         <h3 className="mt-7 font-kb-serif text-3xl leading-tight text-kb-fg sm:text-[2.6rem]">
-                                            <Link
+                                            <a
                                                 href={course.href}
                                                 className="transition-colors hover:text-kb-accent"
                                             >
                                                 {course.title}
-                                            </Link>
+                                            </a>
                                         </h3>
 
                                         <p className="mt-5 font-kb-serif text-xl leading-snug text-kb-fg sm:text-[1.5rem]">
@@ -299,7 +298,7 @@ export default function Home() {
                                         )}
 
                                         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-                                            <Link
+                                            <a
                                                 href={course.href}
                                                 className="group inline-flex items-center gap-2 rounded-lg bg-kb-accent px-5 py-3 text-sm font-semibold text-kb-accent-fg transition-colors hover:bg-[#e2b568]"
                                             >
@@ -310,7 +309,7 @@ export default function Home() {
                                                 >
                                                     →
                                                 </span>
-                                            </Link>
+                                            </a>
                                             <span className="font-kb-mono text-[11px] text-kb-muted/80">
                                                 Prerequisite: high-school algebra only
                                             </span>
@@ -344,7 +343,7 @@ export default function Home() {
                                         </p>
                                         <div className="mt-3 space-y-2">
                                             {course.phases?.map((phase) => (
-                                                <Link
+                                                <a
                                                     key={phase.range}
                                                     href={`${COURSE_HREF}#syllabus`}
                                                     className="group flex items-center gap-3.5 rounded-xl border border-kb-border/80 bg-kb-surface-1/60 px-4 py-3 transition-colors hover:border-kb-accent/45 hover:bg-kb-surface-2/60"
@@ -361,17 +360,17 @@ export default function Home() {
                                                     >
                                                         →
                                                     </span>
-                                                </Link>
+                                                </a>
                                             ))}
                                         </div>
 
                                         <div className="mt-4 px-1">
-                                            <Link
+                                            <a
                                                 href={`${COURSE_HREF}#syllabus`}
                                                 className="font-kb-mono text-[11px] uppercase tracking-[0.14em] text-kb-muted underline decoration-kb-border underline-offset-4 transition-colors hover:text-kb-fg"
                                             >
                                                 Full syllabus &amp; module list
-                                            </Link>
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
@@ -382,7 +381,7 @@ export default function Home() {
                     {OTHER_COURSES.length > 0 && (
                         <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                             {OTHER_COURSES.map((course) => (
-                                <Link
+                                <a
                                     key={course.id}
                                     href={course.href}
                                     className="group flex flex-col rounded-2xl border border-kb-border bg-kb-surface-1/70 p-6 transition-colors hover:border-kb-accent/45 hover:bg-kb-surface-2/50"
@@ -413,7 +412,7 @@ export default function Home() {
                                             →
                                         </span>
                                     </div>
-                                </Link>
+                                </a>
                             ))}
                         </div>
                     )}
@@ -424,22 +423,22 @@ export default function Home() {
                                 Tracks
                             </span>
                             {TRACKS.map((track) => (
-                                <Link
+                                <a
                                     key={track.slug}
                                     href={track.href}
                                     className="rounded-full border border-kb-border bg-kb-bg/40 px-3 py-1 font-kb-mono text-[10px] uppercase tracking-[0.14em] text-kb-muted transition-colors hover:border-kb-accent/40 hover:text-kb-fg"
                                 >
                                     {track.name} · {track.courseCount}{" "}
                                     {track.courseCount === 1 ? "course" : "courses"}
-                                </Link>
+                                </a>
                             ))}
                         </div>
-                        <Link
-                            href="/en/tutorials"
+                        <a
+                            href="/en/tutorials/"
                             className="font-kb-mono text-[11px] uppercase tracking-[0.14em] text-kb-muted underline decoration-kb-border underline-offset-4 transition-colors hover:text-kb-fg"
                         >
                             Browse all tutorials →
-                        </Link>
+                        </a>
                     </div>
                 </section>
 
@@ -493,12 +492,12 @@ export default function Home() {
                                 {COURSE.modules.length} modules · M0–M27 ·{" "}
                                 {LIBRARY_STATS.lessons} pages · {COURSE.estimatedHours} h
                             </p>
-                            <Link
+                            <a
                                 href={`${COURSE_HREF}#syllabus`}
                                 className="font-kb-mono text-[11px] uppercase tracking-[0.14em] text-kb-fg underline decoration-kb-accent/60 underline-offset-4 transition-colors hover:text-kb-accent"
                             >
                                 Open the full syllabus →
-                            </Link>
+                            </a>
                         </div>
                     </div>
                 </section>
@@ -598,18 +597,18 @@ export default function Home() {
                                         course overview and pick a module.
                                     </p>
                                     <div className="mt-5 flex flex-wrap gap-3">
-                                        <Link
+                                        <a
                                             href={lessonHref("why-deep-math")}
                                             className="inline-flex items-center gap-2 rounded-lg bg-kb-accent px-4 py-2.5 text-sm font-semibold text-kb-accent-fg transition-colors hover:bg-[#e2b568]"
                                         >
                                             Begin Lesson L0.1 →
-                                        </Link>
-                                        <Link
-                                            href="/en/tutorials"
+                                        </a>
+                                        <a
+                                            href="/en/tutorials/"
                                             className="inline-flex items-center gap-2 rounded-lg border border-kb-border bg-kb-bg/30 px-4 py-2.5 text-sm text-kb-fg transition-colors hover:border-kb-muted/60"
                                         >
                                             All tutorials
-                                        </Link>
+                                        </a>
                                     </div>
                                 </div>
                             </div>

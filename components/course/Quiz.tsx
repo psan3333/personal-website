@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { InlineText } from "@/components/math/InlineText";
+import { useState, type ReactNode } from "react";
 
 export function Quiz({
     question,
@@ -9,10 +8,10 @@ export function Quiz({
     answer,
     explanation,
 }: {
-    question: string;
-    options: string[];
+    question: ReactNode;
+    options: ReactNode[];
     answer: number;
-    explanation: string;
+    explanation: ReactNode;
 }) {
     const [selected, setSelected] = useState<number | null>(null);
     const answered = selected !== null;
@@ -35,7 +34,7 @@ export function Quiz({
                 )}
             </div>
             <p className="mt-3 text-[15px] leading-relaxed text-kb-fg">
-                <InlineText text={question} />
+                {question}
             </p>
 
             <div className="mt-4 space-y-2">
@@ -67,7 +66,7 @@ export function Quiz({
                                 {String.fromCharCode(65 + index)}
                             </span>
                             <span>
-                                <InlineText text={option} />
+                                {option}
                             </span>
                         </button>
                     );
@@ -87,7 +86,7 @@ export function Quiz({
                         {isCorrect ? "Correct" : "Not quite"}
                     </p>
                     <p>
-                        <InlineText text={explanation} />
+                        {explanation}
                     </p>
                 </div>
             )}

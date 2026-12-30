@@ -7,7 +7,6 @@ import { ArrowDown, Mail } from "lucide-react";
 import { FiLinkedin } from "react-icons/fi";
 import { RiGithubLine } from "react-icons/ri";
 import { useTranslation } from "react-i18next";
-import Link from "next/link";
 import { SignalField } from "./SignalField";
 
 const cubeFaces = ["front", "back", "right", "left", "top", "bottom"] as const;
@@ -141,20 +140,20 @@ export function Hero() {
                     </p>
 
                     <div className="mt-8 flex flex-wrap gap-3">
-                        <Link href="#projects" className="pl-btn pl-btn-primary">
+                        <a href="#projects" className="pl-btn pl-btn-primary">
                             {t("hero.viewWork")}
                             <ArrowDown size={14} aria-hidden="true" />
-                        </Link>
-                        <Link
+                        </a>
+                        <a
                             href="#contact"
                             className="pl-btn pl-btn-ghost"
                         >
                             {t("hero.getInTouch")}
-                        </Link>
+                        </a>
                     </div>
 
                     <div className="mt-8 flex items-center gap-2">
-                        <Link
+                        <a
                             href="https://github.com/psan3333"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -162,8 +161,8 @@ export function Hero() {
                             aria-label="GitHub"
                         >
                             <RiGithubLine size={18} />
-                        </Link>
-                        <Link
+                        </a>
+                        <a
                             href="https://www.linkedin.com/in/%D0%B0%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9-%D1%86%D0%B0%D1%80%D0%B5%D0%B2-138787390/"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -171,14 +170,14 @@ export function Hero() {
                             aria-label="LinkedIn"
                         >
                             <FiLinkedin size={18} />
-                        </Link>
-                        <Link
+                        </a>
+                        <a
                             href="mailto:tsarev.alexey.work@gmail.com"
                             className="pl-icon-btn"
                             aria-label="Email"
                         >
                             <Mail size={18} />
-                        </Link>
+                        </a>
                     </div>
 
                     <dl className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-pl-border pt-5 font-pl-mono text-[9px] uppercase tracking-[0.15em] text-pl-fg-subtle sm:text-[10px]">
@@ -259,13 +258,13 @@ export function Hero() {
                 </div>
             </div>
 
-            <Link
+            <a
                 href="#about"
                 className="pl-hero-scroll absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
             >
                 <span>{t("hero.scroll")}</span>
                 <ArrowDown size={14} aria-hidden="true" />
-            </Link>
+            </a>
         </section>
     );
 }

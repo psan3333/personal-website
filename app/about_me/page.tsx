@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { personNode } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
+import { I18nProvider } from "@/app/ui/I18nProvider";
 import { PersonalPage } from "./PersonalPage";
 
 const title = "Alexey Tsarev — Fullstack & Deep Learning Developer";
@@ -67,9 +68,9 @@ const person = {
 
 export default function AboutMePage() {
     return (
-        <>
+        <I18nProvider>
             <JsonLd data={person} />
             <PersonalPage />
-        </>
+        </I18nProvider>
     );
 }

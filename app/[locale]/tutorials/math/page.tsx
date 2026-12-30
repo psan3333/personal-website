@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/knowledge/SiteFooter";
@@ -124,16 +123,16 @@ export default async function MathTrackPage({
                             aria-label="Breadcrumb"
                             className="flex items-center gap-2 font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-muted/70"
                         >
-                            <Link href="/" className="transition-colors hover:text-kb-fg">
+                            <a href="/" className="transition-colors hover:text-kb-fg">
                                 Home
-                            </Link>
+                            </a>
                             <span aria-hidden>/</span>
-                            <Link
-                                href="/en/tutorials"
+                            <a
+                                href="/en/tutorials/"
                                 className="transition-colors hover:text-kb-fg"
                             >
                                 Tutorials
-                            </Link>
+                            </a>
                             <span aria-hidden>/</span>
                             <span className="text-kb-muted">Mathematics</span>
                         </nav>
@@ -207,18 +206,18 @@ export default async function MathTrackPage({
                                     </span>
                                 </div>
                                 <h2 className="mt-5 font-kb-serif text-3xl leading-tight text-kb-fg sm:text-4xl">
-                                    <Link
+                                    <a
                                         href={course.href}
                                         className="transition-colors hover:text-kb-accent"
                                     >
                                         {course.title}
-                                    </Link>
+                                    </a>
                                 </h2>
                                 <p className="mt-4 max-w-xl text-[15px] leading-[1.8] text-kb-muted">
                                     {course.description}
                                 </p>
                                 <div className="mt-7 flex flex-wrap items-center gap-4">
-                                    <Link
+                                    <a
                                         href={course.href}
                                         className="inline-flex items-center gap-2 rounded-lg bg-kb-accent px-4 py-2.5 text-sm font-semibold text-kb-accent-fg transition-colors hover:bg-[#e2b568]"
                                     >
@@ -229,7 +228,7 @@ export default async function MathTrackPage({
                                         >
                                             →
                                         </span>
-                                    </Link>
+                                    </a>
                                     <span className="font-kb-mono text-[11px] text-kb-muted/80">
                                         {course.lessonCount} pages · {course.labCount} labs
                                         · ~{course.hours} h
@@ -255,12 +254,12 @@ export default async function MathTrackPage({
                                         </li>
                                     ))}
                                 </ol>
-                                <Link
+                                <a
                                     href={lessonHref(firstLesson.slug)}
                                     className="mt-6 inline-block font-kb-mono text-[10px] uppercase tracking-[0.14em] text-kb-muted underline decoration-kb-border underline-offset-4 transition-colors hover:text-kb-fg"
                                 >
                                     Or jump straight to L0.1
-                                </Link>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -292,18 +291,18 @@ export default async function MathTrackPage({
                                         variations and optimal control.
                                     </p>
                                     <div className="mt-4 flex flex-wrap gap-3">
-                                        <Link
+                                        <a
                                             href={lessonHref(firstLesson.slug)}
                                             className="inline-flex items-center gap-2 rounded-lg bg-kb-accent px-4 py-2.5 text-sm font-semibold text-kb-accent-fg transition-colors hover:bg-[#e2b568]"
                                         >
                                             Begin L0.1 →
-                                        </Link>
-                                        <Link
+                                        </a>
+                                        <a
                                             href={`${COURSE_HREF}#syllabus`}
                                             className="inline-flex items-center gap-2 rounded-lg border border-kb-border px-4 py-2.5 text-sm text-kb-fg transition-colors hover:border-kb-muted/60 hover:bg-kb-surface-2/50"
                                         >
                                             Full syllabus
-                                        </Link>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -359,12 +358,12 @@ export default async function MathTrackPage({
                                 theory pays for itself when you read a paper.
                             </p>
                         </div>
-                        <Link
+                        <a
                             href={lessonHref(firstLesson.slug)}
                             className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg bg-kb-accent px-5 py-3 text-sm font-semibold text-kb-accent-fg transition-colors hover:bg-[#e2b568] md:self-auto"
                         >
                             Begin L0.1 →
-                        </Link>
+                        </a>
                     </div>
                 </section>
             </main>

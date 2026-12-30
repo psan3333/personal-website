@@ -134,10 +134,10 @@ export const TOTAL_INTERACTIVE_LABS = COURSE.modules.reduce(
     0,
 );
 
-export const COURSE_HREF = `/${LOCALE}/tutorials/${TRACK}/${COURSE_SLUG}`;
+export const COURSE_HREF = `/${LOCALE}/tutorials/${TRACK}/${COURSE_SLUG}/`;
 
 export function lessonHref(slug: string) {
-    return `${COURSE_HREF}/${slug}`;
+    return `${COURSE_HREF}${slug}/`;
 }
 
 export type NavLesson = {

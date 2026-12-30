@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { COURSE_HREF } from "@/lib/course/data";
 import { LIBRARY_STATS } from "@/lib/courses";
 
@@ -16,15 +15,15 @@ export function SiteFooter() {
                     </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-kb-muted">
-                    <Link href="/en/tutorials" className="transition-colors hover:text-kb-fg">
+                    <a href="/en/tutorials/" className="transition-colors hover:text-kb-fg">
                         Tutorials
-                    </Link>
-                    <Link href={COURSE_HREF} className="transition-colors hover:text-kb-fg">
+                    </a>
+                    <a href={COURSE_HREF} className="transition-colors hover:text-kb-fg">
                         Math for DL
-                    </Link>
-                    <Link href="/about_me" className="transition-colors hover:text-kb-fg">
+                    </a>
+                    <a href="/about_me/" className="transition-colors hover:text-kb-fg">
                         About me
-                    </Link>
+                    </a>
                     <span className="font-kb-mono text-xs text-kb-muted/70">
                         {LIBRARY_STATS.courses}{" "}
                         {LIBRARY_STATS.courses === 1 ? "course" : "courses"} ·{" "}

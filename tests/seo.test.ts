@@ -33,7 +33,7 @@ describe("structured data", () => {
         const course = nodes(graph).find((node) => node["@type"] === "Course");
         expect(course).toMatchObject({
             name: COURSE.title,
-            url: `https://psan3333.ru${COURSE_HREF}/`,
+            url: `https://psan3333.ru${COURSE_HREF}`,
         });
     });
 
@@ -75,12 +75,12 @@ describe("structured data", () => {
         );
         expect(resource).toMatchObject({
             name: `${first.id} · ${first.title}`,
-            url: `https://psan3333.ru${lessonHref(first.slug)}/`,
+            url: `https://psan3333.ru${lessonHref(first.slug)}`,
             position: 1,
             timeRequired: `PT${first.durationMinutes}M`,
         });
         expect(
             (resource?.isPartOf as Record<string, unknown>)?.["@id"],
-        ).toBe(`https://psan3333.ru${COURSE_HREF}/#course`);
+        ).toBe(`https://psan3333.ru${COURSE_HREF}#course`);
     });
 });
