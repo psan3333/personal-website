@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Math } from "@/components/math/Math";
 import { LabButton } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 type Operation = "union" | "intersection" | "diff" | "complement";
 
@@ -67,7 +68,8 @@ export function SetVennLab() {
             </div>
 
             <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                <svg
+                <ZoomablePlotFrame legend={[{ label: "set A", color: "#D6A756" }, { label: "set B", color: "#8AB4D9" }, { label: "result", color: "#8FB89A" }]}>
+<svg
                     viewBox="0 0 460 270"
                     role="img"
                     aria-label={`Venn diagram of sets A = {1,2,3,4} and B = {3,4,5,6} inside the universe {1,2,3,4,5,6,7}. Highlighted elements are ${result.join(", ")}.`}
@@ -92,7 +94,7 @@ export function SetVennLab() {
                         return (
                             <g key={value}>
                                 {selected && (
-                                    <circle cx={pos.x} cy={pos.y} r={16} fill="#D6A756" opacity={0.92} />
+                                    <circle cx={pos.x} cy={pos.y} r={16} fill="#8FB89A" opacity={0.92} />
                                 )}
                                 <text
                                     x={pos.x}
@@ -109,10 +111,11 @@ export function SetVennLab() {
                         );
                     })}
                 </svg>
+</ZoomablePlotFrame>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 text-xs text-kb-muted">
-                <p>Elements highlighted in ochre belong to the result set.</p>
+                <p>Elements highlighted in sage belong to the result set.</p>
                 <p>Element 7 lies outside both A and B, but inside the universe U.</p>
             </div>
         </div>

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 type Prob = [number, number, number];
 
@@ -62,7 +63,7 @@ export function FisherGeometryLab() {
     const [w1, setW1] = useState(0.7);
     const [w2, setW2] = useState(0.2);
     const [w3, setW3] = useState(0.1);
-    const [lr, setLr] = useState(0.35);
+    const [lr, setLr] = useState(0.2);
     const [steps, setSteps] = useState(12);
 
     const model = useMemo(() => {
@@ -132,7 +133,16 @@ export function FisherGeometryLab() {
             </div>
 
             <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                <svg
+                <ZoomablePlotFrame
+                    legend={[
+                        { label: "simplex", color: "#B8AFA4" },
+                        { label: "natural gradient", color: "#D6A756" },
+                        { label: "Euclidean gradient", color: "#8AB4D9" },
+                        { label: "start", color: "#F2EEE8" },
+                        { label: "target q", color: "#8FB89A" },
+                    ]}
+                >
+<svg
                     viewBox={`0 0 ${W} ${H}`}
                     role="img"
                     aria-label={`Probability simplex showing natural-gradient and projected Euclidean-gradient paths from the uniform distribution toward target (${model.q.map((x) => x.toFixed(2)).join(", ")}).`}
@@ -147,7 +157,8 @@ export function FisherGeometryLab() {
                     <polygon
                         points={`${e1.join(",")} ${e2.join(",")} ${e3.join(",")}`}
                         fill="#1A1714"
-                        stroke="#6b625a"
+                        stroke="#B8AFA4"
+                        strokeOpacity={0.55}
                         strokeWidth={1.4}
                     />
 
@@ -186,17 +197,8 @@ export function FisherGeometryLab() {
                     <text x={e2[0] - 14} y={e2[1] + 4} textAnchor="end" fontSize="12" fontFamily="ui-monospace, monospace" fill="#B8AFA4">e₂</text>
                     <text x={e3[0] + 14} y={e3[1] + 4} textAnchor="start" fontSize="12" fontFamily="ui-monospace, monospace" fill="#B8AFA4">e₃</text>
 
-                    <g transform="translate(444 54)">
-                        <line x1={0} y1={0} x2={20} y2={0} stroke="#D6A756" strokeWidth={2.6} />
-                        <text x={26} y={4} fontSize="11" fontFamily="ui-monospace, monospace" fill="#B8AFA4">natural</text>
-                        <line x1={0} y1={18} x2={20} y2={18} stroke="#8AB4D9" strokeWidth={2.4} />
-                        <text x={26} y={22} fontSize="11" fontFamily="ui-monospace, monospace" fill="#B8AFA4">Euclidean</text>
-                        <circle cx={6} cy={38} r={4.5} fill="#F2EEE8" />
-                        <text x={26} y={42} fontSize="11" fontFamily="ui-monospace, monospace" fill="#B8AFA4">start</text>
-                        <rect x={1} y={51} width={10} height={10} transform="rotate(45 6 56)" fill="#8FB89A" />
-                        <text x={26} y={60} fontSize="11" fontFamily="ui-monospace, monospace" fill="#B8AFA4">target q</text>
-                    </g>
                 </svg>
+</ZoomablePlotFrame>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -210,7 +212,7 @@ export function FisherGeometryLab() {
                 <p className="flex flex-wrap items-center gap-2">
                     <Tex tex="\mathbb{E}_p[\nabla \log p\,\nabla\log p^T]" className="text-kb-accent" />
                     <span className="text-kb-muted/60">·</span>
-                    <span>natural update blends p toward q: p ← p + η(q − p); the projected Euclidean step bends and slows near the boundary.</span>
+                    <span>natural update blends p toward q: p ← p + η(q − p); the projected Euclidean step follows a curved path and can overshoot when η is too large.</span>
                 </p>
                 <p className="mt-1 text-xs text-kb-muted/80">
                     Start is uniform. At η = 1 the natural update reaches q in one step; decreasing η traces the straight natural-gradient flow in the simplex.

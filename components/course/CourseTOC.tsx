@@ -32,7 +32,7 @@ export function CourseTOC({
     }, [sections]);
 
     return (
-        <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] overflow-y-auto py-10 pl-2 xl:block">
+        <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] overflow-y-auto overscroll-contain py-10 pl-2 xl:block">
             <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-muted/70">
                 On this page
             </p>

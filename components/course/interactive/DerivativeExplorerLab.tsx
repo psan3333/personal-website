@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { line, scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSelect, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 type FnKey = "square" | "cubic" | "sine" | "abs" | "bell";
 type Pt = [number, number];
@@ -107,8 +108,9 @@ export function DerivativeExplorerLab() {
         };
     }
 
+    const differentiable = !(fnKey === "abs" && Math.abs(x0) < 1e-9);
     const tangentLine =
-        Number.isFinite(data.derivative) && Math.abs(data.derivative) < 50
+        differentiable && Number.isFinite(data.derivative) && Math.abs(data.derivative) < 50
             ? linePoints(x0, data.y0, data.derivative)
             : null;
     const secantLine =
@@ -126,8 +128,6 @@ export function DerivativeExplorerLab() {
         const next = clamp(xScale.invert(px), X_MIN, X_MAX);
         setX0(Math.round(next * 20) / 20);
     }
-
-    const differentiable = !(fnKey === "abs" && Math.abs(x0) < 1e-9);
 
     return (
         <div className="space-y-5">
@@ -152,12 +152,13 @@ export function DerivativeExplorerLab() {
             </div>
 
             <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                <svg
+                <ZoomablePlotFrame legend={[{ label: "f(x)", color: "#B8AFA4" }, { label: "tangent", color: "#8FB89A" }, { label: "secant", color: "#8AB4D9" }]} panWithLeftButton={false}>
+<svg
                     ref={svgRef}
                     viewBox={`0 0 ${W} ${H}`}
                     role="img"
                     aria-label={`Graph of ${fn.label}, with the tangent and secant line at x zero equals ${formatNumber(x0, 2)}.`}
-                    className="h-auto w-full touch-none select-none"
+                    className="h-auto w-full touch-pan-y select-none"
                     onPointerMove={handleMove}
                     onPointerUp={() => setDragging(false)}
                     onPointerLeave={() => setDragging(false)}
@@ -230,7 +231,7 @@ export function DerivativeExplorerLab() {
                                 y1={tangentLine.y1}
                                 x2={tangentLine.x2}
                                 y2={tangentLine.y2}
-                                stroke="#D6A756"
+                                stroke="#8FB89A"
                                 strokeWidth={2}
                             />
                         )}
@@ -250,6 +251,7 @@ export function DerivativeExplorerLab() {
                         <circle cx={xScale(x0)} cy={yScale(data.y0)} r={4.5} fill="#D6A756" />
                     </g>
                 </svg>
+</ZoomablePlotFrame>
                 <p className="px-2 pb-1 text-center text-[11px] text-kb-muted">
                     Drag the ochre point to move x₀. The dashed blue line is the secant through x₀ and x₀ + h.
                 </p>

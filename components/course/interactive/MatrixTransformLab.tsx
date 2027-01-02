@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabButton, LabNumber, LabReadout } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 const W = 460;
 const H = 420;
@@ -50,7 +51,8 @@ export function MatrixTransformLab() {
         <div className="space-y-5">
             <div className="grid gap-5 md:grid-cols-[1.15fr_1fr] md:items-start">
                 <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                    <svg
+                    <ZoomablePlotFrame legend={[{ label: "original grid", color: "#B8AFA4" }, { label: "transformed grid", color: "#D6A756" }, { label: "Ae₁", color: "#D6A756" }, { label: "Ae₂", color: "#8AB4D9" }]}>
+<svg
                         viewBox={`0 0 ${W} ${H}`}
                         role="img"
                         aria-label={`Grid transformed by the matrix with determinant ${info.det.toFixed(2)} and rank ${info.rank}.`}
@@ -70,21 +72,23 @@ export function MatrixTransformLab() {
                                         y1={yScale(-LIMIT)}
                                         x2={xScale(v)}
                                         y2={yScale(LIMIT)}
-                                        stroke="#38332E"
-                                        strokeWidth={0.5}
+                                        stroke="#B8AFA4"
+                                        strokeOpacity={0.22}
+                                        strokeWidth={0.6}
                                     />
                                     <line
                                         x1={xScale(-LIMIT)}
                                         y1={yScale(v)}
                                         x2={xScale(LIMIT)}
                                         y2={yScale(v)}
-                                        stroke="#38332E"
-                                        strokeWidth={0.5}
+                                        stroke="#B8AFA4"
+                                        strokeOpacity={0.22}
+                                        strokeWidth={0.6}
                                     />
                                 </g>
                             ))}
-                            <line x1={xScale(-LIMIT)} y1={yScale(0)} x2={xScale(LIMIT)} y2={yScale(0)} stroke="#6b625a" strokeWidth={1} />
-                            <line x1={xScale(0)} y1={yScale(-LIMIT)} x2={xScale(0)} y2={yScale(LIMIT)} stroke="#6b625a" strokeWidth={1} />
+                            <line x1={xScale(-LIMIT)} y1={yScale(0)} x2={xScale(LIMIT)} y2={yScale(0)} stroke="#B8AFA4" strokeOpacity={0.45} strokeWidth={1} />
+                            <line x1={xScale(0)} y1={yScale(-LIMIT)} x2={xScale(0)} y2={yScale(LIMIT)} stroke="#B8AFA4" strokeOpacity={0.45} strokeWidth={1} />
 
                             {/* transformed grid */}
                             {lines.map((v) => {
@@ -156,8 +160,9 @@ export function MatrixTransformLab() {
                             ))}
                         </g>
                     </svg>
+</ZoomablePlotFrame>
                     <p className="px-2 pb-1 text-center text-[11px] text-kb-muted">
-                        Ochre grid: the image of the integer grid under A. The shaded cell is the image of the unit square.
+                        Ochre grid: the image of the integer grid under A. The shaded cell is the image of the unit square; ochre Ae₁ and blue Ae₂ are the images of the standard basis vectors.
                     </p>
                 </div>
 
@@ -184,9 +189,9 @@ export function MatrixTransformLab() {
                             <span>A =</span>
                             <span className="grid grid-cols-2 gap-x-5 gap-y-2 rounded-lg border border-kb-border bg-kb-bg/55 px-4 py-3 font-kb-mono text-sm">
                                 <span className="text-kb-accent">{formatNumber(m.a, 2)}</span>
-                                <span className="text-kb-accent-2">{formatNumber(m.b, 2)}</span>
+                                <span className="text-[#8AB4D9]">{formatNumber(m.b, 2)}</span>
                                 <span className="text-kb-accent">{formatNumber(m.c, 2)}</span>
-                                <span className="text-kb-accent">{formatNumber(m.d, 2)}</span>
+                                <span className="text-[#8AB4D9]">{formatNumber(m.d, 2)}</span>
                             </span>
                         </div>
                         <div className="grid grid-cols-2 gap-3">

@@ -1,16 +1,30 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/knowledge/SiteFooter";
 import { SiteHeader } from "@/components/knowledge/SiteHeader";
+import { KnowledgePulse } from "@/components/knowledge/KnowledgePulse";
+import {
+    CourseTopicGraph,
+    type TopicGraphModule,
+} from "@/components/knowledge/CourseTopicGraph";
+import {
+    MODULE_PHASE_COLORS,
+    ModuleTopicVisual,
+    modulePhaseIndex,
+} from "@/components/knowledge/ModuleTopicVisual";
 import {
     COURSE,
+    COURSE_FAQS,
     COURSE_HREF,
     CURRICULUM_PHASES,
     LOCALE,
     TOTAL_INTERACTIVE_LABS,
+    TOTAL_LADDER_PROBLEMS,
     TOTAL_LESSONS,
     TOTAL_MINUTES,
+    TOTAL_MODULES,
     lessonHref,
 } from "@/lib/course/data";
 import { courseOverviewGraph } from "@/lib/seo";
@@ -20,6 +34,31 @@ export function generateStaticParams() {
     return [{ locale: LOCALE }];
 }
 
+const TOPIC_GRAPH_MODULES: TopicGraphModule[] = COURSE.modules.map(
+    (module, index) => {
+        const first = module.lessons[0];
+        return {
+            id: module.id,
+            index,
+            layer: module.layer,
+            title: module.title,
+            subtitle: module.subtitle,
+            description: module.description,
+            lessonCount: module.lessons.length,
+            minutes: module.lessons.reduce(
+                (sum, lesson) => sum + lesson.durationMinutes,
+                0,
+            ),
+            startId: first.id,
+            startTitle: first.title,
+            startHref: lessonHref(first.slug),
+        };
+    },
+);
+
+const COURSE_META_TITLE = `Math for Deep Learning in Depth — ${TOTAL_MODULES} Modules, ${TOTAL_LESSONS} Lessons | psan3333`;
+const COURSE_META_DESCRIPTION = `A theory-first mathematics course for deep learning: ${TOTAL_MODULES} modules, ${TOTAL_LESSONS} lessons, ${TOTAL_INTERACTIVE_LABS} interactive labs and ${TOTAL_LADDER_PROBLEMS.toLocaleString("en-US")} solved problems — from high-school algebra to optimal control.`;
+
 export async function generateMetadata({
     params,
 }: {
@@ -28,12 +67,24 @@ export async function generateMetadata({
     const { locale } = await params;
     if (locale !== LOCALE) return {};
     return {
-        title: "Math for Deep Learning in Depth — psan3333",
-        description: COURSE.description,
+        title: COURSE_META_TITLE,
+        description: COURSE_META_DESCRIPTION,
+        keywords: [
+            "mathematics for deep learning",
+            "deep learning mathematics",
+            "linear algebra for machine learning",
+            "multivariable calculus",
+            "probability theory",
+            "convex optimization",
+            "optimal transport",
+            "information geometry",
+            "statistical learning theory",
+            "Fourier analysis",
+        ],
         alternates: { canonical: absoluteUrl(COURSE_HREF) },
         openGraph: {
-            title: "Math for Deep Learning in Depth — psan3333",
-            description: COURSE.description,
+            title: COURSE_META_TITLE,
+            description: COURSE_META_DESCRIPTION,
             url: absoluteUrl(COURSE_HREF),
             siteName: "psan3333",
             locale: "en_US",
@@ -41,8 +92,8 @@ export async function generateMetadata({
         },
         twitter: {
             card: "summary_large_image",
-            title: "Math for Deep Learning in Depth — psan3333",
-            description: COURSE.description,
+            title: COURSE_META_TITLE,
+            description: COURSE_META_DESCRIPTION,
         },
     };
 }
@@ -159,7 +210,7 @@ export default async function CourseOverviewPage({
                                         ],
                                         [
                                             "Reading time",
-                                            `${TOTAL_MINUTES} min · ~${Math.round((TOTAL_MINUTES / 60) * 10) / 10} h`,
+                                            `${TOTAL_MINUTES} min · ~${Math.round(TOTAL_MINUTES / 60)} h`,
                                         ],
                                         [
                                             "Interactive labs",
@@ -190,6 +241,145 @@ export default async function CourseOverviewPage({
                                     </p>
                                 </div>
                             </aside>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Animated curriculum pulse */}
+                <section className="border-b border-kb-border bg-kb-surface-1/25">
+                    <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
+                        <div className="kb-reveal overflow-hidden rounded-2xl border border-kb-border bg-kb-bg/45 px-4 py-6 sm:px-7">
+                            <div className="flex flex-col gap-2 px-1 sm:flex-row sm:items-end sm:justify-between">
+                                <div>
+                                    <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                                        Curriculum pulse
+                                    </p>
+                                    <h2 className="mt-1.5 font-kb-serif text-2xl text-kb-fg">
+                                        One dependency chain, from notation to optimal control
+                                    </h2>
+                                </div>
+                                <p className="max-w-sm text-xs leading-relaxed text-kb-muted">
+                                    Each dot is a module; bar height reflects lesson count.
+                                    The signal travels through five phases in order — no
+                                    module assumes material from a later one.
+                                </p>
+                            </div>
+                            <KnowledgePulse variant="curriculum" className="mt-5" />
+                            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 px-1 font-kb-mono text-[10px] text-kb-muted/70">
+                                {CURRICULUM_PHASES.map((phase) => (
+                                    <span key={phase.range}>
+                                        <span className="text-kb-accent">{phase.range}</span>{" "}
+                                        {phase.title}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Interactive topic dependency graph */}
+                <section
+                    id="topic-graph"
+                    className="scroll-mt-20 border-b border-kb-border"
+                >
+                    <div className="mx-auto w-full max-w-7xl scroll-mt-20 px-5 py-12 sm:px-8 sm:py-14">
+                        <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                            <div>
+                                <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                                    Interactive topic graph
+                                </p>
+                                <h2 className="mt-2 font-kb-serif text-2xl leading-snug text-kb-fg sm:text-3xl">
+                                    Every topic, and what it unlocks
+                                </h2>
+                            </div>
+                            <p className="max-w-md text-sm leading-relaxed text-kb-muted">
+                                Explore the {TOTAL_MODULES} modules as a directed graph.
+                                Hover, tap or tab through a vertex to preview the module,
+                                see its direct prerequisites and jump straight into it.
+                                Solid arrows trace the core M0→M27 path; dashed arrows
+                                mark cross-topic links.
+                            </p>
+                        </div>
+                        <div className="kb-reveal rounded-2xl border border-kb-border bg-kb-surface-1/35 p-3 sm:p-5">
+                            <CourseTopicGraph modules={TOPIC_GRAPH_MODULES} />
+                        </div>
+                    </div>
+                </section>
+
+                {/* Why this course */}
+                <section className="border-b border-kb-border">
+                    <div className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-8 sm:py-14">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                            <div>
+                                <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                                    Built for depth
+                                </p>
+                                <h2 className="mt-2 font-kb-serif text-2xl text-kb-fg sm:text-3xl">
+                                    A course designed to be understood, not skimmed.
+                                </h2>
+                            </div>
+                            <p className="max-w-md text-sm leading-relaxed text-kb-muted">
+                                Theory, worked examples, interactive labs and
+                                increasingly hard practice are woven into every
+                                lesson — one continuous path from notation to
+                                research-level ML mathematics.
+                            </p>
+                        </div>
+
+                        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                            {[
+                                {
+                                    symbol: "∑",
+                                    stat: `${TOTAL_MODULES} modules · ${TOTAL_LESSONS} pages`,
+                                    title: "One dependency chain",
+                                    copy: "Only high-school algebra is assumed. Every module builds on the previous one, with checkpoints that expose gaps before they compound.",
+                                },
+                                {
+                                    symbol: "∂",
+                                    stat: "3+ worked examples per lesson",
+                                    title: "Theory with the work shown",
+                                    copy: "Derivations, multiple fully solved examples with hints, and the subtle pitfalls that matter when reading modern papers.",
+                                },
+                                {
+                                    symbol: "◈",
+                                    stat: `${TOTAL_INTERACTIVE_LABS} interactive labs`,
+                                    title: "See the geometry move",
+                                    copy: "Adjust parameters in in-page visualizations — from eigenvectors and distributions to optimal transport and Brownian paths.",
+                                },
+                                {
+                                    symbol: "↗",
+                                    stat: `${TOTAL_LADDER_PROBLEMS.toLocaleString("en-US")} solved problems`,
+                                    title: "Practice that ramps up",
+                                    copy: "Every lesson ends with a four-tier ladder — warm-up, core, challenge and real-world — with hints and full solutions.",
+                                },
+                            ].map((item, index) => (
+                                <article
+                                    key={item.title}
+                                    className="kb-reveal rounded-xl border border-kb-border bg-kb-bg/45 p-5"
+                                    style={{ animationDelay: `${index * 70}ms` }}
+                                >
+                                    <div className="flex items-center justify-between gap-3">
+                                        <span
+                                            aria-hidden
+                                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-kb-accent/35 bg-kb-accent/[0.07] font-kb-serif text-lg text-kb-accent"
+                                        >
+                                            {item.symbol}
+                                        </span>
+                                        <span className="font-kb-mono text-[9px] uppercase tracking-[0.14em] text-kb-muted/55">
+                                            0{index + 1}
+                                        </span>
+                                    </div>
+                                    <p className="mt-4 font-kb-mono text-[10px] uppercase tracking-[0.12em] text-kb-accent/90">
+                                        {item.stat}
+                                    </p>
+                                    <h3 className="mt-2 font-kb-serif text-lg leading-snug text-kb-fg">
+                                        {item.title}
+                                    </h3>
+                                    <p className="mt-2 text-[13px] leading-[1.7] text-kb-muted">
+                                        {item.copy}
+                                    </p>
+                                </article>
+                            ))}
                         </div>
                     </div>
                 </section>
@@ -247,20 +437,28 @@ export default async function CourseOverviewPage({
                     </div>
 
                     <div className="mt-10 space-y-6">
-                        {COURSE.modules.map((module) => {
+                        {COURSE.modules.map((module, moduleIndex) => {
                             const moduleMinutes = module.lessons.reduce(
                                 (sum, lesson) => sum + lesson.durationMinutes,
                                 0,
                             );
+                            const phaseIndex = modulePhaseIndex(moduleIndex);
+                            const phaseColor = MODULE_PHASE_COLORS[phaseIndex];
                             return (
                                 <article
+                                    id={`module-${module.id.toLowerCase()}`}
                                     key={module.id}
-                                    className="overflow-hidden rounded-2xl border border-kb-border bg-kb-surface-1/55"
+                                    className="kb-module-card kb-scroll-reveal group overflow-hidden rounded-2xl border border-kb-border bg-kb-surface-1/55"
+                                    style={
+                                        {
+                                            "--kb-topic-accent": phaseColor,
+                                        } as CSSProperties
+                                    }
                                 >
                                     <div className="grid lg:grid-cols-[0.78fr_1.22fr]">
-                                        <div className="border-b border-kb-border bg-kb-bg/35 p-6 sm:p-8 lg:border-r lg:border-b-0">
+                                        <div className="kb-module-panel flex flex-col border-b border-kb-border bg-kb-bg/35 p-6 sm:p-8 lg:border-r lg:border-b-0">
                                             <div className="flex items-center gap-3">
-                                                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-kb-accent/35 bg-kb-accent/[0.08] font-kb-mono text-xs text-kb-accent">
+                                                <span className="kb-phase-badge flex h-9 w-9 items-center justify-center rounded-lg border font-kb-mono text-xs">
                                                     {module.id}
                                                 </span>
                                                 <span className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/70">
@@ -277,6 +475,19 @@ export default async function CourseOverviewPage({
                                             <p className="mt-4 text-sm leading-[1.75] text-kb-muted">
                                                 {module.description}
                                             </p>
+                                            <div
+                                                aria-hidden="true"
+                                                className="kb-topic-stage mt-6 flex flex-1 flex-col justify-center overflow-hidden rounded-xl border border-kb-border/80 bg-kb-bg/50 px-3 pb-3 pt-2.5"
+                                            >
+                                                <div className="flex items-center justify-between gap-3 font-kb-mono text-[9px] uppercase tracking-[0.16em] text-kb-muted/55">
+                                                    <span>Topic map</span>
+                                                    <span>{module.id}</span>
+                                                </div>
+                                                <ModuleTopicVisual
+                                                    moduleId={module.id}
+                                                    className="mt-1 h-[92px] w-full"
+                                                />
+                                            </div>
                                         </div>
 
                                         <ol className="divide-y divide-kb-border/70">
@@ -358,33 +569,107 @@ export default async function CourseOverviewPage({
                         </div>
 
                         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                            {CURRICULUM_PHASES.map((item, index) => (
-                                <div
-                                    key={item.range}
-                                    className="rounded-xl border border-kb-border/80 bg-kb-bg/50 p-5"
-                                >
-                                    <div className="flex items-center justify-between">
-                                        <p className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-accent/85">
-                                            {item.range}
+                            {CURRICULUM_PHASES.map((item, index) => {
+                                const phaseColor = MODULE_PHASE_COLORS[index];
+                                const phaseModuleCount = COURSE.modules.filter(
+                                    (_, moduleIndex) =>
+                                        modulePhaseIndex(moduleIndex) === index,
+                                ).length;
+                                return (
+                                    <div
+                                        id={`phase-${index}`}
+                                        key={item.range}
+                                        className="kb-phase-card kb-scroll-reveal relative overflow-hidden rounded-xl border border-kb-border/80 bg-kb-bg/50 p-5"
+                                        style={
+                                            {
+                                                "--kb-phase-color": phaseColor,
+                                            } as CSSProperties
+                                        }
+                                    >
+                                        <span
+                                            aria-hidden
+                                            className="absolute inset-x-0 top-0 h-px"
+                                            style={{
+                                                background: `linear-gradient(90deg, ${phaseColor}, transparent)`,
+                                            }}
+                                        />
+                                        <div className="flex items-center justify-between">
+                                            <p className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-accent/85">
+                                                {item.range}
+                                            </p>
+                                            <span className="flex items-center gap-1.5 font-kb-mono text-[10px] text-kb-muted/45">
+                                                <span
+                                                    aria-hidden
+                                                    className="h-1.5 w-1.5 rounded-full"
+                                                    style={{ backgroundColor: phaseColor }}
+                                                />
+                                                0{index + 1}
+                                            </span>
+                                        </div>
+                                        <h3 className="mt-3 font-kb-serif text-lg leading-snug text-kb-fg/90">
+                                            {item.title}
+                                        </h3>
+                                        <p className="mt-2.5 text-[13px] leading-relaxed text-kb-muted">
+                                            {item.description}
                                         </p>
-                                        <span className="font-kb-mono text-[10px] text-kb-muted/45">
-                                            0{index + 1}
-                                        </span>
+                                        <p className="mt-3 font-kb-mono text-[9px] uppercase tracking-[0.14em] text-kb-muted/50">
+                                            {phaseModuleCount} modules
+                                        </p>
                                     </div>
-                                    <h3 className="mt-3 font-kb-serif text-lg leading-snug text-kb-fg/90">
-                                        {item.title}
-                                    </h3>
-                                    <p className="mt-2.5 text-[13px] leading-relaxed text-kb-muted">
-                                        {item.description}
-                                    </p>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
 
                         <p className="mt-6 font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/60">
                             {COURSE.modules.length} modules · M0–M27 · {TOTAL_LESSONS} pages ·{" "}
                             ~{COURSE.estimatedHours} h
                         </p>
+                    </div>
+                </section>
+
+                {/* FAQ */}
+                <section
+                    id="faq"
+                    className="border-b border-kb-border bg-kb-surface-1/30"
+                >
+                    <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+                        <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+                            <div>
+                                <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                                    Course FAQ
+                                </p>
+                                <h2 className="mt-2.5 font-kb-serif text-2xl leading-snug text-kb-fg sm:text-3xl">
+                                    Questions before you start
+                                </h2>
+                                <p className="mt-4 max-w-sm text-sm leading-relaxed text-kb-muted">
+                                    Everything you need to know about the
+                                    prerequisites, the format and what is inside
+                                    each lesson.
+                                </p>
+                            </div>
+                            <div className="space-y-3">
+                                {COURSE_FAQS.map((item, index) => (
+                                    <details
+                                        key={item.question}
+                                        className="kb-faq-item kb-scroll-reveal group rounded-xl border border-kb-border bg-kb-bg/55 px-5 py-4 open:border-kb-accent/35"
+                                        open={index === 0}
+                                    >
+                                        <summary className="flex cursor-pointer items-center justify-between gap-4 text-left font-kb-serif text-[1.05rem] leading-snug text-kb-fg">
+                                            <span>{item.question}</span>
+                                            <span
+                                                aria-hidden
+                                                className="kb-faq-chevron shrink-0 font-kb-mono text-sm text-kb-accent transition-transform duration-200"
+                                            >
+                                                ▸
+                                            </span>
+                                        </summary>
+                                        <p className="mt-3 max-w-3xl text-sm leading-[1.85] text-kb-muted">
+                                            {item.answer}
+                                        </p>
+                                    </details>
+                                ))}
+                            </div>
+                        </div>
                     </div>
                 </section>
 

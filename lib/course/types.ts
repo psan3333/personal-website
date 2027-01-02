@@ -20,9 +20,25 @@ export type InteractiveName =
     | "fourier-series"
     | "kernel-ridge"
     | "optimal-transport"
-    | "fisher-geometry";
+    | "fisher-geometry"
+    | "tensor-slices"
+    | "limit-explorer"
+    | "taylor-lab"
+    | "vector-field"
+    | "autodiff-graph"
+    | "clt-convolution"
+    | "entropy-explorer"
+    | "concentration-bounds"
+    | "bias-variance"
+    | "optimizer-compare"
+    | "brownian-sde"
+    | "kernel-gp"
+    | "dft-aliasing"
+    | "variational-euler";
 
 export type CalloutTone = "insight" | "warning" | "dl";
+
+export type CodeLanguage = "python" | "javascript" | "pseudocode";
 
 export type Task = {
     title: string;
@@ -32,8 +48,53 @@ export type Task = {
     solution?: string;
 };
 
+export type LadderTier = "warm-up" | "core" | "challenge" | "real-world";
+
+export type LadderProblem = {
+    title: string;
+    prompt: string;
+    hint?: string;
+    steps: string[];
+    result?: string;
+};
+
+export type LadderGroup = {
+    tier: LadderTier;
+    title: string;
+    problems: LadderProblem[];
+};
+
+export type ExampleVariant = {
+    title: string;
+    text: string;
+    hint?: string;
+    steps?: string[];
+    result?: string;
+};
+
+export type CodeVariant = {
+    title: string;
+    prompt: string;
+    language: CodeLanguage;
+    starter: string;
+    solution: string;
+    hint?: string;
+    checks?: string[];
+};
+
+export type PrerequisiteBridgeBlock = {
+    type: "prerequisite-bridge";
+    title: string;
+    intro: string;
+    assumes: string[];
+    glossary: { term: string; meaning: string }[];
+    check: { question: string; answer: string };
+    links?: { label: string; href: string }[];
+};
+
 export type Block =
     | { type: "p"; text: string }
+    | { type: "subheading"; text: string }
     | { type: "formula"; tex: string; label?: string }
     | { type: "list"; ordered?: boolean; items: string[] }
     | {
@@ -48,9 +109,12 @@ export type Block =
           type: "example";
           title: string;
           text: string;
+          hint?: string;
           steps?: string[];
           result?: string;
+          variants?: ExampleVariant[];
       }
+    | PrerequisiteBridgeBlock
     | { type: "callout"; tone: CalloutTone; title: string; text: string }
     | { type: "interactive"; name: InteractiveName; caption?: string }
     | {
@@ -65,7 +129,24 @@ export type Block =
           title: string;
           steps: { title: string; text: string }[];
       }
-    | { type: "homework"; title?: string; tasks: Task[] };
+    | { type: "homework"; title?: string; tasks: Task[] }
+    | {
+          type: "problem-ladder";
+          title: string;
+          intro?: string;
+          groups: LadderGroup[];
+      }
+    | {
+          type: "code";
+          title: string;
+          prompt: string;
+          language: CodeLanguage;
+          starter: string;
+          solution: string;
+          hint?: string;
+          checks?: string[];
+          variants?: CodeVariant[];
+      };
 
 export type LessonSection = {
     id: string;

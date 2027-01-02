@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroFigure } from "@/components/knowledge/HeroFigure";
+import { KnowledgePulse } from "@/components/knowledge/KnowledgePulse";
 import { SiteFooter } from "@/components/knowledge/SiteFooter";
 import { SiteHeader } from "@/components/knowledge/SiteHeader";
 import {
@@ -107,7 +108,7 @@ export default function Home() {
                     />
 
                     <div className="relative mx-auto grid w-full max-w-7xl gap-14 px-5 pt-16 pb-16 sm:px-8 sm:pt-20 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-16 lg:pt-24 lg:pb-24">
-                        <div>
+                        <div className="kb-reveal">
                             <div className="flex items-center gap-3">
                                 <span className="h-px w-8 bg-kb-accent/70" />
                                 <p className="font-kb-mono text-[11px] uppercase tracking-[0.22em] text-kb-accent">
@@ -175,7 +176,7 @@ export default function Home() {
                             </dl>
                         </div>
 
-                        <div className="lg:pl-2">
+                        <div className="kb-reveal lg:pl-2" style={{ animationDelay: "0.12s" }}>
                             <HeroFigure />
                         </div>
                     </div>
@@ -461,6 +462,18 @@ export default function Home() {
                                 phase builds only on the phases before it, with a
                                 checkpoint at the end of every module.
                             </p>
+                        </div>
+
+                        <div className="kb-reveal mt-9 overflow-hidden rounded-2xl border border-kb-border bg-kb-bg/40 px-4 py-5 sm:px-7 sm:py-6">
+                            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                                <p className="font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-muted/70">
+                                    Dependency chain · {COURSE.modules.length} modules · {LIBRARY_STATS.lessons} pages
+                                </p>
+                                <p className="font-kb-mono text-[10px] text-kb-accent/80">
+                                    one path, no gaps
+                                </p>
+                            </div>
+                            <KnowledgePulse variant="curriculum" className="mt-3" />
                         </div>
 
                         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">

@@ -232,6 +232,118 @@ const labs: Record<
             ),
         ),
     },
+    "tensor-slices": {
+        title: "Tensor slices and mode unfoldings",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsA").then(
+                (m) => m.TensorSlicesLab,
+            ),
+        ),
+    },
+    "limit-explorer": {
+        title: "Sequences, limits and growth rates",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsA").then(
+                (m) => m.LimitExplorerLab,
+            ),
+        ),
+    },
+    "taylor-lab": {
+        title: "Taylor polynomials and local approximation",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsA").then(
+                (m) => m.TaylorLab,
+            ),
+        ),
+    },
+    "vector-field": {
+        title: "Vector fields, divergence and curl",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsA").then(
+                (m) => m.VectorFieldLab,
+            ),
+        ),
+    },
+    "autodiff-graph": {
+        title: "Forward values and reverse-mode adjoints",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsA").then(
+                (m) => m.AutodiffGraphLab,
+            ),
+        ),
+    },
+    "clt-convolution": {
+        title: "Central limit theorem by convolution",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsA").then(
+                (m) => m.CltConvolutionLab,
+            ),
+        ),
+    },
+    "entropy-explorer": {
+        title: "Entropy, cross-entropy and KL divergence",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsA").then(
+                (m) => m.EntropyExplorerLab,
+            ),
+        ),
+    },
+    "concentration-bounds": {
+        title: "Tail bounds under one lens",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsB").then(
+                (m) => m.ConcentrationBoundsLab,
+            ),
+        ),
+    },
+    "bias-variance": {
+        title: "Bias–variance trade-off under ridge regularization",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsB").then(
+                (m) => m.BiasVarianceLab,
+            ),
+        ),
+    },
+    "optimizer-compare": {
+        title: "Optimizer trajectories on an ill-conditioned quadratic",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsB").then(
+                (m) => m.OptimizerCompareLab,
+            ),
+        ),
+    },
+    "brownian-sde": {
+        title: "Brownian motion, SDEs and Markov mixing",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsB").then(
+                (m) => m.BrownianSdeLab,
+            ),
+        ),
+    },
+    "kernel-gp": {
+        title: "Gaussian process regression with an RBF kernel",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsB").then(
+                (m) => m.KernelGpLab,
+            ),
+        ),
+    },
+    "dft-aliasing": {
+        title: "Sampling, aliasing and the DFT spectrum",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsB").then(
+                (m) => m.DftAliasingLab,
+            ),
+        ),
+    },
+    "variational-euler": {
+        title: "Euler–Lagrange functionals and variational inference",
+        component: lazyLab(() =>
+            import("@/components/course/interactive/TopicLabsB").then(
+                (m) => m.VariationalEulerLab,
+            ),
+        ),
+    },
 };
 
 export function InteractiveFigure({

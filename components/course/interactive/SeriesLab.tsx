@@ -1,11 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { curveMonotoneX, line, scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabSlider } from "./LabBits";
-
-type Pt = [number, number];
+import {
+    GRAPH_COLORS,
+    ZoomableGraph,
+    type GraphMarker,
+    type GraphPoint,
+    type GraphSeries,
+} from "./ZoomableGraph";
 
 export function SeriesLab() {
     const [r, setR] = useState(0.5);
@@ -36,19 +40,48 @@ export function SeriesLab() {
     min -= pad;
     max += pad;
 
-    const xScale = scaleLinear().domain([0, Math.max(1, n)]).range([42, 608]);
-    const yScale = scaleLinear().domain([min, max]).range([290, 40]);
-
-    const points: Pt[] = data.map((v, k) => [k, v]);
-    const path = line<Pt>()
-        .x((d) => xScale(d[0]))
-        .y((d) => yScale(d[1]))
-        .curve(curveMonotoneX)(points);
-
-    const yGrid = [0, 0.25, 0.5, 0.75, 1].map((t) => max - t * (max - min));
-    const xTicks = [0, 1, 2, 3, 5, n].filter(
-        (v, idx, arr) => v <= n && arr.indexOf(v) === idx,
+    const xMax = Math.max(1, n);
+    const points: Array<GraphPoint | null> = data.map((v, k) =>
+        Number.isFinite(v) ? [k, v] : null,
     );
+
+    const series: GraphSeries[] = [
+        {
+            id: "partial-sums",
+            label: "partial sums S_k",
+            color: GRAPH_COLORS.ochre,
+            points,
+            width: 2,
+        },
+    ];
+
+    if (limit !== null && Number.isFinite(limit)) {
+        series.push({
+            id: "limit",
+            label: `limit L = ${formatNumber(limit, 3)}`,
+            color: GRAPH_COLORS.sage,
+            points: [
+                [0, limit],
+                [xMax, limit],
+            ],
+            dashed: true,
+            width: 1.4,
+        });
+    }
+
+    const markers: GraphMarker[] =
+        Number.isFinite(last) && Number.isFinite(n)
+            ? [
+                  {
+                      id: "last-partial-sum",
+                      x: n,
+                      y: last,
+                      color: GRAPH_COLORS.paper,
+                      size: 4.5,
+                      tooltip: `S_${n} = ${formatNumber(last, 4)}`,
+                  },
+              ]
+            : [];
 
     return (
         <div className="space-y-5">
@@ -72,113 +105,23 @@ export function SeriesLab() {
                 </div>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55">
-                <svg
-                    viewBox="0 0 640 320"
-                    role="img"
-                    aria-label={`Partial sums of the geometric series with ratio ${r.toFixed(2)} up to N=${n}.`}
-                    className="h-auto w-full"
-                >
-                    {yGrid.map((value) => {
-                        const y = yScale(value);
-                        return (
-                            <g key={value}>
-                                <line
-                                    x1={42}
-                                    y1={y}
-                                    x2={608}
-                                    y2={y}
-                                    stroke="#38332E"
-                                    strokeWidth={0.7}
-                                    strokeDasharray="2 5"
-                                />
-                                <text
-                                    x={36}
-                                    y={y + 3}
-                                    textAnchor="end"
-                                    fontSize="9"
-                                    fontFamily="ui-monospace, monospace"
-                                    fill="#B8AFA4"
-                                >
-                                    {formatNumber(value, 1)}
-                                </text>
-                            </g>
-                        );
-                    })}
-                    <line x1={42} y1={290} x2={608} y2={290} stroke="#38332E" strokeWidth={1.1} />
-                    <line x1={42} y1={40} x2={42} y2={290} stroke="#38332E" strokeWidth={1.1} />
-
-                    {limit !== null &&
-                        Number.isFinite(limit) &&
-                        limit >= min &&
-                        limit <= max && (
-                            <>
-                                <line
-                                    x1={42}
-                                    y1={yScale(limit)}
-                                    x2={608}
-                                    y2={yScale(limit)}
-                                    stroke="#8FB89A"
-                                    strokeWidth={1.4}
-                                    strokeDasharray="5 5"
-                                />
-                                <text
-                                    x={602}
-                                    y={yScale(limit) - 7}
-                                    textAnchor="end"
-                                    fontSize="10"
-                                    fontFamily="ui-monospace, monospace"
-                                    fill="#8FB89A"
-                                >
-                                    limit = {formatNumber(limit, 3)}
-                                </text>
-                            </>
-                        )}
-
-                    {path && (
-                        <path
-                            d={path}
-                            fill="none"
-                            stroke="#D6A756"
-                            strokeWidth={2}
-                        />
-                    )}
-                    {points.map(([k, v]) => (
-                        <circle
-                            key={k}
-                            cx={xScale(k)}
-                            cy={yScale(v)}
-                            r={k === points.length - 1 ? 4.5 : 3}
-                            fill={k === points.length - 1 ? "#F2EEE8" : "#D6A756"}
-                            stroke="#161514"
-                            strokeWidth={1}
-                        />
-                    ))}
-
-                    {xTicks.map((k) => (
-                        <text
-                            key={k}
-                            x={xScale(k)}
-                            y={309}
-                            textAnchor="middle"
-                            fontSize="9"
-                            fontFamily="ui-monospace, monospace"
-                            fill="#B8AFA4"
-                        >
-                            {k}
-                        </text>
-                    ))}
-                    <text
-                        x={620}
-                        y={304}
-                        fontSize="9"
-                        fontFamily="ui-monospace, monospace"
-                        fill="#B8AFA4"
-                    >
-                        k
-                    </text>
-                </svg>
-            </div>
+            <ZoomableGraph
+                ariaLabel={`Partial sums of the geometric series with ratio ${r.toFixed(2)} up to N=${n}.`}
+                series={series}
+                markers={markers}
+                xDomain={[0, xMax]}
+                yDomain={[min, max]}
+                xLabel="k"
+                yLabel="partial sum S_k"
+                height={320}
+                xTickCount={7}
+                xTickFormat={(value) =>
+                    Number.isInteger(value) ? String(value) : formatNumber(value, 1)
+                }
+                yTickFormat={(value) => formatNumber(value, 1)}
+                formatX={(value) => formatNumber(value, 0)}
+                formatY={(value) => formatNumber(value, 4)}
+            />
 
             <div className="grid gap-4 sm:grid-cols-2">
                 <LabSlider

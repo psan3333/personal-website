@@ -1,95 +1,88 @@
-"use client";
+import { InlineText } from "@/components/math/InlineText";
+import { QuizControls } from "@/components/course/QuizControls";
 
-import { useState, type ReactNode } from "react";
-
+/**
+ * Server-rendered quiz. Interactive feedback is cloned from hidden
+ * server-rendered nodes by a tiny client controller, so the math markup never
+ * has to be serialized as React props.
+ */
 export function Quiz({
     question,
     options,
     answer,
     explanation,
 }: {
-    question: ReactNode;
-    options: ReactNode[];
+    question: string;
+    options: string[];
     answer: number;
-    explanation: ReactNode;
+    explanation: string;
 }) {
-    const [selected, setSelected] = useState<number | null>(null);
-    const answered = selected !== null;
-    const isCorrect = selected === answer;
-
     return (
-        <div className="rounded-xl border border-kb-border bg-kb-surface-1 p-5">
+        <div
+            data-quiz
+            data-quiz-answer={answer}
+            className="rounded-xl border border-kb-border bg-kb-surface-1 p-5"
+        >
             <div className="flex items-center justify-between gap-3">
                 <span className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
                     Quick check
                 </span>
-                {answered && (
-                    <button
-                        type="button"
-                        onClick={() => setSelected(null)}
-                        className="text-xs text-kb-muted underline decoration-kb-muted/40 underline-offset-4 transition-colors hover:text-kb-fg"
-                    >
-                        Try again
-                    </button>
-                )}
+                <button
+                    type="button"
+                    data-quiz-reset
+                    hidden
+                    className="text-xs text-kb-muted underline decoration-kb-muted/40 underline-offset-4 transition-colors hover:text-kb-fg"
+                >
+                    Try again
+                </button>
             </div>
             <p className="mt-3 text-[15px] leading-relaxed text-kb-fg">
-                {question}
+                <InlineText text={question} />
             </p>
 
             <div className="mt-4 space-y-2">
-                {options.map((option, index) => {
-                    const isChosen = selected === index;
-                    const isAnswer = index === answer;
-                    let classes =
-                        "border-kb-border bg-kb-surface-2/45 text-kb-fg/90 hover:border-kb-muted/60";
-                    if (answered) {
-                        if (isChosen && isAnswer) {
-                            classes = "border-kb-success/70 bg-kb-success/10 text-kb-fg";
-                        } else if (isChosen && !isAnswer) {
-                            classes = "border-kb-danger/60 bg-kb-danger/10 text-kb-fg";
-                        } else if (isAnswer) {
-                            classes = "border-kb-success/40 bg-kb-success/[0.06] text-kb-fg";
-                        } else {
-                            classes = "border-kb-border/60 bg-transparent text-kb-muted/70";
-                        }
-                    }
-                    return (
-                        <button
-                            key={index}
-                            type="button"
-                            disabled={answered}
-                            onClick={() => setSelected(index)}
-                            className={`flex w-full items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left text-sm leading-relaxed transition-colors disabled:cursor-default ${classes}`}
-                        >
-                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-current font-kb-mono text-[10px] opacity-75">
-                                {String.fromCharCode(65 + index)}
-                            </span>
-                            <span>
-                                {option}
-                            </span>
-                        </button>
-                    );
-                })}
+                {options.map((option, index) => (
+                    <button
+                        key={index}
+                        type="button"
+                        data-quiz-option={index}
+                        data-quiz-correct={index === answer ? "true" : "false"}
+                        className="flex w-full items-start gap-3 rounded-lg border border-kb-border bg-kb-surface-2/45 px-3.5 py-2.5 text-left text-sm leading-relaxed text-kb-fg/90 transition-colors hover:border-kb-muted/60 disabled:cursor-default"
+                    >
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-current font-kb-mono text-[10px] opacity-75">
+                            {String.fromCharCode(65 + index)}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                            <InlineText text={option} />
+                        </span>
+                    </button>
+                ))}
             </div>
 
-            {answered && (
-                <div
-                    aria-live="polite"
-                    className={`mt-4 rounded-lg border px-3.5 py-3 text-sm leading-relaxed ${
-                        isCorrect
-                            ? "border-kb-success/40 bg-kb-success/[0.07] text-kb-fg/90"
-                            : "border-kb-warning/40 bg-kb-warning/[0.07] text-kb-fg/90"
-                    }`}
-                >
+            <div data-quiz-feedback aria-live="polite" />
+
+            <div data-quiz-correct-feedback hidden>
+                <div className="mt-4 rounded-lg border border-kb-success/40 bg-kb-success/[0.07] px-3.5 py-3 text-sm leading-relaxed text-kb-fg/90">
                     <p className="mb-1 font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-muted">
-                        {isCorrect ? "Correct" : "Not quite"}
+                        Correct
                     </p>
                     <p>
-                        {explanation}
+                        <InlineText text={explanation} />
                     </p>
                 </div>
-            )}
+            </div>
+            <div data-quiz-incorrect-feedback hidden>
+                <div className="mt-4 rounded-lg border border-kb-warning/40 bg-kb-warning/[0.07] px-3.5 py-3 text-sm leading-relaxed text-kb-fg/90">
+                    <p className="mb-1 font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-muted">
+                        Not quite
+                    </p>
+                    <p>
+                        <InlineText text={explanation} />
+                    </p>
+                </div>
+            </div>
+
+            <QuizControls answer={answer} />
         </div>
     );
 }

@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 const W = 480;
 const H = 420;
@@ -98,12 +99,13 @@ export function VectorPlaygroundLab() {
         <div className="space-y-5">
             <div className="grid gap-5 md:grid-cols-[1.15fr_1fr] md:items-start">
                 <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                    <svg
+                    <ZoomablePlotFrame legend={[{ label: "a", color: "#D6A756" }, { label: "b", color: "#8AB4D9" }, { label: "a + b", color: "#8FB89A" }, { label: "projection of a onto b", color: "#D48A6A" }]} panWithLeftButton={false}>
+<svg
                         ref={svgRef}
                         viewBox={`0 0 ${W} ${H}`}
                         role="img"
                         aria-label={`Vector plot. a = (${a.x.toFixed(2)}, ${a.y.toFixed(2)}), b = (${b.x.toFixed(2)}, ${b.y.toFixed(2)}).`}
-                        className="h-auto w-full touch-none select-none"
+                        className="h-auto w-full touch-pan-y select-none"
                         onPointerMove={handleMove}
                         onPointerUp={() => setDrag(null)}
                         onPointerLeave={() => setDrag(null)}
@@ -143,7 +145,7 @@ export function VectorPlaygroundLab() {
                                     y1={yScale(a.y)}
                                     x2={xScale(derived.proj.x)}
                                     y2={yScale(derived.proj.y)}
-                                    stroke="#8FB89A"
+                                    stroke="#D48A6A"
                                     strokeWidth={1.2}
                                     strokeDasharray="4 3"
                                 />
@@ -151,7 +153,7 @@ export function VectorPlaygroundLab() {
                                     cx={xScale(derived.proj.x)}
                                     cy={yScale(derived.proj.y)}
                                     r={3.5}
-                                    fill="#8FB89A"
+                                    fill="#D48A6A"
                                 />
                             </g>
                         )}
@@ -204,10 +206,14 @@ export function VectorPlaygroundLab() {
                         <text x={xScale(b.x) + 12} y={yScale(b.y) - 10} fontSize="12" fontFamily="ui-monospace, monospace" fill="#8AB4D9">
                             b
                         </text>
-                        <text x={xScale(derived.sum.x) + 10} y={yScale(derived.sum.y) + 16} fontSize="11" fontFamily="ui-monospace, monospace" fill="#8FB89A">
-                            a+b
-                        </text>
+                        {Math.abs(derived.sum.x) <= LIMIT - 0.4 &&
+                            Math.abs(derived.sum.y) <= LIMIT - 0.4 && (
+                                <text x={xScale(derived.sum.x) + 10} y={yScale(derived.sum.y) + 16} fontSize="11" fontFamily="ui-monospace, monospace" fill="#8FB89A">
+                                    a+b
+                                </text>
+                            )}
                     </svg>
+</ZoomablePlotFrame>
                     <p className="px-2 pb-1 text-center text-[11px] text-kb-muted">
                         Drag the vector tips in the plane, or use the sliders.
                     </p>

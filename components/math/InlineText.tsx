@@ -50,6 +50,19 @@ function splitMath(text: string): Segment[] {
     return segments;
 }
 
+// InlineText is always rendered inside a paragraph or heading, so block-level
+// Markdown constructs (especially a lone "-" left between two math spans in
+// "$0$-$1$") must never turn into <ul>/<ol> elements nested inside <p>.
+const INLINE_MARKDOWN_ELEMENTS = [
+    "p",
+    "a",
+    "strong",
+    "em",
+    "code",
+    "del",
+    "br",
+];
+
 const markdownComponents = {
     p: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
     a: ({
@@ -98,17 +111,72 @@ function MarkdownChunk({ text }: { text: string }) {
         return <>{text}</>;
     }
 
+    // Chunks that consist only of punctuation/whitespace (for example the "-"
+    // between $0$ and $1$) cannot contain meaningful Markdown and would be
+    // misread as a thematic break or an empty list item.
+    if (!/[\p{L}\p{N}]/u.test(core)) {
+        return <>{text}</>;
+    }
+
     return (
         <>
             {leading}
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
+                allowedElements={INLINE_MARKDOWN_ELEMENTS}
+                unwrapDisallowed
                 components={markdownComponents}
             >
                 {core}
             </ReactMarkdown>
             {trailing}
         </>
+    );
+}
+
+const TRAILING_PUNCTUATION = /^[.,;:!?)\]}"'”’]+/u;
+const LEADING_OPENERS = /[(\[{"'“‘]+$/u;
+
+/**
+ * Keep closing punctuation attached to the math span it follows (and opening
+ * punctuation attached to the math it precedes). Browsers otherwise allow a
+ * line break between inline MathML and a neighbouring punctuation text node,
+ * which can strand a lone "." or quote at the start of the next line.
+ */
+function groupMathPunctuation(segments: Segment[]): Segment[] {
+    const grouped = segments.map((segment) => ({ ...segment }));
+    for (let index = 0; index < grouped.length; index += 1) {
+        const segment = grouped[index];
+        if (segment.type !== "math") continue;
+
+        const next = grouped[index + 1];
+        let suffix = "";
+        if (next?.type === "text") {
+            const match = next.value.match(TRAILING_PUNCTUATION);
+            if (match) {
+                suffix = match[0];
+                next.value = next.value.slice(suffix.length);
+            }
+        }
+
+        const previous = grouped[index - 1];
+        let prefix = "";
+        if (previous?.type === "text") {
+            const match = previous.value.match(LEADING_OPENERS);
+            if (match) {
+                prefix = match[0];
+                previous.value = previous.value.slice(0, -prefix.length);
+            }
+        }
+
+        if (prefix || suffix) {
+            segment.value = `${prefix}\u0000${segment.value}\u0000${suffix}`;
+        }
+    }
+    return grouped.filter(
+        (segment) =>
+            segment.type === "math" ||
+            segment.value.length > 0,
     );
 }
 
@@ -119,12 +187,41 @@ export function InlineText({
     text: string;
     className?: string;
 }) {
-    const content = splitMath(text).map((segment, index) =>
-        segment.type === "math" ? (
-            <Math key={`m-${index}`} tex={segment.value} />
-        ) : (
-            <MarkdownChunk key={`t-${index}`} text={segment.value} />
-        ),
+    const content = groupMathPunctuation(splitMath(text)).map(
+        (segment, index) => {
+            if (segment.type !== "math") {
+                return <MarkdownChunk key={`t-${index}`} text={segment.value} />;
+            }
+            const parts = segment.value.includes("\u0000")
+                ? segment.value.split("\u0000")
+                : ["", segment.value, ""];
+            const [prefix = "", rest = segment.value, suffix = ""] = parts;
+            const math = (
+                <>
+                    {prefix}
+                    <Math tex={rest} />
+                    {suffix}
+                </>
+            );
+            // Inline chains that can exceed the narrowest reading column
+            // (two-column bridge on tablet/mobile, carousel steps, result
+            // strips) scroll inside their own box instead of being clipped by
+            // the card edge.
+            if (rest.length >= 24) {
+                return (
+                    <span key={`m-${index}`} className="kb-tex-scroll whitespace-nowrap">
+                        {math}
+                    </span>
+                );
+            }
+            return prefix || suffix ? (
+                <span key={`m-${index}`} className="whitespace-nowrap">
+                    {math}
+                </span>
+            ) : (
+                <React.Fragment key={`m-${index}`}>{math}</React.Fragment>
+            );
+        },
     );
 
     if (!className) {

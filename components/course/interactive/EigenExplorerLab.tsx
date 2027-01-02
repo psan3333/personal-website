@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 const W = 460;
 const H = 420;
@@ -63,7 +64,8 @@ export function EigenExplorerLab() {
         <div className="space-y-5">
             <div className="grid gap-5 md:grid-cols-[1.15fr_1fr] md:items-start">
                 <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                    <svg
+                    <ZoomablePlotFrame legend={[{ label: "unit circle", color: "#B8AFA4" }, { label: "transformed ellipse", color: "#8FB89A" }, { label: "eigenline v₁", color: "#D6A756" }, { label: "eigenline v₂", color: "#8AB4D9" }]}>
+<svg
                         viewBox={`0 0 ${W} ${H}`}
                         role="img"
                         aria-label={`Symmetric matrix [[${a}, ${b}], [${b}, ${c}]] with eigenvalues ${data.l1.toFixed(2)} and ${data.l2.toFixed(2)}.`}
@@ -130,6 +132,7 @@ export function EigenExplorerLab() {
                             })}
                         </g>
                     </svg>
+</ZoomablePlotFrame>
                     <p className="px-2 pb-1 text-center text-[11px] text-kb-muted">
                         The green ellipse is the image of the unit circle. Eigenvectors are stretched by λ and keep their direction.
                     </p>

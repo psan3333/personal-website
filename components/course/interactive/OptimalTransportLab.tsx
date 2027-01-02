@@ -3,15 +3,16 @@
 import { useMemo, useState } from "react";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 const N_BINS = 5;
 const SOURCE = [0.3, 0.4, 0.2, 0.1, 0];
 const W = 640;
-const H = 340;
+const H = 356;
 const ROW_X = 86;
 const ROW_W = 524;
 const TOP_BASE = 120;
-const BOTTOM_BASE = 244;
+const BOTTOM_BASE = 242;
 const MAX_BAR = 88;
 
 function transportPlan(source: number[], target: number[]) {
@@ -95,7 +96,8 @@ export function OptimalTransportLab() {
             </div>
 
             <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                <svg
+                <ZoomablePlotFrame legend={[{ label: "source", color: "#D6A756" }, { label: "target", color: "#8AB4D9" }, { label: "coupling", color: "#8FB89A" }]}>
+<svg
                     viewBox={`0 0 ${W} ${H}`}
                     role="img"
                     aria-label={`Optimal transport between a fixed source distribution and a target distribution with skew ${skew.toFixed(1)}. Wasserstein-1 distance is ${calc.w1.toFixed(3)}.`}
@@ -104,12 +106,43 @@ export function OptimalTransportLab() {
                     <text x={14} y={26} fontSize="10" fontFamily="ui-monospace, monospace" fill="#D6A756">
                         source μ
                     </text>
-                    <text x={14} y={326} fontSize="10" fontFamily="ui-monospace, monospace" fill="#8AB4D9">
+                    <text x={14} y={H - 10} fontSize="10" fontFamily="ui-monospace, monospace" fill="#8AB4D9">
                         target ν
                     </text>
-                    <text x={W / 2} y={178} textAnchor="middle" fontSize="10" fontFamily="ui-monospace, monospace" fill="#8FB89A">
+                    <rect
+                        x={W / 2 - 152}
+                        y={164}
+                        width={304}
+                        height={22}
+                        rx={5}
+                        fill="#141210"
+                        fillOpacity={0.72}
+                    />
+                    <text x={W / 2} y={179} textAnchor="middle" fontSize="10" fontFamily="ui-monospace, monospace" fill="#8FB89A">
                         monotone transport plan π* (line width ∝ mass)
                     </text>
+
+                    {/* flow curves for the transport plan */}
+                    {calc.plan.flatMap((row, i) =>
+                        row.map((mass, j) => {
+                            if (mass <= 1e-9) return null;
+                            const x1 = binX(i);
+                            const x2 = binX(j);
+                            const y1 = TOP_BASE + 1;
+                            const y2 = BOTTOM_BASE - 1;
+                            const strokeW = 0.8 + (mass / Math.max(...SOURCE)) * 15;
+                            return (
+                                <path
+                                    key={`flow-${i}-${j}`}
+                                    d={`M ${x1} ${y1} C ${x1} ${y1 + 70}, ${x2} ${y2 - 70}, ${x2} ${y2}`}
+                                    fill="none"
+                                    stroke="#8FB89A"
+                                    strokeWidth={strokeW}
+                                    strokeOpacity={0.22 + Math.min(0.5, mass * 2)}
+                                />
+                            );
+                        }),
+                    )}
 
                     {/* source bars */}
                     {SOURCE.map((w, i) => {
@@ -142,35 +175,16 @@ export function OptimalTransportLab() {
                                     textAnchor="middle"
                                     fontSize="10"
                                     fontFamily="ui-monospace, monospace"
-                                    fill="#6b625a"
+                                    fill="#D8D0C6"
+                                    stroke="#141210"
+                                    strokeWidth={2.5}
+                                    paintOrder="stroke"
                                 >
                                     x={i}
                                 </text>
                             </g>
                         );
                     })}
-
-                    {/* flow curves for the transport plan */}
-                    {calc.plan.flatMap((row, i) =>
-                        row.map((mass, j) => {
-                            if (mass <= 1e-9) return null;
-                            const x1 = binX(i);
-                            const x2 = binX(j);
-                            const y1 = TOP_BASE + 1;
-                            const y2 = BOTTOM_BASE - 1;
-                            const strokeW = 0.8 + (mass / Math.max(...SOURCE)) * 15;
-                            return (
-                                <path
-                                    key={`flow-${i}-${j}`}
-                                    d={`M ${x1} ${y1} C ${x1} ${y1 + 70}, ${x2} ${y2 - 70}, ${x2} ${y2}`}
-                                    fill="none"
-                                    stroke="#8FB89A"
-                                    strokeWidth={strokeW}
-                                    strokeOpacity={0.22 + Math.min(0.5, mass * 2)}
-                                />
-                            );
-                        }),
-                    )}
 
                     {/* target bars */}
                     {calc.target.map((w, i) => {
@@ -201,6 +215,7 @@ export function OptimalTransportLab() {
                         );
                     })}
                 </svg>
+</ZoomablePlotFrame>
             </div>
 
             <div className="rounded-xl border border-kb-border bg-kb-surface-2/35 p-4">

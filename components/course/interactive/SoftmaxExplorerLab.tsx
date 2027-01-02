@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 const CLASSES = ["z₁", "z₂", "z₃", "z₄"];
 const COLORS = ["#D6A756", "#8AB4D9", "#8FB89A", "#C98B7A"];
@@ -86,7 +87,8 @@ export function SoftmaxExplorerLab() {
                 </div>
 
                 <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-3">
-                    <svg
+                    <ZoomablePlotFrame legend={[{ label: "z₁", color: "#D6A756" }, { label: "z₂", color: "#8AB4D9" }, { label: "z₃", color: "#8FB89A" }, { label: "z₄", color: "#C98B7A" }]}>
+<svg
                         viewBox="0 0 460 280"
                         role="img"
                         aria-label={`Softmax probabilities: ${CLASSES.map((name, i) => `${name} ${(data.probs[i] * 100).toFixed(1)} percent`).join(", ")}.`}
@@ -139,6 +141,7 @@ export function SoftmaxExplorerLab() {
                             );
                         })}
                     </svg>
+</ZoomablePlotFrame>
                 </div>
             </div>
 

@@ -7,15 +7,17 @@ export type MathProps = {
 };
 
 /**
- * KaTeX-backed math renderer. Throws on invalid TeX so that broken formulas
- * fail the static build instead of silently shipping as raw markup.
+ * KaTeX parser + browser-native MathML output. KaTeX's HTML output would
+ * repeat dozens of layout spans per formula (several MB per lesson once the
+ * RSC payload is included), while MathML stays compact, accessible and
+ * selectable. Invalid TeX still throws so broken formulas fail the build.
  */
 export function Math({ tex, display = false, className }: MathProps) {
     const html = katex.renderToString(tex, {
         displayMode: display,
         throwOnError: true,
         strict: "ignore",
-        output: "htmlAndMathml",
+        output: "mathml",
     });
 
     const classes = [

@@ -418,12 +418,31 @@
     background: var(--kb-surface-3);
 }
 
-/* Math typesetting (KaTeX) */
+/* Math typesetting (native MathML produced by KaTeX) */
 .kb-tex {
     color: inherit;
 }
 
+/* Long inline formula chains scroll within their reading column. */
+.kb-tex-scroll {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+    padding-bottom: 0.14em;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    scrollbar-color: var(--kb-border) transparent;
+}
+
 .kb-tex .katex {
+    display: inline;
+}
+
+.kb-tex math {
+    font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math",
+        "TeX Gyre Termes Math", "DejaVu Math TeX Gyre", "Noto Sans Math", math;
     font-size: 1.06em;
     text-rendering: auto;
 }
@@ -433,7 +452,7 @@
     max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-    padding-bottom: 0.15em;
+    padding: 0.15em 0;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
 }
@@ -442,22 +461,21 @@
     display: none;
 }
 
-.kb-tex-display .katex-display {
-    margin: 0;
-}
-
-.kb-tex-display .katex {
+.kb-tex-display math {
+    display: block;
     font-size: 1.16em;
+    margin: 0;
+    text-align: center;
 }
 
 @media (max-width: 640px) {
-    .kb-tex-display .katex {
+    .kb-tex-display math {
         font-size: 0.94em;
     }
 }
 
 @media (max-width: 720px) {
-    /* Keep long inline formulas inside the viewport without breaking KaTeX layout. */
+    /* Keep long inline formulas inside the viewport without breaking layout. */
     .kb-tex-inline {
         display: inline-block;
         max-width: 100%;
@@ -492,6 +510,463 @@
 @keyframes kb-progress-grow {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
+}
+
+/* Code blocks in lessons */
+.kb-code {
+    tab-size: 4;
+    white-space: pre;
+    caret-color: var(--kb-accent);
+}
+
+.kb-code::placeholder {
+    color: var(--kb-muted);
+}
+
+/* Homepage and overview visualizations ----------------------------------- */
+
+@keyframes kb-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes kb-dash-flow {
+    to { stroke-dashoffset: -66; }
+}
+
+@keyframes kb-node-pulse {
+    0%, 100% { opacity: 0.6; transform: scale(0.86); }
+    45% { opacity: 1; transform: scale(1.14); }
+}
+
+@keyframes kb-bar-breathe {
+    0%, 100% { transform: scaleY(0.55); opacity: 0.42; }
+    50% { transform: scaleY(1); opacity: 0.95; }
+}
+
+@keyframes kb-ping {
+    0% { transform: scale(0.72); opacity: 0.7; }
+    78%, 100% { transform: scale(1.95); opacity: 0; }
+}
+
+@keyframes kb-rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes kb-orbit {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes kb-area-breathe {
+    0%, 100% { opacity: 0.72; }
+    50% { opacity: 1; }
+}
+
+.kb-reveal {
+    animation: kb-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kb-hero-curve {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: kb-draw 2.1s ease-out 0.15s both;
+}
+
+.kb-hero-area {
+    animation: kb-area-breathe 5.5s ease-in-out infinite;
+}
+
+.kb-dash-flow {
+    animation: kb-dash-flow 3.4s linear infinite;
+}
+
+.kb-pulse-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: kb-node-pulse 3.8s ease-in-out infinite;
+}
+
+.kb-pulse-bar {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: kb-bar-breathe 4.2s ease-in-out infinite;
+}
+
+.kb-ping-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: kb-ping 2.8s ease-out infinite;
+}
+
+.kb-draw-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: kb-draw 1.8s ease-out both;
+}
+
+.kb-orbit-slow {
+    animation: kb-orbit 75s linear infinite;
+}
+
+.kb-status-pulse {
+    animation: kb-node-pulse 2.4s ease-in-out infinite;
+}
+
+/* Course overview — per-module topic visuals and promotional packaging ------ */
+
+.kb-module-card {
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.kb-module-card:hover {
+    border-color: color-mix(in srgb, var(--kb-topic-accent) 48%, var(--kb-border));
+    box-shadow: 0 28px 70px -52px color-mix(in srgb, var(--kb-topic-accent) 55%, transparent);
+}
+
+.kb-module-panel {
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--kb-topic-accent) 7%, transparent),
+        transparent 62%
+    );
+}
+
+.kb-phase-badge {
+    border-color: color-mix(in srgb, var(--kb-topic-accent) 38%, transparent) !important;
+    background-color: color-mix(in srgb, var(--kb-topic-accent) 10%, transparent) !important;
+    color: var(--kb-topic-accent) !important;
+}
+
+.kb-topic-stage {
+    background-image:
+        linear-gradient(
+            to right,
+            color-mix(in srgb, var(--kb-topic-accent) 11%, transparent) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            color-mix(in srgb, var(--kb-topic-accent) 11%, transparent) 1px,
+            transparent 1px
+        );
+    background-size: 24px 24px;
+}
+
+.kb-topic-visual {
+    color: var(--kb-topic-accent);
+}
+
+.kb-topic-visual svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.kb-topic-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.kb-topic-soft {
+    fill: none;
+    stroke: var(--kb-muted);
+    stroke-opacity: 0.36;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.kb-topic-faint {
+    fill: none;
+    stroke: currentColor;
+    stroke-opacity: 0.32;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.kb-topic-area {
+    fill: currentColor;
+    opacity: 0.1;
+}
+
+.kb-topic-cell {
+    fill: currentColor;
+    fill-opacity: 0.13;
+    stroke: currentColor;
+    stroke-opacity: 0.45;
+    stroke-width: 1;
+}
+
+.kb-topic-dot {
+    fill: currentColor;
+}
+
+.kb-topic-label {
+    fill: var(--kb-muted);
+    font-family: var(--kb-font-mono);
+    font-size: 8px;
+    letter-spacing: 0.03em;
+}
+
+.kb-topic-symbol {
+    fill: currentColor;
+    font-family: var(--kb-font-serif);
+}
+
+.kb-topic-flow {
+    stroke-dasharray: 4 6;
+}
+
+.kb-topic-draw {
+    stroke-dasharray: 1;
+}
+
+.kb-topic-pop,
+.kb-topic-grow,
+.kb-topic-draw,
+.kb-topic-slide {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.kb-topic-grow {
+    transform-origin: center bottom;
+}
+
+.kb-phase-card {
+    transition:
+        border-color 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.kb-phase-card:hover {
+    border-color: color-mix(in srgb, var(--kb-phase-color) 45%, var(--kb-border));
+}
+
+.kb-faq-item summary {
+    list-style: none;
+}
+
+.kb-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.kb-faq-item[open] .kb-faq-chevron {
+    transform: rotate(90deg);
+}
+
+/* Course overview — interactive topic dependency graph --------------------- */
+
+.kb-topic-graph {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.kb-topic-graph-column {
+    transition:
+        fill-opacity 0.25s ease,
+        stroke-opacity 0.25s ease;
+}
+
+.kb-topic-graph-range {
+    font-family: var(--kb-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+}
+
+.kb-topic-graph-phase {
+    fill: var(--kb-muted);
+    fill-opacity: 0.68;
+    font-family: var(--kb-font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.kb-topic-graph-edge {
+    transition: opacity 0.2s ease;
+}
+
+.kb-topic-graph-edge path:first-child {
+    transition:
+        stroke 0.2s ease,
+        stroke-opacity 0.2s ease,
+        stroke-width 0.2s ease;
+}
+
+.kb-topic-graph-edge-active path:first-child {
+    stroke-dasharray: none;
+}
+
+.kb-topic-graph-node {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.2s ease;
+}
+
+.kb-topic-graph-node rect {
+    transition:
+        fill 0.2s ease,
+        stroke-opacity 0.2s ease,
+        stroke-width 0.2s ease;
+}
+
+.kb-topic-graph-node:hover rect:first-of-type,
+.kb-topic-graph-node:focus-visible rect:first-of-type {
+    stroke-opacity: 1 !important;
+    stroke-width: 2 !important;
+}
+
+.kb-topic-graph-node:focus-visible rect:first-of-type {
+    stroke: var(--kb-fg) !important;
+}
+
+.kb-topic-graph-id,
+.kb-topic-graph-label {
+    pointer-events: none;
+    user-select: none;
+}
+
+.kb-topic-graph-id {
+    font-family: var(--kb-font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.kb-topic-graph-label {
+    font-family: var(--kb-font-sans);
+    font-size: 11.5px;
+    font-weight: 500;
+}
+
+.kb-topic-graph-panel {
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--kb-graph-accent) 8%, transparent),
+        transparent 58%
+    );
+}
+
+.kb-topic-graph-badge {
+    display: inline-flex;
+    min-width: 2.4rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid color-mix(in srgb, var(--kb-graph-accent) 42%, transparent);
+    border-radius: 0.5rem;
+    background-color: color-mix(in srgb, var(--kb-graph-accent) 12%, transparent);
+    padding: 0.3rem 0.55rem;
+    color: var(--kb-graph-accent);
+    font-family: var(--kb-font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+}
+
+.kb-topic-graph-panel-inner {
+    animation: kb-graph-panel-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes kb-graph-panel-in {
+    from { opacity: 0.55; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes kb-scroll-reveal {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes kb-topic-visual-reveal {
+    from { opacity: 0.35; transform: translateY(6px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes kb-topic-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes kb-topic-pop {
+    from { opacity: 0; transform: scale(0.55); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes kb-topic-grow {
+    from { opacity: 0.25; transform: scaleY(0.12); }
+    to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes kb-topic-slide {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .kb-topic-visual svg {
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .kb-module-card:hover .kb-topic-visual svg {
+        transform: translateY(-2px);
+    }
+
+    .kb-module-card:hover .kb-topic-flow,
+    .kb-module-card:focus-within .kb-topic-flow {
+        animation: kb-dash-flow 2.8s linear infinite;
+    }
+
+    .kb-module-card:hover .kb-topic-draw,
+    .kb-module-card:focus-within .kb-topic-draw {
+        animation: kb-topic-draw 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .kb-module-card:hover .kb-topic-pop,
+    .kb-module-card:focus-within .kb-topic-pop {
+        animation: kb-topic-pop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .kb-module-card:hover .kb-topic-grow,
+    .kb-module-card:focus-within .kb-topic-grow {
+        animation: kb-topic-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .kb-module-card:hover .kb-topic-slide,
+    .kb-module-card:focus-within .kb-topic-slide {
+        animation: kb-topic-slide 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .kb-phase-card {
+        transition:
+            border-color 0.25s ease,
+            background-color 0.25s ease,
+            transform 0.25s ease;
+    }
+
+    .kb-phase-card:hover {
+        transform: translateY(-2px);
+    }
+
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .kb-scroll-reveal {
+            animation: kb-scroll-reveal auto linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 32%;
+        }
+
+        .kb-topic-visual {
+            animation: kb-topic-visual-reveal auto linear both;
+            animation-timeline: view();
+            animation-range: entry 12% entry 58%;
+        }
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

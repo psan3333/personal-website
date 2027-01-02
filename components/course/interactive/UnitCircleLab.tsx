@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabButton, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 const cx = 180;
 const cy = 180;
@@ -87,7 +88,8 @@ export function UnitCircleLab() {
             </div>
 
             <div className="rounded-xl border border-kb-border bg-kb-bg/55 p-3">
-                <svg
+                <ZoomablePlotFrame legend={[{ label: "unit circle", color: "#B8AFA4" }, { label: "angle", color: "#D6A756" }, { label: "cos θ", color: "#8FB89A" }, { label: "sin θ", color: "#8AB4D9" }]}>
+<svg
                     viewBox="0 0 360 360"
                     role="img"
                     aria-label={`Unit circle with an angle of ${degrees} degrees and coordinates cosine ${cos.toFixed(3)}, sine ${sin.toFixed(3)}.`}
@@ -95,11 +97,21 @@ export function UnitCircleLab() {
                 >
                     <line x1={30} y1={cy} x2={330} y2={cy} stroke="#38332E" strokeWidth={1.2} />
                     <line x1={cx} y1={30} x2={cx} y2={330} stroke="#38332E" strokeWidth={1.2} />
-                    <circle cx={cx} cy={cy} r={R} fill="none" stroke="#6b625a" strokeWidth={1.2} />
+                    <circle cx={cx} cy={cy} r={R} fill="none" stroke="#B8AFA4" strokeOpacity={0.5} strokeWidth={1.2} />
                     <circle cx={cx} cy={cy} r={3} fill="#B8AFA4" />
 
                     {/* Angle arc */}
-                    {degrees > 0 && (
+                    {degrees > 0 && (degrees >= 360 ? (
+                        <circle
+                            cx={cx}
+                            cy={cy}
+                            r={arcRadius}
+                            fill="none"
+                            stroke="#D6A756"
+                            strokeWidth={1.6}
+                            opacity={0.85}
+                        />
+                    ) : (
                         <path
                             d={`M ${cx + arcRadius} ${cy} A ${arcRadius} ${arcRadius} 0 ${largeArc} 0 ${arcX} ${arcY}`}
                             fill="none"
@@ -107,7 +119,7 @@ export function UnitCircleLab() {
                             strokeWidth={1.6}
                             opacity={0.85}
                         />
-                    )}
+                    ))}
 
                     {/* Radius and projections */}
                     <line x1={cx} y1={cy} x2={px} y2={py} stroke="#D6A756" strokeWidth={2} />
@@ -132,6 +144,7 @@ export function UnitCircleLab() {
                         sin θ
                     </text>
                 </svg>
+</ZoomablePlotFrame>
             </div>
         </div>
     );

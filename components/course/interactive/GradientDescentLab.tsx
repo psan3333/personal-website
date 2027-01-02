@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { line, scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSelect, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 type FnKey = "quadratic" | "double-well";
 type Pt = [number, number];
@@ -128,7 +129,8 @@ export function GradientDescentLab() {
             </div>
 
             <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                <svg
+                <ZoomablePlotFrame legend={[{ label: "objective", color: "#B8AFA4" }, { label: "iterates", color: "#D6A756" }, { label: "minimum", color: "#8FB89A" }]}>
+<svg
                     viewBox={`0 0 ${W} ${H}`}
                     role="img"
                     aria-label={`Gradient descent on ${fn.label} from x zero equals ${x0.toFixed(2)} with learning rate ${lr.toFixed(2)}, ending at x equals ${calc.xFinal.toFixed(4)}.`}
@@ -159,6 +161,25 @@ export function GradientDescentLab() {
                     <g clipPath="url(#kb-gd-clip)">
                         <path d={calc.path} fill="none" stroke="#B8AFA4" strokeWidth={2} />
 
+                        {(fnKey === "quadratic" ? [0] : [-1, 1]).map((xMin) => (
+                            <g key={`min-${xMin}`}>
+                                <circle
+                                    cx={xScale(xMin)}
+                                    cy={yScale(fn.f(xMin))}
+                                    r={5.5}
+                                    fill="none"
+                                    stroke="#8FB89A"
+                                    strokeWidth={1.6}
+                                />
+                                <circle
+                                    cx={xScale(xMin)}
+                                    cy={yScale(fn.f(xMin))}
+                                    r={1.8}
+                                    fill="#8FB89A"
+                                />
+                            </g>
+                        ))}
+
                         {calc.trail.map((pt, i) => {
                             const isLast = i === calc.trail.length - 1;
                             return (
@@ -186,6 +207,7 @@ export function GradientDescentLab() {
                         })}
                     </g>
                 </svg>
+</ZoomablePlotFrame>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

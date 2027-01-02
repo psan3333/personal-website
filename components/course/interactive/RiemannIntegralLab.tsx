@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { line, scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSelect, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 type FnKey = "square" | "sine" | "bell";
 type Rule = "left" | "midpoint" | "right";
@@ -136,7 +137,8 @@ export function RiemannIntegralLab() {
             </div>
 
             <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                <svg
+                <ZoomablePlotFrame legend={[{ label: "f(x)", color: "#8AB4D9" }, { label: "rectangles", color: "#D6A756" }, { label: "limits a, b", color: "#8FB89A" }]}>
+<svg
                     viewBox={`0 0 ${W} ${H}`}
                     role="img"
                     aria-label={`Riemann sum with ${calc.count} rectangles of width ${calc.dx.toFixed(3)} approximating the integral from ${a} to ${b}. Sum equals ${calc.sum.toFixed(4)}, exact value ${calc.exact.toFixed(4)}.`}
@@ -213,6 +215,7 @@ export function RiemannIntegralLab() {
                         <line x1={xScale(b)} y1={PAD.top} x2={xScale(b)} y2={H - PAD.bottom} stroke="#8FB89A" strokeWidth={1.2} />
                     </g>
                 </svg>
+</ZoomablePlotFrame>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

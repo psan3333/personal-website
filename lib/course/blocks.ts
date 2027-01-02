@@ -1,11 +1,17 @@
 import type {
     Block,
     CalloutTone,
+    CodeLanguage,
+    ExampleVariant,
     InteractiveName,
+    LadderGroup,
+    PrerequisiteBridgeBlock,
     Task,
 } from "@/lib/course/types";
 
 export const p = (text: string): Block => ({ type: "p", text });
+
+export const subheading = (text: string): Block => ({ type: "subheading", text });
 
 export const formula = (tex: string, label?: string): Block => ({
     type: "formula",
@@ -40,14 +46,20 @@ export const theorem = (
 export const example = (
     title: string,
     text: string,
-    options?: { steps?: string[]; result?: string },
+    options?: { hint?: string; steps?: string[]; result?: string; variants?: ExampleVariant[] },
 ): Block => ({
     type: "example",
     title,
     text,
+    hint: options?.hint,
     steps: options?.steps,
     result: options?.result,
+    variants: options?.variants,
 });
+
+export const prerequisiteBridge = (
+    spec: Omit<PrerequisiteBridgeBlock, "type">,
+): Block => ({ type: "prerequisite-bridge", ...spec });
 
 export const callout = (
     tone: CalloutTone,
@@ -77,3 +89,33 @@ export const homework = (tasks: Task[], title?: string): Block => ({
     title,
     tasks,
 });
+
+export const problemLadder = (
+    title: string,
+    groups: LadderGroup[],
+    intro?: string,
+): Block => ({
+    type: "problem-ladder",
+    title,
+    intro,
+    groups,
+});
+
+export const code = (spec: {
+    title: string;
+    prompt: string;
+    language: CodeLanguage;
+    starter: string;
+    solution: string;
+    hint?: string;
+    checks?: string[];
+    variants?: {
+        title: string;
+        prompt: string;
+        language: CodeLanguage;
+        starter: string;
+        solution: string;
+        hint?: string;
+        checks?: string[];
+    }[];
+}): Block => ({ type: "code", ...spec });

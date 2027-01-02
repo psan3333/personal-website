@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { line, scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSelect, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 type Family = "normal" | "binomial" | "poisson" | "exponential";
 type Pt = [number, number];
@@ -176,7 +177,8 @@ export function DistributionExplorerLab() {
             </div>
 
             <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                <svg
+                <ZoomablePlotFrame legend={[{ label: model.kind === "curve" ? "density" : "probability mass", color: "#D6A756" }]}>
+<svg
                     viewBox={`0 0 ${W} ${H}`}
                     role="img"
                     aria-label={`${FAMILY_META[family].label} distribution plot with mean ${model.mean.toFixed(2)} and variance ${model.variance.toFixed(2)}.`}
@@ -233,6 +235,7 @@ export function DistributionExplorerLab() {
                         })
                     )}
                 </svg>
+</ZoomablePlotFrame>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-4">

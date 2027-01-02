@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { line, scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSelect, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 type Model = "exponential" | "logistic";
 type Pt = [number, number];
@@ -154,7 +155,16 @@ export function OdeExplorerLab() {
             </div>
 
             <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                <svg
+                <ZoomablePlotFrame
+                    legend={[
+                        { label: "solution", color: "#D6A756" },
+                        { label: "slope field", color: "#8AB4D9" },
+                        ...(model === "logistic"
+                            ? [{ label: "equilibrium K", color: "#8FB89A" }]
+                            : []),
+                    ]}
+                >
+<svg
                     viewBox={`0 0 ${W} ${H}`}
                     role="img"
                     aria-label={`Solution curve of the ${model} differential equation with y zero equals ${y0.toFixed(1)}. Value at t equals 6 is ${calc.yFinal.toFixed(3)}.`}
@@ -195,8 +205,8 @@ export function OdeExplorerLab() {
                                 y1={slot.y1}
                                 x2={slot.x2}
                                 y2={slot.y2}
-                                stroke="#B8AFA4"
-                                strokeOpacity={0.32}
+                                stroke="#8AB4D9"
+                                strokeOpacity={0.38}
                                 strokeWidth={1}
                             />
                         ))}
@@ -224,9 +234,29 @@ export function OdeExplorerLab() {
                     </g>
 
                     <text x={PAD.left + 6} y={PAD.top + 12} fontSize="10" fontFamily="ui-monospace, monospace" fill="#B8AFA4">
-                        slope field y′ vs (t, y)
+                        slope field dy/dt
+                    </text>
+                    <text
+                        x={(PAD.left + W - PAD.right) / 2}
+                        y={H - 2}
+                        textAnchor="middle"
+                        fontSize="10"
+                        fontFamily="ui-monospace, monospace"
+                        fill="#B8AFA4"
+                    >
+                        time t
+                    </text>
+                    <text
+                        transform={`translate(11 ${(PAD.top + H - PAD.bottom) / 2}) rotate(-90)`}
+                        textAnchor="middle"
+                        fontSize="10"
+                        fontFamily="ui-monospace, monospace"
+                        fill="#B8AFA4"
+                    >
+                        y
                     </text>
                 </svg>
+</ZoomablePlotFrame>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/clean-static-export.mjs",
+    "build": "next build && node scripts/clean-static-export.mjs && node scripts/verify-static-export.mjs",
+    "verify:export": "node scripts/verify-static-export.mjs",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/knowledge/SiteFooter";
 import { SiteHeader } from "@/components/knowledge/SiteHeader";
+import { KnowledgePulse } from "@/components/knowledge/KnowledgePulse";
 import {
     COURSE,
     COURSE_HREF,
@@ -186,6 +187,28 @@ export default async function MathTrackPage({
                                     </div>
                                 </dl>
                             </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section className="border-b border-kb-border bg-kb-surface-1/25">
+                    <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
+                        <div className="kb-reveal overflow-hidden rounded-2xl border border-kb-border bg-kb-bg/45 px-4 py-6 sm:px-7">
+                            <div className="flex flex-col gap-2 px-1 sm:flex-row sm:items-end sm:justify-between">
+                                <div>
+                                    <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                                        Track map
+                                    </p>
+                                    <h2 className="mt-1.5 font-kb-serif text-2xl text-kb-fg">
+                                        Six layers, one continuous argument
+                                    </h2>
+                                </div>
+                                <p className="max-w-sm text-xs leading-relaxed text-kb-muted">
+                                    A live view of the prerequisite chain: every outer dot
+                                    is a module, grouped by the phase that introduces it.
+                                </p>
+                            </div>
+                            <KnowledgePulse variant="track" className="mt-4" />
                         </div>
                     </div>
                 </section>

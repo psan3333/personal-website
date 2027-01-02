@@ -4,6 +4,7 @@ import { useState } from "react";
 import { scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 const x = scaleLinear().domain([-8, 8]).range([36, 604]);
 
@@ -56,7 +57,8 @@ export function AbsoluteValueLab() {
                         [{formatNumber(left, 2)}, {formatNumber(right, 2)}]
                     </span>
                 </div>
-                <svg
+                <ZoomablePlotFrame legend={[{ label: "center", color: "#B8AFA4" }, { label: "interval", color: "#D6A756" }, { label: "endpoints", color: "#8FB89A" }]}>
+<svg
                     viewBox="0 0 640 110"
                     role="img"
                     aria-label={`Number line showing the interval from ${left.toFixed(2)} to ${right.toFixed(2)}.`}
@@ -103,7 +105,7 @@ export function AbsoluteValueLab() {
                         y1={42}
                         x2={x(clampedLeft)}
                         y2={74}
-                        stroke="#D6A756"
+                        stroke="#8FB89A"
                         strokeWidth={2}
                     />
                     <line
@@ -111,11 +113,12 @@ export function AbsoluteValueLab() {
                         y1={42}
                         x2={x(clampedRight)}
                         y2={74}
-                        stroke="#D6A756"
+                        stroke="#8FB89A"
                         strokeWidth={2}
                     />
-                    <circle cx={x(Math.max(lo, Math.min(hi, a)))} cy={58} r={4.5} fill="#D6A756" />
+                    <circle cx={x(Math.max(lo, Math.min(hi, a)))} cy={58} r={4.5} fill="#B8AFA4" />
                 </svg>
+</ZoomablePlotFrame>
                 <p className="mt-2 text-center font-kb-mono text-xs text-kb-muted">
                     distance from x to {formatNumber(a, 1)} is at most {formatNumber(r, 2)}
                 </p>

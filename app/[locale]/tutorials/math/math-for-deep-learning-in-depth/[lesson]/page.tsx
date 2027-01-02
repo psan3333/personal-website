@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import "katex/dist/katex.min.css";
 import { notFound } from "next/navigation";
 import { BlockRenderer } from "@/components/course/BlockRenderer";
 import { CourseSidebar, CourseMobileNav } from "@/components/course/CourseSidebar";
 import { CourseTOC } from "@/components/course/CourseTOC";
+import { LessonReadingShell } from "@/components/course/LessonReadingShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/knowledge/SiteFooter";
 import { SiteHeader } from "@/components/knowledge/SiteHeader";
@@ -117,30 +117,31 @@ export default async function LessonPage({
     return (
         <div
             id="top"
-            className="knowledge-shell relative min-h-screen overflow-x-hidden"
+            className="knowledge-shell relative min-h-screen overflow-x-clip"
         >
             <JsonLd data={lessonGraph(lesson, module, index)} />
             <div className="kb-scroll-progress" aria-hidden />
             <SiteHeader />
 
-            <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8">
-                <div className="grid gap-x-10 lg:grid-cols-[264px_minmax(0,1fr)] xl:grid-cols-[264px_minmax(0,820px)_228px] xl:justify-center 2xl:gap-x-14">
+            <LessonReadingShell
+                sidebar={
                     <CourseSidebar
                         modules={nav}
                         activeSlug={lesson.slug}
                         currentIndex={index}
                         total={total}
                     />
+                }
+                toc={<CourseTOC sections={tocSections} />}
+            >
+                <CourseMobileNav
+                    modules={nav}
+                    activeSlug={lesson.slug}
+                    currentIndex={index}
+                    total={total}
+                />
 
-                    <main className="min-w-0 py-7 sm:py-9 lg:py-10">
-                        <CourseMobileNav
-                            modules={nav}
-                            activeSlug={lesson.slug}
-                            currentIndex={index}
-                            total={total}
-                        />
-
-                        <article className="mx-auto max-w-[780px] xl:mx-0">
+                <article className="mx-auto max-w-[780px] xl:mx-0">
                             {/* Article header */}
                             <header>
                                 <nav
@@ -348,12 +349,8 @@ export default async function LessonPage({
                                 {module.id} · {module.title} — {index + 1} of{" "}
                                 {TOTAL_LESSONS} pages
                             </p>
-                        </article>
-                    </main>
-
-                    <CourseTOC sections={tocSections} />
-                </div>
-            </div>
+                </article>
+            </LessonReadingShell>
 
             <SiteFooter />
         </div>

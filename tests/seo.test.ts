@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { COURSE, COURSE_HREF, LESSONS, lessonHref } from "@/lib/course/data";
+import {
+    COURSE,
+    COURSE_FAQS,
+    COURSE_HREF,
+    LESSONS,
+    lessonHref,
+} from "@/lib/course/data";
 import {
     courseOverviewGraph,
     homeGraph,
@@ -82,5 +88,33 @@ describe("structured data", () => {
         expect(
             (resource?.isPartOf as Record<string, unknown>)?.["@id"],
         ).toBe(`https://psan3333.ru${COURSE_HREF}#course`);
+    });
+
+    it("enriches the course overview with syllabus sections and FAQs", () => {
+        const overview = courseOverviewGraph();
+        const course = nodes(overview).find(
+            (node) => node["@type"] === "Course",
+        ) as Record<string, unknown>;
+        expect(course).toMatchObject({
+            courseCode: "M0–M27",
+            isAccessibleForFree: true,
+            coursePrerequisites: "High-school algebra",
+        });
+        expect(course.syllabusSections).toHaveLength(5);
+        expect(
+            (course.syllabusSections as { "@type": string }[]).every(
+                (section) => section["@type"] === "Syllabus",
+            ),
+        ).toBe(true);
+
+        const faq = nodes(overview).find(
+            (node) => node["@type"] === "FAQPage",
+        ) as { mainEntity: { name: string; acceptedAnswer: unknown }[] };
+        expect(faq.mainEntity).toHaveLength(COURSE_FAQS.length);
+        expect(faq.mainEntity[0].name).toBe(COURSE_FAQS[0].question);
+        expect(faq.mainEntity[0].acceptedAnswer).toMatchObject({
+            "@type": "Answer",
+            text: COURSE_FAQS[0].answer,
+        });
     });
 });

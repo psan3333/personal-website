@@ -21,14 +21,15 @@ Flagship: **“Math for Deep Learning in Depth”** — a complete, English-lang
 - Course content is typed TypeScript data in `content/en/tracks/math/courses/math-for-deep-learning-in-depth/lessons/m0.ts`–`m27.ts`, one module per file, using shared block helpers from `lib/course/blocks.ts` and raw `Lesson[]` exports (`mXModule: Module`).
 - `lib/course/data.ts` imports all 28 modules directly and derives `LESSONS`, `TOTAL_LESSONS`, `TOTAL_MINUTES`, `TOTAL_INTERACTIVE_LABS`, `CURRICULUM_PHASES` and navigation.
 - `lib/courses.ts` is the course registry consumed by the homepage, tutorials index, track page and footer, so new courses can be added without layout changes.
-- All lessons follow the same structure: objectives, sections with theory, worked examples, callouts, practice/homework with solutions, and a recap. Interactive blocks are registered in `components/course/InteractiveFigure.tsx` and lazily loaded.
+- All lessons follow the same structure: objectives, sections with theory, worked examples, callouts, practice/homework with solutions, and a recap. Every lesson also receives an authored “In depth” section via `lib/course/enrich.ts`: mechanism, formula, theory deep-dive subheadings, several worked examples, pitfalls, caution, ML connection, an interactive lab, a coding exercise and a four-tier end-of-lesson problem ladder with collapsible hints and full solutions. Depth data lives in `depth/m0.ts`–`m27.ts`; the expansion data (deep dives, extra worked examples, ladder) lives in `depth/expansion/m0.ts`–`m27.ts`.
+- Interactive blocks are registered in `components/course/InteractiveFigure.tsx` and lazily loaded; all plot labs use `ZoomableGraph` with independent X/Y zoom, legend and hover readouts.
 
 ### Course totals (verified)
 
 - **28 modules** `M0`–`M27` across **27 dependency layers** (layers `0`–`26`).
 - **189 pages**: 161 lessons + 28 module checkpoints.
-- **8,915 minutes ≈ 148.6 hours** of reading (course metadata uses `estimatedHours: 149`).
-- **39 interactive blocks** across 22 lab components, including function transforms, unit circle, series, conics, logic, matrices, eigenvalues, distributions, Bayes, softmax, Fourier series, kernel ridge, Fisher geometry and optimal transport.
+- **10,427 minutes ≈ 173.8 hours** including the “In depth” sections (course metadata uses `estimatedHours: 174`).
+- **228 interactive blocks** across 36 interactives/labs, including function transforms, unit circle, series, conics, logic, matrices, eigenvalues, distributions, Bayes, softmax, Fourier series, kernel ridge, Fisher geometry, optimal transport, concentration bounds and variational methods.
 - Curriculum phases: `M0–M2` foundations, `M3–M8` linear algebra/geometry/tensors, `M9–M12` calculus/analysis/matrix calculus, `M13–M18` probability/information/learning theory, `M19–M27` optimization and advanced foundations.
 
 ### Routes

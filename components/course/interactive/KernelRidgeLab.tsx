@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { line, scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 const W = 640;
 const H = 360;
@@ -104,7 +105,8 @@ export function KernelRidgeLab() {
             </div>
 
             <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                <svg
+                <ZoomablePlotFrame legend={[{ label: "fit", color: "#D6A756" }, { label: "data", color: "#8AB4D9" }]}>
+<svg
                     viewBox={`0 0 ${W} ${H}`}
                     role="img"
                     aria-label={`Kernel ridge regression fit with lambda ${lambda.toFixed(2)} and length scale ${lengthScale.toFixed(2)}, training MSE ${calc.trainMse.toFixed(4)}.`}
@@ -147,6 +149,7 @@ export function KernelRidgeLab() {
                         ))}
                     </g>
                 </svg>
+</ZoomablePlotFrame>
                 <p className="px-2 pb-1 text-center text-[11px] text-kb-muted">
                     Blue points: 7 fixed training observations. Ochre curve: kernel ridge predictor f(x).
                 </p>

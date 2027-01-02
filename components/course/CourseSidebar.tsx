@@ -94,7 +94,7 @@ export function CourseSidebar({
 }) {
     const progress = Math.round(((currentIndex + 1) / total) * 100);
     return (
-        <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] overflow-y-auto border-r border-kb-border/70 py-9 pr-6 lg:block">
+        <div>
             <a
                 href={COURSE_HREF}
                 className="group block rounded-xl border border-kb-border bg-kb-surface-1/60 p-4 transition-colors hover:border-kb-accent/40"
@@ -119,7 +119,7 @@ export function CourseSidebar({
                 </div>
             </a>
 
-            <nav aria-label="Course contents" className="mt-8">
+            <nav aria-label="Lesson list" className="mt-8">
                 <NavList modules={modules} activeSlug={activeSlug} />
             </nav>
 
@@ -131,7 +131,7 @@ export function CourseSidebar({
                     ← All tutorials
                 </a>
             </div>
-        </aside>
+        </div>
     );
 }
 

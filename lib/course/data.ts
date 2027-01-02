@@ -27,6 +27,7 @@ import { m24Module } from "@/content/en/tracks/math/courses/math-for-deep-learni
 import { m25Module } from "@/content/en/tracks/math/courses/math-for-deep-learning-in-depth/lessons/m25";
 import { m26Module } from "@/content/en/tracks/math/courses/math-for-deep-learning-in-depth/lessons/m26";
 import { m27Module } from "@/content/en/tracks/math/courses/math-for-deep-learning-in-depth/lessons/m27";
+import { enrichLesson } from "@/lib/course/enrich";
 import type { Lesson, LessonLocation, Module } from "@/lib/course/types";
 
 export const LOCALE = "en";
@@ -64,7 +65,10 @@ export const COURSE = {
         m25Module,
         m26Module,
         m27Module,
-    ] satisfies Module[],
+    ].map((courseModule) => ({
+        ...courseModule,
+        lessons: courseModule.lessons.map(enrichLesson),
+    })) satisfies Module[],
 };
 
 export const LESSONS: (Lesson & { moduleId: string; moduleTitle: string })[] =
@@ -133,6 +137,62 @@ export const TOTAL_INTERACTIVE_LABS = COURSE.modules.reduce(
         ),
     0,
 );
+
+export const TOTAL_LADDER_PROBLEMS = COURSE.modules.reduce(
+    (moduleSum, module) =>
+        moduleSum +
+        module.lessons.reduce(
+            (lessonSum, lesson) =>
+                lessonSum +
+                lesson.sections.reduce(
+                    (sectionSum, section) =>
+                        sectionSum +
+                        section.blocks.reduce((blockSum, block) => {
+                            if (block.type !== "problem-ladder") return blockSum;
+                            return (
+                                blockSum +
+                                block.groups.reduce(
+                                    (groupSum, group) =>
+                                        groupSum + group.problems.length,
+                                    0,
+                                )
+                            );
+                        }, 0),
+                    0,
+                ),
+            0,
+        ),
+    0,
+);
+
+export const TOTAL_MODULES = COURSE.modules.length;
+
+export const COURSE_FAQS = [
+    {
+        question: "Who is Math for Deep Learning in Depth for?",
+        answer: "It is for anyone who wants to read modern machine-learning papers with confidence and understand the mathematics behind them. The course starts from high-school algebra and builds the notation, proofs and tools needed for research-level deep learning theory.",
+    },
+    {
+        question: "Do I need calculus or linear algebra before I start?",
+        answer: "No. Only high-school algebra is assumed. Module M0 teaches the notation and study method, then M1–M2 rebuild functions, proof and combinatorics before linear algebra, calculus, probability and optimization are developed from the ground up.",
+    },
+    {
+        question: "How long does the course take?",
+        answer: `The course contains ${COURSE.modules.length} modules and ${TOTAL_LESSONS} pages, about ${Math.round(TOTAL_MINUTES / 60)} hours of reading and practice. Each module ends with a checkpoint so you can test whether the prerequisites are solid before moving on.`,
+    },
+    {
+        question: "What is inside each lesson?",
+        answer: "Every lesson combines theory and derivations with multiple worked examples, an interactive visualization, a coding exercise, common pitfalls, an explicit connection to machine learning, and an eight-problem ladder across warm-up, core, challenge and real-world tiers with hints and full solutions.",
+    },
+    {
+        question: "Is the course free to read?",
+        answer: "Yes. All lessons, interactive labs and solved problem ladders are available directly in the browser, with no account or paywall.",
+    },
+    {
+        question: "Which mathematics topics are covered?",
+        answer: "The curriculum spans notation and proof, algebra, linear algebra and tensors, single- and multivariable calculus, ODEs, matrix calculus and automatic differentiation theory, probability, measure theory, statistics, information theory, concentration inequalities, statistical learning theory, convex analysis, optimization, stochastic processes, optimal transport, functional analysis, information geometry, Fourier analysis and calculus of variations.",
+    },
+];
 
 export const COURSE_HREF = `/${LOCALE}/tutorials/${TRACK}/${COURSE_SLUG}/`;
 

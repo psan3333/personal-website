@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 const W = 640;
 const BAR_X = 108;
@@ -81,7 +82,8 @@ export function BayesUpdateLab() {
             </div>
 
             <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-3">
-                <svg
+                <ZoomablePlotFrame legend={[{ label: "true positives", color: "#D6A756" }, { label: "false positives", color: "#8AB4D9" }, { label: "prior / population", color: "#B8AFA4" }]}>
+<svg
                     viewBox={`0 0 ${W} 236`}
                     role="img"
                     aria-label={`Among ${calc.N} people, ${calc.withCondition} have the condition and ${calc.truePos} of ${calc.totalPos} positive tests are true positives. Posterior probability is ${(calc.posterior * 100).toFixed(1)} percent.`}
@@ -130,6 +132,7 @@ export function BayesUpdateLab() {
                         out of {calc.N} people
                     </text>
                 </svg>
+</ZoomablePlotFrame>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

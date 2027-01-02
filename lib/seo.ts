@@ -1,7 +1,9 @@
 import type { Lesson, Module } from "@/lib/course/types";
 import {
     COURSE,
+    COURSE_FAQS,
     COURSE_HREF,
+    CURRICULUM_PHASES,
     LESSONS,
     TOTAL_LESSONS,
     TOTAL_MINUTES,
@@ -109,8 +111,11 @@ export function courseNode(): JsonNode {
         name: COURSE.title,
         description: COURSE.description,
         url,
+        courseCode: "M0–M27",
         inLanguage: "en",
         educationalLevel: COURSE.level,
+        coursePrerequisites: COURSE.prerequisites.join(", "),
+        isAccessibleForFree: true,
         teaches: COURSE.outcomes,
         provider: { "@id": ORGANIZATION_ID },
         author: { "@id": PERSON_ID },
@@ -119,6 +124,31 @@ export function courseNode(): JsonNode {
             courseMode: "online",
             courseWorkload: `PT${Math.round(TOTAL_MINUTES / 60)}H`,
         },
+        syllabusSections: CURRICULUM_PHASES.map((phase, index) => ({
+            "@type": "Syllabus",
+            name: `${phase.range} — ${phase.title}`,
+            description: phase.description,
+            url: absoluteUrl(`${COURSE_HREF}#phase-${index}`),
+            inLanguage: "en",
+        })),
+    };
+}
+
+export function courseFaqNode(): JsonNode {
+    const url = absoluteUrl(COURSE_HREF);
+    return {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        url: absoluteUrl(`${COURSE_HREF}#faq`),
+        inLanguage: "en",
+        mainEntity: COURSE_FAQS.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: item.answer,
+            },
+        })),
     };
 }
 
@@ -244,6 +274,7 @@ export function courseOverviewGraph(): JsonNode {
             { name: COURSE.title, path: COURSE_HREF },
         ]),
         courseNode(),
+        courseFaqNode(),
         itemListNode(
             `${COURSE.title} syllabus (${TOTAL_LESSONS} lessons)`,
             lessonListItems(),

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { line, scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabReadout, LabSelect, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 type WaveKey = "square" | "sawtooth" | "triangle";
 type Pt = [number, number];
@@ -61,7 +62,6 @@ const WAVES: Record<
 };
 
 const xScale = scaleLinear().domain([-Math.PI, Math.PI]).range([PAD.left, W - PAD.right]);
-const yScale = scaleLinear().domain([-4, 4]).range([H - PAD.bottom, PAD.top]);
 
 export function FourierSeriesLab() {
     const [waveKey, setWaveKey] = useState<WaveKey>("square");
@@ -69,6 +69,11 @@ export function FourierSeriesLab() {
     const wave = WAVES[waveKey];
 
     const calc = useMemo(() => {
+        const yRange: [number, number] =
+            waveKey === "sawtooth" ? [-3.5, 3.5] : [-1.6, 1.6];
+        const yScale = scaleLinear()
+            .domain(yRange)
+            .range([H - PAD.bottom, PAD.top]);
         const samples = 320;
         const partial: Pt[] = [];
         const targetRegular: Pt[] = [];
@@ -99,6 +104,8 @@ export function FourierSeriesLab() {
             .x((d) => xScale(d[0]))
             .y((d) => yScale(d[1]));
         return {
+            yScale,
+            yTicks: yScale.ticks(5),
             partial: lineGen(partial) ?? "",
             targetRegular: lineGen(targetRegular) ?? "",
             targetLeft: lineGen(targetLeft) ?? "",
@@ -110,7 +117,7 @@ export function FourierSeriesLab() {
 
     const xTicks = [-Math.PI, -Math.PI / 2, 0, Math.PI / 2, Math.PI];
     const xLabels = ["−π", "−π/2", "0", "π/2", "π"];
-    const yTicks = [-4, -2, 0, 2, 4];
+    const { yScale, yTicks } = calc;
 
     return (
         <div className="space-y-5">
@@ -136,7 +143,8 @@ export function FourierSeriesLab() {
             </div>
 
             <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55 p-2">
-                <svg
+                <ZoomablePlotFrame legend={[{ label: "target", color: "#8AB4D9" }, { label: "partial sum", color: "#D6A756" }]}>
+<svg
                     viewBox={`0 0 ${W} ${H}`}
                     role="img"
                     aria-label={`Fourier partial sum of the ${wave.label} up to harmonic ${cutoff}, with RMS error ${calc.rms.toFixed(3)}.`}
@@ -154,7 +162,7 @@ export function FourierSeriesLab() {
                         <g key={t}>
                             <line x1={PAD.left} y1={yScale(t)} x2={W - PAD.right} y2={yScale(t)} stroke="#38332E" strokeWidth={t === 0 ? 1 : 0.4} strokeDasharray={t === 0 ? undefined : "2 5"} />
                             <text x={PAD.left - 8} y={yScale(t) + 3} textAnchor="end" fontSize="9" fontFamily="ui-monospace, monospace" fill="#B8AFA4">
-                                {t}
+                                {formatNumber(t, 2)}
                             </text>
                         </g>
                     ))}
@@ -176,16 +184,7 @@ export function FourierSeriesLab() {
                         <path d={calc.partial} fill="none" stroke="#D6A756" strokeWidth={2.2} strokeLinejoin="round" />
                     </g>
                 </svg>
-                <div className="flex flex-wrap items-center justify-center gap-4 px-2 pb-1 text-[11px] text-kb-muted">
-                    <span className="flex items-center gap-1.5">
-                        <span className="inline-block h-0.5 w-5 border-t-2 border-dashed border-[#8AB4D9]" />
-                        target f(x)
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                        <span className="inline-block h-0.5 w-5 bg-[#D6A756]" />
-                        Fourier partial sum
-                    </span>
-                </div>
+</ZoomablePlotFrame>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3">

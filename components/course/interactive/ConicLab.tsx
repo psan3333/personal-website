@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { line, scaleLinear } from "d3";
 import { Math as Tex } from "@/components/math/Math";
 import { formatNumber, LabButton, LabSlider } from "./LabBits";
+import { ZoomablePlotFrame } from "./ZoomablePlotFrame";
 
 type Shape = "circle" | "ellipse" | "parabola" | "hyperbola";
 type Pt = [number, number];
@@ -134,7 +135,8 @@ export function ConicLab() {
             </div>
 
             <div className="overflow-hidden rounded-xl border border-kb-border bg-kb-bg/55">
-                <svg
+                <ZoomablePlotFrame legend={[{ label: "conic curve", color: "#D6A756" }, { label: "axes / guides", color: "#B8AFA4" }]}>
+<svg
                     viewBox={`0 0 ${W} ${H}`}
                     role="img"
                     aria-label={`Graph of a ${shape} in the coordinate plane.`}
@@ -152,8 +154,9 @@ export function ConicLab() {
                                 y1={12}
                                 x2={xScale(v)}
                                 y2={348}
-                                stroke="#38332E"
-                                strokeWidth={v === 0 ? 1.1 : 0.5}
+                                stroke={v === 0 ? "#B8AFA4" : "#38332E"}
+                                strokeOpacity={v === 0 ? 0.45 : 1}
+                                strokeWidth={v === 0 ? 1.2 : 0.5}
                                 strokeDasharray={v === 0 ? undefined : "2 5"}
                             />
                             <line
@@ -161,8 +164,9 @@ export function ConicLab() {
                                 y1={yScale(v)}
                                 x2={580}
                                 y2={yScale(v)}
-                                stroke="#38332E"
-                                strokeWidth={v === 0 ? 1.1 : 0.5}
+                                stroke={v === 0 ? "#B8AFA4" : "#38332E"}
+                                strokeOpacity={v === 0 ? 0.45 : 1}
+                                strokeWidth={v === 0 ? 1.2 : 0.5}
                                 strokeDasharray={v === 0 ? undefined : "2 5"}
                             />
                         </g>
@@ -199,6 +203,7 @@ export function ConicLab() {
                         y
                     </text>
                 </svg>
+</ZoomablePlotFrame>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">

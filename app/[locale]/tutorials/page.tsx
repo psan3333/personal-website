@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/knowledge/SiteFooter";
 import { SiteHeader } from "@/components/knowledge/SiteHeader";
+import { KnowledgePulse } from "@/components/knowledge/KnowledgePulse";
 import { LOCALE, lessonHref } from "@/lib/course/data";
 import { COURSES, LIBRARY_STATS, TRACKS } from "@/lib/courses";
 import { tutorialsGraph } from "@/lib/seo";
@@ -90,35 +91,44 @@ export default async function TutorialsPage({
                                 </p>
                             </div>
 
-                            <dl className="grid grid-cols-3 gap-4 border-t border-kb-border pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-                                <div>
-                                    <dt className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/70">
-                                        Courses
-                                    </dt>
-                                    <dd className="mt-1.5 font-kb-serif text-3xl text-kb-fg">
-                                        {String(LIBRARY_STATS.courses).padStart(2, "0")}
-                                    </dd>
+                            <div className="border-t border-kb-border pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                                <dl className="grid grid-cols-3 gap-4">
+                                    <div>
+                                        <dt className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/70">
+                                            Courses
+                                        </dt>
+                                        <dd className="mt-1.5 font-kb-serif text-3xl text-kb-fg">
+                                            {String(LIBRARY_STATS.courses).padStart(2, "0")}
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/70">
+                                            Modules
+                                        </dt>
+                                        <dd className="mt-1.5 font-kb-serif text-3xl text-kb-fg">
+                                            {String(LIBRARY_STATS.modules).padStart(2, "0")}
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/70">
+                                            Reading
+                                        </dt>
+                                        <dd className="mt-1.5 font-kb-serif text-3xl text-kb-fg">
+                                            {LIBRARY_STATS.hours}
+                                            <span className="ml-1 font-kb-sans text-xs text-kb-muted">
+                                                h
+                                            </span>
+                                        </dd>
+                                    </div>
+                                </dl>
+                                <div className="kb-reveal mt-5 rounded-xl border border-kb-border bg-kb-surface-1/45 p-3">
+                                    <div className="flex items-center justify-between px-1 font-kb-mono text-[9px] uppercase tracking-[0.16em] text-kb-muted/65">
+                                        <span>Library constellation</span>
+                                        <span className="text-kb-accent/80">28 modules</span>
+                                    </div>
+                                    <KnowledgePulse variant="library" className="mt-1" />
                                 </div>
-                                <div>
-                                    <dt className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/70">
-                                        Modules
-                                    </dt>
-                                    <dd className="mt-1.5 font-kb-serif text-3xl text-kb-fg">
-                                        {String(LIBRARY_STATS.modules).padStart(2, "0")}
-                                    </dd>
-                                </div>
-                                <div>
-                                    <dt className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/70">
-                                        Reading
-                                    </dt>
-                                    <dd className="mt-1.5 font-kb-serif text-3xl text-kb-fg">
-                                        {LIBRARY_STATS.hours}
-                                        <span className="ml-1 font-kb-sans text-xs text-kb-muted">
-                                            h
-                                        </span>
-                                    </dd>
-                                </div>
-                            </dl>
+                            </div>
                         </div>
                     </div>
                 </section>
