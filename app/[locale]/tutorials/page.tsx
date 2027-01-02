@@ -9,6 +9,8 @@ import { COURSES, LIBRARY_STATS, TRACKS } from "@/lib/courses";
 import { tutorialsGraph } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
     return [{ locale: LOCALE }];
 }
@@ -52,19 +54,24 @@ export default async function TutorialsPage({
     if (locale !== LOCALE) notFound();
 
     return (
-        <div id="top" className="knowledge-shell relative min-h-screen overflow-x-hidden">
+        <div id="top" className="knowledge-shell relative min-h-screen overflow-x-clip">
             <JsonLd data={tutorialsGraph()} />
+            <div className="kb-scroll-progress" aria-hidden />
             <SiteHeader />
             <main>
                 <section className="relative overflow-hidden border-b border-kb-border">
                     <div
                         aria-hidden
-                        className="kb-grid-bg pointer-events-none absolute inset-0 opacity-45"
+                        className="kb-grid-bg kb-grid-drift pointer-events-none absolute inset-0 opacity-45"
+                    />
+                    <div
+                        aria-hidden
+                        className="kb-ambient-blob pointer-events-none absolute -top-32 right-[-8%] h-[420px] w-[420px] rounded-full bg-kb-accent/[0.045] blur-[110px]"
                     />
                     <div className="relative mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
                         <nav
                             aria-label="Breadcrumb"
-                            className="flex items-center gap-2 font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-muted/70"
+                            className="kb-reveal flex items-center gap-2 font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-muted/70"
                         >
                             <a href="/" className="transition-colors hover:text-kb-fg">
                                 Home
@@ -74,8 +81,8 @@ export default async function TutorialsPage({
                         </nav>
 
                         <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-                            <div>
-                                <p className="font-kb-mono text-[11px] uppercase tracking-[0.22em] text-kb-accent">
+                            <div className="kb-reveal" style={{ animationDelay: "0.06s" }}>
+                                <p className="kb-kicker font-kb-mono text-[11px] uppercase tracking-[0.22em] text-kb-accent">
                                     The library
                                 </p>
                                 <h1 className="mt-4 max-w-2xl text-[2.7rem] leading-[1.04] text-kb-fg sm:text-6xl">
@@ -91,7 +98,10 @@ export default async function TutorialsPage({
                                 </p>
                             </div>
 
-                            <div className="border-t border-kb-border pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                            <div
+                                className="kb-reveal border-t border-kb-border pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
+                                style={{ animationDelay: "0.14s" }}
+                            >
                                 <dl className="grid grid-cols-3 gap-4">
                                     <div>
                                         <dt className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/70">
@@ -121,7 +131,7 @@ export default async function TutorialsPage({
                                         </dd>
                                     </div>
                                 </dl>
-                                <div className="kb-reveal mt-5 rounded-xl border border-kb-border bg-kb-surface-1/45 p-3">
+                                <div className="kb-reveal kb-live-topline mt-5 overflow-hidden rounded-xl border border-kb-border bg-kb-surface-1/45 p-3">
                                     <div className="flex items-center justify-between px-1 font-kb-mono text-[9px] uppercase tracking-[0.16em] text-kb-muted/65">
                                         <span>Library constellation</span>
                                         <span className="text-kb-accent/80">28 modules</span>
@@ -146,9 +156,9 @@ export default async function TutorialsPage({
                             key={track.slug}
                             className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20"
                         >
-                            <div className="flex items-end justify-between gap-4">
+                            <div className="kb-scroll-reveal flex items-end justify-between gap-4">
                                 <div>
-                                    <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                                    <p className="kb-kicker font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
                                         Track {String(trackIndex + 1).padStart(2, "0")} ·{" "}
                                         {track.name}
                                     </p>
@@ -168,7 +178,7 @@ export default async function TutorialsPage({
                                     <a
                                         key={course.id}
                                         href={course.href}
-                                        className="group grid overflow-hidden rounded-2xl border border-kb-border bg-kb-surface-1 transition-colors hover:border-kb-accent/40 lg:grid-cols-[1.25fr_0.75fr]"
+                                        className="kb-lift kb-scroll-reveal kb-live-topline group grid overflow-hidden rounded-2xl border border-kb-border bg-kb-surface-1 transition-colors hover:border-kb-accent/40 lg:grid-cols-[1.25fr_0.75fr]"
                                     >
                                         <div className="p-7 sm:p-10">
                                             <div className="flex flex-wrap gap-2">
@@ -261,10 +271,10 @@ export default async function TutorialsPage({
 
                 <section className="border-t border-kb-border bg-kb-surface-1/30">
                     <div className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8">
-                        <div className="rounded-2xl border border-dashed border-kb-border px-6 py-8 sm:px-9">
+                        <div className="kb-scroll-reveal kb-lift rounded-2xl border border-dashed border-kb-border px-6 py-8 sm:px-9">
                             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                                 <div>
-                                    <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-muted/70">
+                                    <p className="kb-kicker font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-muted/70">
                                         Library structure
                                     </p>
                                     <h3 className="mt-2 font-kb-serif text-xl text-kb-fg/90">
@@ -289,9 +299,9 @@ export default async function TutorialsPage({
                 </section>
 
                 <section className="border-t border-kb-border">
-                    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center md:justify-between">
+                    <div className="kb-scroll-reveal mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center md:justify-between">
                         <div>
-                            <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                            <p className="kb-kicker font-kb-mono text-[11px] uppercase tracking-[0.2em] text-kb-accent">
                                 Begin here
                             </p>
                             <h2 className="mt-2 font-kb-serif text-2xl text-kb-fg sm:text-3xl">

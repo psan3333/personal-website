@@ -335,6 +335,63 @@
     }
 }
 
+/* Themed scrollbars inside the knowledge library (every viewport + scroller). */
+html:has(.knowledge-shell),
+body:has(.knowledge-shell) {
+    scrollbar-color: color-mix(in srgb, var(--kb-muted) 32%, var(--kb-border))
+        var(--kb-bg);
+}
+
+.knowledge-shell {
+    scrollbar-color: var(--kb-border) transparent;
+}
+
+html:has(.knowledge-shell)::-webkit-scrollbar,
+body:has(.knowledge-shell)::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+html:has(.knowledge-shell)::-webkit-scrollbar-track,
+body:has(.knowledge-shell)::-webkit-scrollbar-track {
+    background: var(--kb-bg);
+}
+
+html:has(.knowledge-shell)::-webkit-scrollbar-thumb,
+body:has(.knowledge-shell)::-webkit-scrollbar-thumb {
+    border: 2px solid var(--kb-bg);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--kb-muted) 32%, var(--kb-border));
+}
+
+.knowledge-shell ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+.knowledge-shell ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.knowledge-shell ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--kb-muted) 28%, var(--kb-border));
+    background-clip: padding-box;
+}
+
+.knowledge-shell ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--kb-muted) 58%, var(--kb-border));
+    background-clip: padding-box;
+}
+
+.knowledge-shell [class~="overflow-x-auto"],
+.knowledge-shell [class~="overflow-y-auto"] {
+    scrollbar-width: thin;
+    scrollbar-color: var(--kb-border) transparent;
+    overscroll-behavior: contain;
+}
+
 .kb-prose p {
     color: color-mix(in srgb, var(--kb-fg) 90%, transparent);
 }
@@ -365,6 +422,93 @@
     color: var(--kb-accent);
     font-family: var(--kb-font-mono);
     font-size: 0.85em;
+}
+
+/* Tables in lessons: aligned cells, themed horizontal scrolling. */
+.kb-table-figure {
+    background-color: color-mix(in srgb, var(--kb-bg) 55%, transparent);
+}
+
+.kb-table-hint {
+    display: none;
+}
+
+.kb-table-frame {
+    position: relative;
+    timeline-scope: --kb-table-x;
+}
+
+.kb-table-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-timeline: --kb-table-x inline;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--kb-accent) 40%, var(--kb-border)) transparent;
+    -webkit-overflow-scrolling: touch;
+}
+
+.kb-table-fade {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 2rem;
+    pointer-events: none;
+    background: linear-gradient(
+        to left,
+        color-mix(in srgb, var(--kb-bg) 96%, transparent),
+        transparent
+    );
+}
+
+@media (max-width: 520px) {
+    .kb-table-hint {
+        display: flex;
+    }
+
+    .kb-table-fade {
+        display: block;
+    }
+
+    @supports (animation-timeline: scroll()) {
+        .kb-table-fade {
+            animation: kb-table-fade-out linear both;
+            animation-timeline: --kb-table-x;
+            animation-range: 35% 92%;
+        }
+    }
+}
+
+@keyframes kb-table-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.kb-table-scroll:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--kb-accent) 65%, transparent);
+    outline-offset: -2px;
+}
+
+.kb-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.kb-table tbody tr:hover {
+    background-color: color-mix(in srgb, var(--kb-surface-2) 50%, transparent);
+}
+
+.kb-table td {
+    vertical-align: top;
+}
+
+.kb-table th {
+    vertical-align: bottom;
+}
+
+.kb-table td:first-child {
+    color: var(--kb-fg);
 }
 
 /* Subtle paper-like background pattern for editorial headers. */
@@ -430,10 +574,13 @@
     overflow-x: auto;
     overflow-y: hidden;
     vertical-align: middle;
+    /* Absorbs sub-pixel rounding so fitted formulas never show a false scrollbar. */
+    padding-right: 0.5px;
     padding-bottom: 0.14em;
     white-space: nowrap;
     scrollbar-width: thin;
-    scrollbar-color: var(--kb-border) transparent;
+    scrollbar-color: color-mix(in srgb, var(--kb-accent) 40%, var(--kb-border)) transparent;
+    overscroll-behavior-x: contain;
 }
 
 .kb-tex .katex {
@@ -447,18 +594,52 @@
     text-rendering: auto;
 }
 
+/* Native MathML matrices and aligned systems need explicit grid spacing:
+   Chromium collapses mtable rows/cells to line-height without it. */
+.kb-tex mtable {
+    border-collapse: separate !important;
+    border-spacing: 0.18em 0.26em !important;
+}
+
+.kb-tex mtd,
+.kb-tex mth {
+    padding: 0 0.12em !important;
+    vertical-align: middle !important;
+    line-height: 1.25 !important;
+}
+
+.kb-tex mlabeledtr > mtd:first-child {
+    padding-right: 0.45em !important;
+    padding-left: 0 !important;
+}
+
+.kb-tex-display mtable {
+    border-spacing: 0.26em 0.36em !important;
+}
+
 .kb-tex-display {
     display: block;
     max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 0.15em 0;
-    scrollbar-width: none;
+    padding: 0.15em 0 0.35em;
+    scrollbar-width: thin;
+    scrollbar-color: var(--kb-border) transparent;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
 }
 
 .kb-tex-display::-webkit-scrollbar {
-    display: none;
+    height: 6px;
+}
+
+.kb-tex-display::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.kb-tex-display::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--kb-muted) 30%, var(--kb-border));
 }
 
 .kb-tex-display math {
@@ -482,8 +663,11 @@
         overflow-x: auto;
         overflow-y: hidden;
         vertical-align: middle;
+        padding-right: 0.5px;
         padding-bottom: 0.08em;
         scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--kb-accent) 40%, var(--kb-border)) transparent;
+        overscroll-behavior-x: contain;
     }
 }
 
@@ -613,6 +797,172 @@
     animation: kb-node-pulse 2.4s ease-in-out infinite;
 }
 
+/* Promotional pages — ambient, scroll and hover motion ---------------------- */
+
+@keyframes kb-ambient-drift {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.7; }
+    50% { transform: translate3d(-16px, 18px, 0) scale(1.08); opacity: 1; }
+}
+
+@keyframes kb-grid-breathe {
+    0%, 100% { opacity: 0.34; }
+    50% { opacity: 0.56; }
+}
+
+@keyframes kb-line-sweep {
+    0% { transform: translateX(-120%); opacity: 0; }
+    12% { opacity: 1; }
+    58%, 100% { transform: translateX(320%); opacity: 0; }
+}
+
+@keyframes kb-border-glow {
+    0%, 100% { stroke-opacity: 0.2; }
+    50% { stroke-opacity: 0.55; }
+}
+
+@keyframes kb-phase-pulse {
+    0%, 100% { transform: scale(0.82); opacity: 0.55; }
+    50% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes kb-quote-breathe {
+    0%, 100% { opacity: 0.48; }
+    50% { opacity: 0.78; }
+}
+
+.kb-ambient-blob {
+    opacity: 0.7;
+}
+
+.kb-flow-rule {
+    position: relative;
+    height: 1px;
+    overflow: hidden;
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--kb-border) 90%, transparent),
+        transparent
+    );
+}
+
+.kb-flow-rule::after,
+.kb-live-topline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 1px;
+    width: 34%;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        color-mix(in srgb, var(--kb-accent) 78%, transparent),
+        transparent
+    );
+}
+
+.kb-live-topline {
+    position: relative;
+}
+
+.kb-live-topline::before {
+    z-index: 2;
+}
+
+.kb-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.kb-kicker::before {
+    content: "";
+    flex: none;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 999px;
+    background: var(--kb-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kb-accent) 14%, transparent);
+}
+
+.kb-phase-dot {
+    display: inline-block;
+    transform-origin: center;
+}
+
+.kb-feature-cell,
+.kb-step-item {
+    transition: background-color 0.3s ease;
+}
+
+.kb-feature-cell:hover {
+    background-color: color-mix(in srgb, var(--kb-surface-2) 42%, transparent);
+}
+
+.kb-step-item:hover {
+    background-color: color-mix(in srgb, var(--kb-surface-2) 55%, transparent);
+}
+
+.kb-principle-row {
+    transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease;
+}
+
+.kb-principle-row:hover {
+    transform: translateX(4px);
+    border-color: color-mix(in srgb, var(--kb-accent) 38%, var(--kb-border));
+}
+
+.kb-topic-graph-node-active > rect:nth-of-type(2) {
+    animation: kb-border-glow 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .kb-ambient-blob {
+        animation: kb-ambient-drift 16s ease-in-out infinite;
+    }
+
+    .kb-grid-drift {
+        animation: kb-grid-breathe 11s ease-in-out infinite;
+    }
+
+    .kb-flow-rule::after,
+    .kb-live-topline::before {
+        animation: kb-line-sweep 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .kb-kicker::before {
+        animation: kb-node-pulse 3.6s ease-in-out infinite;
+    }
+
+    .kb-phase-dot {
+        animation: kb-phase-pulse 4.6s ease-in-out infinite;
+    }
+
+    .kb-quote-mark {
+        display: inline-block;
+        animation: kb-quote-breathe 5.5s ease-in-out infinite;
+    }
+
+    .kb-lift {
+        transition:
+            transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.35s ease,
+            border-color 0.3s ease,
+            background-color 0.3s ease;
+    }
+
+    .kb-lift:hover,
+    .kb-lift:focus-within {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--kb-accent) 38%, var(--kb-border));
+        box-shadow: 0 28px 70px -54px color-mix(in srgb, var(--kb-accent) 50%, transparent);
+    }
+}
+
 /* Course overview — per-module topic visuals and promotional packaging ------ */
 
 .kb-module-card {
@@ -693,8 +1043,9 @@
 }
 
 .kb-topic-area {
+    --kb-topic-end-opacity: 0.1;
     fill: currentColor;
-    opacity: 0.1;
+    opacity: var(--kb-topic-end-opacity);
 }
 
 .kb-topic-cell {
@@ -896,22 +1247,35 @@
 
 @keyframes kb-topic-pop {
     from { opacity: 0; transform: scale(0.55); }
-    to { opacity: 1; transform: scale(1); }
+    to { opacity: var(--kb-topic-end-opacity, 1); transform: scale(1); }
 }
 
 @keyframes kb-topic-grow {
     from { opacity: 0.25; transform: scaleY(0.12); }
-    to { opacity: 1; transform: scaleY(1); }
+    to { opacity: var(--kb-topic-end-opacity, 1); transform: scaleY(1); }
 }
 
 @keyframes kb-topic-slide {
     from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: none; }
+    to { opacity: var(--kb-topic-end-opacity, 1); transform: none; }
+}
+
+@keyframes kb-topic-area-breathe {
+    0%, 100% { opacity: calc(var(--kb-topic-end-opacity, 0.1) * 0.8); }
+    50% { opacity: calc(var(--kb-topic-end-opacity, 0.1) * 1.45); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .kb-topic-visual svg {
         transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .kb-topic-visual .kb-topic-flow {
+        animation: kb-dash-flow 5.2s linear infinite;
+    }
+
+    .kb-topic-visual .kb-topic-area {
+        animation: kb-topic-area-breathe 7.5s ease-in-out infinite;
     }
 
     .kb-module-card:hover .kb-topic-visual svg {

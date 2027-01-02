@@ -436,13 +436,32 @@ export function BlockRenderer({ block }: { block: Block }) {
                 </ul>
             );
 
-        case "table":
+        case "table": {
+            const wide = block.headers.length >= 4;
+            const label = block.caption ?? "Data table";
             return (
-                <figure className="my-7 overflow-hidden rounded-xl border border-kb-border">
-                    <div className="overflow-x-auto">
+                <figure className="kb-table-figure my-7 overflow-hidden rounded-xl border border-kb-border">
+                    {wide && (
+                        <div className="kb-table-hint items-center justify-end gap-1.5 border-b border-kb-border/70 bg-kb-surface-2/70 px-3 py-1.5 font-kb-mono text-[10px] uppercase tracking-[0.14em] text-kb-muted">
+                            <span>Swipe to see all columns</span>
+                            <span aria-hidden="true">→</span>
+                        </div>
+                    )}
+                    <div className="kb-table-frame">
+                        {wide && <span className="kb-table-fade" aria-hidden="true" />}
+                        <div
+                            className="kb-table-scroll"
+                            role="region"
+                            aria-label={label}
+                            tabIndex={wide ? 0 : undefined}
+                        >
                         <table
-                            className={`w-full border-collapse text-left text-sm ${
-                                block.headers.length >= 4 ? "min-w-[540px]" : ""
+                            className={`kb-table w-full border-collapse text-left text-sm [font-variant-numeric:tabular-nums] ${
+                                block.headers.length >= 6
+                                    ? "min-w-[560px]"
+                                    : wide
+                                      ? "min-w-[520px]"
+                                      : ""
                             }`}
                         >
                             <thead className="bg-kb-surface-2/80">
@@ -450,7 +469,8 @@ export function BlockRenderer({ block }: { block: Block }) {
                                     {block.headers.map((header, i) => (
                                         <th
                                             key={i}
-                                            className="border-b border-kb-border px-4 py-3 font-kb-mono text-[10px] font-medium uppercase tracking-[0.14em] text-kb-muted"
+                                            scope="col"
+                                            className="border-b border-kb-border px-3 py-2.5 align-bottom font-kb-mono text-[10px] font-medium uppercase tracking-[0.14em] text-kb-muted sm:px-4 sm:py-3"
                                         >
                                             <InlineText text={header} />
                                         </th>
@@ -466,7 +486,7 @@ export function BlockRenderer({ block }: { block: Block }) {
                                         {row.map((cell, c) => (
                                             <td
                                                 key={c}
-                                                className="px-4 py-3 align-top leading-relaxed text-kb-fg/85"
+                                                className="px-3 py-2.5 align-top leading-relaxed text-kb-fg/85 sm:px-4 sm:py-3"
                                             >
                                                 <InlineText text={cell} />
                                             </td>
@@ -475,14 +495,16 @@ export function BlockRenderer({ block }: { block: Block }) {
                                 ))}
                             </tbody>
                         </table>
+                        </div>
                     </div>
                     {block.caption && (
-                        <figcaption className="border-t border-kb-border bg-kb-surface-1/60 px-4 py-2.5 text-xs text-kb-muted">
+                        <figcaption className="border-t border-kb-border bg-kb-surface-1/60 px-3 py-2.5 text-xs text-kb-muted sm:px-4">
                             {block.caption}
                         </figcaption>
                     )}
                 </figure>
             );
+        }
 
         case "definition":
             return (

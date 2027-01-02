@@ -38,9 +38,14 @@ function parseAttributes(tag) {
 function parseHtml(html) {
     const links = [];
     const ids = new Set();
+    const duplicateIds = new Set();
     const idPattern = /\bid\s*=\s*(?:"([^"]+)"|'([^']+)')/g;
     let idMatch;
-    while ((idMatch = idPattern.exec(html))) ids.add(idMatch[1] ?? idMatch[2]);
+    while ((idMatch = idPattern.exec(html))) {
+        const id = idMatch[1] ?? idMatch[2];
+        if (ids.has(id)) duplicateIds.add(id);
+        ids.add(id);
+    }
 
     const tagPattern = /<(a|area|audio|embed|form|iframe|img|input|link|script|source|track|video)\b[^>]*>/gi;
     let tagMatch;
@@ -72,7 +77,7 @@ function parseHtml(html) {
             if (url) links.push({ tag: "meta", attr: "content", value: url });
         }
     }
-    return { links, ids };
+    return { links, ids, duplicateIds };
 }
 
 function isIgnored(value) {
@@ -116,6 +121,9 @@ let checkedLinks = 0;
 let checkedFragments = 0;
 
 for (const [file, page] of pages) {
+    for (const id of page.duplicateIds) {
+        broken.push(`${relative(outDir, file)}: duplicate id ${JSON.stringify(id)}`);
+    }
     for (const link of page.links) {
         if (isIgnored(link.value)) continue;
         const base = `https://psan3333.ru/${relative(outDir, file).split(sep).join("/")}`;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import robots from "@/app/robots";
 import {
     COURSE,
     COURSE_FAQS,
@@ -115,6 +116,13 @@ describe("structured data", () => {
         expect(faq.mainEntity[0].acceptedAnswer).toMatchObject({
             "@type": "Answer",
             text: COURSE_FAQS[0].answer,
+        });
+    });
+
+    it("emits a hostname-only Host directive in robots.txt", () => {
+        expect(robots()).toMatchObject({
+            host: "psan3333.ru",
+            sitemap: "https://psan3333.ru/sitemap.xml",
         });
     });
 });

@@ -11,9 +11,9 @@ Flagship: **“Math for Deep Learning in Depth”** — a complete, English-lang
 ### Stack and hosting
 
 - Next.js 16.2.2 (App Router), React 19, TypeScript, Tailwind CSS v4 (semantic tokens in `app/app.css`), KaTeX, D3, lucide-react/react-icons, GSAP.
-- Math rendering: KaTeX `renderToString` with `throwOnError: true`, `strict: "ignore"`, `output: "htmlAndMathml"`. Inline `$...$` math is split out of Markdown text; invalid TeX fails the static build.
+- Math rendering: KaTeX `renderToString` with `throwOnError: true`, `strict: "ignore"`, `output: "mathml"` (browser-native MathML; KaTeX's HTML layout spans are intentionally omitted to keep lessons compact). Inline `$...$` math is split out of Markdown text; invalid TeX fails the static build.
 - Testing: Vitest 5 + React Testing Library + jsdom; tests cover content integrity, interactive components, quiz behavior and structured data.
-- Hosting: GitHub Pages static export (`output: "export"`, `trailingSlash: true`, `images.unoptimized: true`). `public/CNAME` sets `psan3333.ru`.
+- Hosting: GitHub Pages static export (`output: "export"` on production builds, `trailingSlash: true`, `images.unoptimized: true`). `next.config.ts` exposes `output: "export"` through the phase callback only outside `PHASE_DEVELOPMENT_SERVER`, so invalid dynamic URLs in `pnpm dev` return a plain 404 instead of logging Next's static-path error; `pnpm build` remains a full static export. `public/CNAME` sets `psan3333.ru`.
 - English only for now. Knowledge routes live under `/en/tutorials/...` and `/en/articles/...`; the portfolio remains at `/about_me` for this iteration.
 
 ### Content layer

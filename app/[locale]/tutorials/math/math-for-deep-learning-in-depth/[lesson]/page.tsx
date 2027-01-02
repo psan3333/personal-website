@@ -23,6 +23,8 @@ import { absoluteUrl } from "@/lib/site";
 
 type Params = { locale: string; lesson: string };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
     return LESSONS.map((lesson) => ({
         locale: LOCALE,

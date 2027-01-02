@@ -30,6 +30,8 @@ import {
 import { courseOverviewGraph } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
     return [{ locale: LOCALE }];
 }
@@ -109,8 +111,9 @@ export default async function CourseOverviewPage({
     const firstLesson = COURSE.modules[0].lessons[0];
 
     return (
-        <div id="top" className="knowledge-shell relative min-h-screen overflow-x-hidden">
+        <div id="top" className="knowledge-shell relative min-h-screen overflow-x-clip">
             <JsonLd data={courseOverviewGraph()} />
+            <div className="kb-scroll-progress" aria-hidden />
             <SiteHeader />
 
             <main>
@@ -118,17 +121,22 @@ export default async function CourseOverviewPage({
                 <section className="relative overflow-hidden border-b border-kb-border">
                     <div
                         aria-hidden
-                        className="kb-grid-bg pointer-events-none absolute inset-0 opacity-45"
+                        className="kb-grid-bg kb-grid-drift pointer-events-none absolute inset-0 opacity-45"
                     />
                     <div
                         aria-hidden
-                        className="pointer-events-none absolute top-0 right-[-5%] h-[460px] w-[460px] rounded-full bg-kb-accent/[0.045] blur-[110px]"
+                        className="kb-ambient-blob pointer-events-none absolute top-0 right-[-5%] h-[460px] w-[460px] rounded-full bg-kb-accent/[0.045] blur-[110px]"
+                    />
+                    <div
+                        aria-hidden
+                        className="kb-ambient-blob pointer-events-none absolute -bottom-24 left-[-6%] h-[360px] w-[360px] rounded-full bg-kb-accent-2/[0.03] blur-[100px]"
+                        style={{ animationDelay: "-7s" }}
                     />
 
                     <div className="relative mx-auto w-full max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
                         <nav
                             aria-label="Breadcrumb"
-                            className="flex flex-wrap items-center gap-2 font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-muted/70"
+                            className="kb-reveal flex flex-wrap items-center gap-2 font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-muted/70"
                         >
                             <a href="/" className="transition-colors hover:text-kb-fg">
                                 Home
@@ -145,7 +153,7 @@ export default async function CourseOverviewPage({
                         </nav>
 
                         <div className="mt-10 grid gap-12 lg:grid-cols-[1.18fr_0.82fr] lg:gap-16">
-                            <div>
+                            <div className="kb-reveal" style={{ animationDelay: "0.06s" }}>
                                 <div className="flex items-center gap-3">
                                     <span className="h-px w-8 bg-kb-accent/70" />
                                     <p className="font-kb-mono text-[11px] uppercase tracking-[0.22em] text-kb-accent">
@@ -195,7 +203,10 @@ export default async function CourseOverviewPage({
                                 </div>
                             </div>
 
-                            <aside className="self-start rounded-2xl border border-kb-border bg-kb-surface-1/85 p-6 backdrop-blur-sm sm:p-7">
+                            <aside
+                                className="kb-reveal kb-live-topline self-start overflow-hidden rounded-2xl border border-kb-border bg-kb-surface-1/85 p-6 backdrop-blur-sm sm:p-7"
+                                style={{ animationDelay: "0.14s" }}
+                            >
                                 <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-muted/70">
                                     Course at a glance
                                 </p>
@@ -248,10 +259,10 @@ export default async function CourseOverviewPage({
                 {/* Animated curriculum pulse */}
                 <section className="border-b border-kb-border bg-kb-surface-1/25">
                     <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
-                        <div className="kb-reveal overflow-hidden rounded-2xl border border-kb-border bg-kb-bg/45 px-4 py-6 sm:px-7">
+                        <div className="kb-scroll-reveal kb-live-topline overflow-hidden rounded-2xl border border-kb-border bg-kb-bg/45 px-4 py-6 sm:px-7">
                             <div className="flex flex-col gap-2 px-1 sm:flex-row sm:items-end sm:justify-between">
                                 <div>
-                                    <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                                    <p className="kb-kicker font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
                                         Curriculum pulse
                                     </p>
                                     <h2 className="mt-1.5 font-kb-serif text-2xl text-kb-fg">
@@ -283,9 +294,9 @@ export default async function CourseOverviewPage({
                     className="scroll-mt-20 border-b border-kb-border"
                 >
                     <div className="mx-auto w-full max-w-7xl scroll-mt-20 px-5 py-12 sm:px-8 sm:py-14">
-                        <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                        <div className="kb-scroll-reveal mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                             <div>
-                                <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                                <p className="kb-kicker font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
                                     Interactive topic graph
                                 </p>
                                 <h2 className="mt-2 font-kb-serif text-2xl leading-snug text-kb-fg sm:text-3xl">
@@ -300,7 +311,7 @@ export default async function CourseOverviewPage({
                                 mark cross-topic links.
                             </p>
                         </div>
-                        <div className="kb-reveal rounded-2xl border border-kb-border bg-kb-surface-1/35 p-3 sm:p-5">
+                        <div className="kb-scroll-reveal kb-live-topline overflow-hidden rounded-2xl border border-kb-border bg-kb-surface-1/35 p-3 sm:p-5">
                             <CourseTopicGraph modules={TOPIC_GRAPH_MODULES} />
                         </div>
                     </div>
@@ -309,9 +320,9 @@ export default async function CourseOverviewPage({
                 {/* Why this course */}
                 <section className="border-b border-kb-border">
                     <div className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-8 sm:py-14">
-                        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                        <div className="kb-scroll-reveal flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                             <div>
-                                <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                                <p className="kb-kicker font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
                                     Built for depth
                                 </p>
                                 <h2 className="mt-2 font-kb-serif text-2xl text-kb-fg sm:text-3xl">
@@ -355,13 +366,12 @@ export default async function CourseOverviewPage({
                             ].map((item, index) => (
                                 <article
                                     key={item.title}
-                                    className="kb-reveal rounded-xl border border-kb-border bg-kb-bg/45 p-5"
-                                    style={{ animationDelay: `${index * 70}ms` }}
+                                    className="kb-lift kb-scroll-reveal group rounded-xl border border-kb-border bg-kb-bg/45 p-5"
                                 >
                                     <div className="flex items-center justify-between gap-3">
                                         <span
                                             aria-hidden
-                                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-kb-accent/35 bg-kb-accent/[0.07] font-kb-serif text-lg text-kb-accent"
+                                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-kb-accent/35 bg-kb-accent/[0.07] font-kb-serif text-lg text-kb-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105"
                                         >
                                             {item.symbol}
                                         </span>
@@ -388,8 +398,8 @@ export default async function CourseOverviewPage({
                 <section className="border-b border-kb-border bg-kb-surface-1/30">
                     <div className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
                         <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-                            <div>
-                                <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                            <div className="kb-scroll-reveal">
+                                <p className="kb-kicker font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
                                     What you will learn
                                 </p>
                                 <h2 className="mt-2.5 font-kb-serif text-2xl text-kb-fg sm:text-3xl">
@@ -400,7 +410,7 @@ export default async function CourseOverviewPage({
                                 {COURSE.outcomes.map((outcome, index) => (
                                     <li
                                         key={outcome}
-                                        className="flex gap-4 bg-kb-bg/80 px-5 py-5"
+                                        className="kb-scroll-reveal kb-step-item flex gap-4 bg-kb-bg/80 px-5 py-5"
                                     >
                                         <span className="mt-0.5 font-kb-mono text-[10px] text-kb-accent">
                                             0{index + 1}
@@ -420,9 +430,9 @@ export default async function CourseOverviewPage({
                     id="syllabus"
                     className="mx-auto w-full max-w-7xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-20"
                 >
-                    <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="kb-scroll-reveal flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                            <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                            <p className="kb-kicker font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
                                 Course syllabus
                             </p>
                             <h2 className="mt-2.5 text-3xl leading-tight text-kb-fg sm:text-[2.4rem]">
@@ -551,9 +561,9 @@ export default async function CourseOverviewPage({
                 {/* Curriculum map */}
                 <section className="border-y border-kb-border bg-kb-surface-1/30">
                     <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-                        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                        <div className="kb-scroll-reveal flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                             <div>
-                                <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                                <p className="kb-kicker font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
                                     Curriculum map
                                 </p>
                                 <h2 className="mt-2.5 text-3xl leading-tight text-kb-fg sm:text-[2.4rem]">
@@ -600,8 +610,11 @@ export default async function CourseOverviewPage({
                                             <span className="flex items-center gap-1.5 font-kb-mono text-[10px] text-kb-muted/45">
                                                 <span
                                                     aria-hidden
-                                                    className="h-1.5 w-1.5 rounded-full"
-                                                    style={{ backgroundColor: phaseColor }}
+                                                    className="kb-phase-dot h-1.5 w-1.5 rounded-full"
+                                                    style={{
+                                                        backgroundColor: phaseColor,
+                                                        animationDelay: `${index * 0.35}s`,
+                                                    }}
                                                 />
                                                 0{index + 1}
                                             </span>
@@ -634,8 +647,8 @@ export default async function CourseOverviewPage({
                 >
                     <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
                         <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-                            <div>
-                                <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                            <div className="kb-scroll-reveal">
+                                <p className="kb-kicker font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
                                     Course FAQ
                                 </p>
                                 <h2 className="mt-2.5 font-kb-serif text-2xl leading-snug text-kb-fg sm:text-3xl">
@@ -675,9 +688,9 @@ export default async function CourseOverviewPage({
 
                 {/* CTA */}
                 <section className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-                    <div className="flex flex-col gap-7 rounded-2xl border border-kb-accent/25 bg-kb-accent/[0.055] p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
+                    <div className="kb-lift kb-scroll-reveal kb-live-topline flex flex-col gap-7 overflow-hidden rounded-2xl border border-kb-accent/25 bg-kb-accent/[0.055] p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
                         <div>
-                            <p className="font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
+                            <p className="kb-kicker font-kb-mono text-[10px] uppercase tracking-[0.2em] text-kb-accent">
                                 Begin the course
                             </p>
                             <h2 className="mt-2.5 max-w-xl font-kb-serif text-2xl leading-snug text-kb-fg sm:text-3xl">

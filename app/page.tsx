@@ -89,8 +89,9 @@ const principles = [
 
 export default function Home() {
     return (
-        <div id="top" className="knowledge-shell relative min-h-screen overflow-x-hidden">
+        <div id="top" className="knowledge-shell relative min-h-screen overflow-x-clip">
             <JsonLd data={homeGraph()} />
+            <div className="kb-scroll-progress" aria-hidden />
             <SiteHeader />
 
             <main>
@@ -100,11 +101,16 @@ export default function Home() {
                 <section className="relative overflow-hidden">
                     <div
                         aria-hidden
-                        className="kb-grid-bg pointer-events-none absolute inset-x-0 top-0 h-[640px] opacity-50"
+                        className="kb-grid-bg kb-grid-drift pointer-events-none absolute inset-x-0 top-0 h-[640px] opacity-50"
                     />
                     <div
                         aria-hidden
-                        className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-kb-accent/[0.05] blur-[120px]"
+                        className="kb-ambient-blob pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-kb-accent/[0.05] blur-[120px]"
+                    />
+                    <div
+                        aria-hidden
+                        className="kb-ambient-blob pointer-events-none absolute -bottom-32 left-[-8%] h-[420px] w-[420px] rounded-full bg-kb-accent-2/[0.035] blur-[110px]"
+                        style={{ animationDelay: "-6s" }}
                     />
 
                     <div className="relative mx-auto grid w-full max-w-7xl gap-14 px-5 pt-16 pb-16 sm:px-8 sm:pt-20 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-16 lg:pt-24 lg:pb-24">
@@ -193,7 +199,7 @@ export default function Home() {
                         {features.map((feature, index) => (
                             <div
                                 key={feature.title}
-                                className={`py-7 sm:py-8 ${
+                                className={`kb-scroll-reveal kb-feature-cell group py-7 sm:py-8 ${
                                     index % 2 === 1
                                         ? "sm:border-l sm:border-kb-border sm:pl-6 lg:pl-7"
                                         : ""
@@ -207,7 +213,7 @@ export default function Home() {
                                     <span className="font-kb-mono text-[10px] text-kb-accent">
                                         0{index + 1}
                                     </span>
-                                    <span className="h-px w-5 bg-kb-border" />
+                                    <span className="kb-feature-line h-px w-5 bg-kb-border transition-all duration-300 group-hover:w-8 group-hover:bg-kb-accent/70" />
                                     <h2 className="font-kb-sans text-[13px] font-semibold tracking-wide text-kb-fg">
                                         {feature.title}
                                     </h2>
@@ -226,7 +232,7 @@ export default function Home() {
                 <section className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
                     <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                            <p className="font-kb-mono text-[11px] uppercase tracking-[0.22em] text-kb-accent">
+                            <p className="kb-kicker font-kb-mono text-[11px] uppercase tracking-[0.22em] text-kb-accent">
                                 01 — Course library
                             </p>
                             <h2 className="mt-3 max-w-2xl text-3xl leading-tight text-kb-fg sm:text-[2.5rem]">
@@ -240,11 +246,13 @@ export default function Home() {
                         </p>
                     </div>
 
-                    <div className="mt-10 space-y-6">
+                    <div aria-hidden className="kb-flow-rule mt-7" />
+
+                    <div className="mt-9 space-y-6">
                         {FEATURED_COURSES.map((course) => (
                             <article
                                 key={course.id}
-                                className="overflow-hidden rounded-2xl border border-kb-border bg-kb-surface-1"
+                                className="kb-lift kb-scroll-reveal kb-live-topline overflow-hidden rounded-2xl border border-kb-border bg-kb-surface-1"
                             >
                                 <div className="grid lg:grid-cols-[1.12fr_0.88fr]">
                                     <div className="p-6 sm:p-9 lg:p-11">
@@ -385,7 +393,7 @@ export default function Home() {
                                 <a
                                     key={course.id}
                                     href={course.href}
-                                    className="group flex flex-col rounded-2xl border border-kb-border bg-kb-surface-1/70 p-6 transition-colors hover:border-kb-accent/45 hover:bg-kb-surface-2/50"
+                                    className="kb-lift kb-scroll-reveal group flex flex-col rounded-2xl border border-kb-border bg-kb-surface-1/70 p-6 transition-colors hover:border-kb-accent/45 hover:bg-kb-surface-2/50"
                                 >
                                     <div className="flex items-center justify-between gap-3">
                                         <span className="font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-accent">
@@ -418,7 +426,7 @@ export default function Home() {
                         </div>
                     )}
 
-                    <div className="mt-8 flex flex-col gap-4 border-t border-kb-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="kb-scroll-reveal mt-8 flex flex-col gap-4 border-t border-kb-border pt-6 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex flex-wrap items-center gap-2">
                             <span className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/60">
                                 Tracks
@@ -450,7 +458,7 @@ export default function Home() {
                     <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
                         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                             <div>
-                                <p className="font-kb-mono text-[11px] uppercase tracking-[0.22em] text-kb-accent">
+                                <p className="kb-kicker font-kb-mono text-[11px] uppercase tracking-[0.22em] text-kb-accent">
                                     02 — Curriculum map
                                 </p>
                                 <h2 className="mt-3 max-w-2xl text-3xl leading-tight text-kb-fg sm:text-[2.5rem]">
@@ -464,7 +472,7 @@ export default function Home() {
                             </p>
                         </div>
 
-                        <div className="kb-reveal mt-9 overflow-hidden rounded-2xl border border-kb-border bg-kb-bg/40 px-4 py-5 sm:px-7 sm:py-6">
+                        <div className="kb-scroll-reveal kb-live-topline mt-9 overflow-hidden rounded-2xl border border-kb-border bg-kb-bg/40 px-4 py-5 sm:px-7 sm:py-6">
                             <div className="flex flex-wrap items-center justify-between gap-2 px-1">
                                 <p className="font-kb-mono text-[10px] uppercase tracking-[0.18em] text-kb-muted/70">
                                     Dependency chain · {COURSE.modules.length} modules · {LIBRARY_STATS.lessons} pages
@@ -480,13 +488,20 @@ export default function Home() {
                             {CURRICULUM_PHASES.map((phase, index) => (
                                 <article
                                     key={phase.range}
-                                    className="flex flex-col rounded-xl border border-kb-border/80 bg-kb-bg/45 p-5"
+                                    className="kb-scroll-reveal kb-lift flex flex-col rounded-xl border border-kb-border/80 bg-kb-bg/45 p-5"
                                 >
                                     <div className="flex items-center justify-between">
                                         <p className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-accent/85">
                                             {phase.range}
                                         </p>
-                                        <span className="font-kb-mono text-[10px] text-kb-muted/45">
+                                        <span className="flex items-center gap-1.5 font-kb-mono text-[10px] text-kb-muted/45">
+                                            <span
+                                                aria-hidden
+                                                className="kb-phase-dot h-1.5 w-1.5 rounded-full bg-kb-accent/80"
+                                                style={{
+                                                    animationDelay: `${index * 0.35}s`,
+                                                }}
+                                            />
                                             0{index + 1}
                                         </span>
                                     </div>
@@ -500,7 +515,7 @@ export default function Home() {
                             ))}
                         </div>
 
-                        <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+                        <div className="kb-scroll-reveal mt-7 flex flex-wrap items-center justify-between gap-4">
                             <p className="font-kb-mono text-[10px] uppercase tracking-[0.16em] text-kb-muted/60">
                                 {COURSE.modules.length} modules · M0–M27 ·{" "}
                                 {LIBRARY_STATS.lessons} pages · {COURSE.estimatedHours} h
@@ -521,8 +536,8 @@ export default function Home() {
                 <section>
                     <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
                         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-                            <div>
-                                <p className="font-kb-mono text-[11px] uppercase tracking-[0.22em] text-kb-accent">
+                            <div className="kb-scroll-reveal">
+                                <p className="kb-kicker font-kb-mono text-[11px] uppercase tracking-[0.22em] text-kb-accent">
                                     03 — How a lesson works
                                 </p>
                                 <h2 className="mt-3 text-3xl leading-tight text-kb-fg sm:text-[2.5rem]">
@@ -535,13 +550,14 @@ export default function Home() {
                                     spend your attention on the mathematics rather than
                                     figuring out how to read the page.
                                 </p>
+                                <div aria-hidden className="kb-flow-rule mt-7 max-w-xs" />
                             </div>
 
                             <ol className="grid gap-px overflow-hidden rounded-2xl border border-kb-border bg-kb-border sm:grid-cols-2">
                                 {methodSteps.map((step) => (
                                     <li
                                         key={step.number}
-                                        className="bg-kb-bg/80 p-6 sm:p-7"
+                                        className="kb-scroll-reveal kb-step-item bg-kb-bg/80 p-6 sm:p-7"
                                     >
                                         <span className="font-kb-serif text-3xl text-kb-accent/80 italic">
                                             {step.number}
@@ -565,8 +581,8 @@ export default function Home() {
                 <section className="border-t border-kb-border bg-kb-surface-1/30">
                     <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
                         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
-                            <div>
-                                <p className="font-kb-mono text-[11px] uppercase tracking-[0.22em] text-kb-accent">
+                            <div className="kb-scroll-reveal">
+                                <p className="kb-kicker font-kb-mono text-[11px] uppercase tracking-[0.22em] text-kb-accent">
                                     04 — What makes this different
                                 </p>
                                 <h2 className="mt-3 max-w-lg text-3xl leading-tight text-kb-fg sm:text-[2.5rem]">
@@ -576,7 +592,7 @@ export default function Home() {
                                     {principles.map((principle, index) => (
                                         <li
                                             key={principle}
-                                            className="flex gap-4 border-b border-kb-border py-4"
+                                            className="kb-principle-row flex gap-4 border-b border-kb-border py-4"
                                         >
                                             <span className="mt-0.5 font-kb-mono text-[10px] text-kb-accent/80">
                                                 0{index + 1}
@@ -589,9 +605,9 @@ export default function Home() {
                                 </ul>
                             </div>
 
-                            <div className="flex flex-col justify-between gap-8 rounded-2xl border border-kb-accent/25 bg-kb-accent/[0.055] p-7 sm:p-10">
+                            <div className="kb-lift kb-scroll-reveal kb-live-topline flex flex-col justify-between gap-8 overflow-hidden rounded-2xl border border-kb-accent/25 bg-kb-accent/[0.055] p-7 sm:p-10">
                                 <div>
-                                    <span className="font-kb-serif text-5xl leading-none text-kb-accent/60">
+                                    <span className="kb-quote-mark font-kb-serif text-5xl leading-none text-kb-accent/60">
                                         “
                                     </span>
                                     <p className="mt-2 font-kb-serif text-[1.65rem] leading-[1.35] text-kb-fg sm:text-[1.9rem]">
